@@ -1,0 +1,6 @@
+[{"name": "Ada", "langs": ["math"], "year": 1815}, {"name": "Linus", "langs": ["C"]}]
+apples -> 4
+7 -> lucky
+pears -> 0
+["apples", 7, "pears"] true false
+["tab\there", "quote\"", nil, 2.0, [], {}]

@@ -1,0 +1,8 @@
+user_id,name,region
+u1,Old Name,north
+u2,Bea,south
+,Nobody,north
+u1,New Name,east
+u3,Cid,
+u2,Bea Two,south
+u1,Newest,west

@@ -1,0 +1,120 @@
+{
+  "version": 1,
+  "next_id": 10,
+  "issues": [
+    {
+      "id": 1,
+      "title": "Login page crashes on submit",
+      "status": "open",
+      "priority": 1,
+      "assignee": "alice",
+      "tags": [
+        "bug",
+        "ui"
+      ],
+      "created": "2026-10-01",
+      "due": "2026-11-15"
+    },
+    {
+      "id": 2,
+      "title": "Add CSV export",
+      "status": "in_progress",
+      "priority": 3,
+      "assignee": "bob",
+      "tags": [
+        "feature"
+      ],
+      "created": "2026-10-03",
+      "due": "2026-12-01"
+    },
+    {
+      "id": 3,
+      "title": "Fix typo in README",
+      "status": "done",
+      "priority": 5,
+      "assignee": "",
+      "tags": [
+        "docs"
+      ],
+      "created": "2026-10-05",
+      "due": null
+    },
+    {
+      "id": 4,
+      "title": "Crash when DB is empty",
+      "status": "open",
+      "priority": 2,
+      "assignee": "alice",
+      "tags": [
+        "bug",
+        "backend"
+      ],
+      "created": "2026-10-10",
+      "due": "2026-11-30"
+    },
+    {
+      "id": 5,
+      "title": "Dark mode",
+      "status": "open",
+      "priority": 4,
+      "assignee": "carol",
+      "tags": [
+        "feature",
+        "ui"
+      ],
+      "created": "2026-10-12",
+      "due": null
+    },
+    {
+      "id": 6,
+      "title": "Upgrade \"requests\" library",
+      "status": "in_progress",
+      "priority": 2,
+      "assignee": "bob",
+      "tags": [
+        "backend",
+        "deps"
+      ],
+      "created": "2026-10-20",
+      "due": "2026-12-01"
+    },
+    {
+      "id": 7,
+      "title": "Path C:\\temp breaks import",
+      "status": "open",
+      "priority": 3,
+      "assignee": "",
+      "tags": [
+        "bug"
+      ],
+      "created": "2026-11-02",
+      "due": "2026-12-15"
+    },
+    {
+      "id": 8,
+      "title": "Speed up search",
+      "status": "done",
+      "priority": 1,
+      "assignee": "carol",
+      "tags": [
+        "backend",
+        "perf"
+      ],
+      "created": "2026-11-05",
+      "due": null
+    },
+    {
+      "id": 9,
+      "title": "login: remember me",
+      "status": "open",
+      "priority": 2,
+      "assignee": "Alice",
+      "tags": [
+        "feature",
+        "ui"
+      ],
+      "created": "2026-11-10",
+      "due": "2026-11-20"
+    }
+  ]
+}

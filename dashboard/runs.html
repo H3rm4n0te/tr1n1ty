@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>tr1n1ty · Agent runs</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--text:#1b1f24;--muted:#5d6670;--line:#e2e5e9;--ok:#1a7f4b;--bad:#b42318;--idle:#8a939c;--accent:#2f6fde;--bar:#e8eefb;--code:#f3f5f8}
+@media (prefers-color-scheme:dark){:root{--bg:#121417;--card:#1b1e23;--text:#e7e9ec;--muted:#9aa3ad;--line:#2b3037;--ok:#3fbf7f;--bad:#f0766b;--idle:#6b737c;--accent:#6c9cff;--bar:#243049;--code:#15181c}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:14px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:1200px;margin:0 auto;padding:20px 16px 40px}
+a{color:var(--accent)}
+h1{font-size:20px;margin:0}
+h3{font-size:14px;margin:18px 0 8px}
+.sub{color:var(--muted);font-size:13px}
+.layout{display:grid;grid-template-columns:280px 1fr;gap:16px;margin-top:16px}
+@media (max-width:800px){.layout{grid-template-columns:1fr}}
+.runs{display:flex;flex-direction:column;gap:8px}
+.run{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;cursor:pointer;text-align:left;font:inherit;color:inherit}
+.run:hover{border-color:var(--accent)}
+.run.sel{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.run .t{font-weight:600}
+.run .m{color:var(--muted);font-size:12px;margin-top:2px}
+.run .s{display:flex;gap:10px;margin-top:6px;font-size:13px;font-variant-numeric:tabular-nums}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;min-width:0}
+.tabs{display:flex;gap:4px;flex-wrap:wrap;border-bottom:1px solid var(--line);margin:-4px 0 12px}
+.tab{background:none;border:0;border-bottom:2px solid transparent;padding:8px 10px;font:inherit;color:var(--muted);cursor:pointer}
+.tab.on{color:var(--text);border-bottom-color:var(--accent);font-weight:600}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px}
+.stat .k{color:var(--muted);font-size:12px}
+.stat .v{font-size:20px;font-weight:600;font-variant-numeric:tabular-nums}
+pre{background:var(--code);border:1px solid var(--line);border-radius:8px;padding:12px;overflow:auto;font:12.5px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;margin:0;max-height:75vh}
+.code{counter-reset:ln}
+.code span{display:block;padding-left:3.5em;text-indent:-3.5em;white-space:pre-wrap;word-break:break-word}
+.code span::before{counter-increment:ln;content:counter(ln);display:inline-block;width:2.6em;margin-right:.9em;text-align:right;color:var(--idle);text-indent:0}
+table{border-collapse:collapse;width:100%;font-size:13px}
+td{padding:5px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+.pass{color:var(--ok);font-weight:600}.fail{color:var(--bad);font-weight:600}
+.detail{color:var(--muted);font-size:12px;word-break:break-word}
+.report{white-space:pre-wrap}
+.empty{color:var(--muted);padding:10px 0}
+.pill{display:inline-block;padding:1px 8px;border-radius:999px;border:1px solid var(--line);font-size:12px;font-weight:600}
+
+.layout{grid-template-columns:300px 1fr}
+.filters{display:flex;gap:6px;margin-top:12px;flex-wrap:wrap}
+.fbtn{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:3px 10px;font:inherit;font-size:12px;color:var(--muted);cursor:pointer}
+.fbtn.on{border-color:var(--accent);color:var(--text);font-weight:600}
+.runs{max-height:82vh;overflow:auto;padding-right:4px}
+.pill.running{color:var(--accent);border-color:var(--accent)}
+.pill.unfinished{color:var(--idle)}
+.tasks{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin:12px 0}
+.task{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 10px;cursor:pointer;text-align:left;font:inherit;color:inherit}
+.task.sel{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.task .n{font-weight:600}
+.task .p{font-size:18px;font-weight:600;font-variant-numeric:tabular-nums}
+.bar{height:5px;border-radius:3px;background:var(--line);margin-top:4px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--ok)}
+.bar i.mid{background:#c98a12}.bar i.low{background:var(--bad)}
+.tl{display:flex;flex-direction:column;gap:6px}
+.ev{border:1px solid var(--line);border-radius:8px;padding:6px 10px}
+.ev summary{cursor:pointer;display:flex;gap:10px;align-items:baseline;list-style:none}
+.ev summary::-webkit-details-marker{display:none}
+.ev .ts{color:var(--idle);font-variant-numeric:tabular-nums;font-size:12px;min-width:52px}
+.ev .tool{font-weight:600;min-width:44px;font-size:12px}
+.ev .w{font-family:ui-monospace,Menlo,monospace;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1}
+.ev.text{background:var(--bar)}
+.ev pre{margin-top:6px;max-height:40vh}
+.flist td{font-family:ui-monospace,Menlo,monospace;font-size:12px}
+.flist tr{cursor:pointer}.flist tr:hover td{background:var(--bar)}
+.chg{color:var(--accent);font-weight:600;font-family:system-ui}
+.toolc{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+@media (max-width:800px){
+ .layout{grid-template-columns:1fr}
+ .runs{max-height:38vh;border:1px solid var(--line);border-radius:10px;padding:6px}
+ .run{padding:8px 10px}
+ .tasks{grid-template-columns:repeat(auto-fit,minmax(100px,1fr))}
+ .card{padding:12px}
+ main{padding:14px 10px 90px}
+}
+</style>
+</head>
+<body>
+<main>
+  <div style="display:flex;align-items:baseline;gap:12px;flex-wrap:wrap">
+    <h1>Agent runs</h1>
+    <a href="/" class="sub">← Live dashboard</a>
+    <a href="/" class="sub" style="margin-left:auto">← dashboard</a>
+  </div>
+  <div class="sub">Every coding-suite run, including the one in progress. Pick a run, then a task: see what the grader checked, what the agent did step by step, what it reported, and the code it left behind.</div>
+  <div class="filters" id="filters"></div>
+  <div class="layout">
+    <div class="runs" id="runs"></div>
+    <div class="card" id="detail"><div class="empty">Loading…</div></div>
+  </div>
+</main>
+<script>
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const fmtT = s => { s = Math.round(s||0); const m = Math.floor(s/60); return m >= 60 ? `${Math.floor(m/60)}h${String(m%60).padStart(2,"0")}` : `${m}:${String(s%60).padStart(2,"0")}`; };
+const kfmt = n => n >= 1000 ? (n/1000).toFixed(n >= 100000 ? 0 : 1) + "k" : String(n||0);
+const num = v => v == null ? "–" : (Math.round(v*10)/10).toString();
+let RUNS = [], filter = "all", sel = null, task = null, tab = "summary", TD = null, openFile = null;
+const q = new URLSearchParams(location.hash.slice(1));
+if (q.get("id")) { sel = q.get("id"); task = q.get("t"); tab = q.get("tab") || "summary"; }
+
+function setHash(){ const h = new URLSearchParams(); if (sel) h.set("id", sel); if (task) h.set("t", task); if (tab !== "summary") h.set("tab", tab); history.replaceState(null, "", "#" + h); }
+function barCls(f){ return f >= .9 ? "" : f >= .5 ? "mid" : "low"; }
+
+async function loadRuns(){
+  RUNS = await (await fetch("/api/agentruns")).json();
+  if (!sel && RUNS.length) sel = RUNS[0].id;
+  drawFilters(); drawRuns(); await drawRun();
+}
+function drawFilters(){
+  const fs = [["all","All"]];
+  document.getElementById("filters").innerHTML = fs.map(([k,l]) => `<button class="fbtn ${filter===k?"on":""}" data-f="${k}">${l} (${k==="all"?RUNS.length:RUNS.filter(r=>r.suite===k).length})</button>`).join("");
+  document.querySelectorAll(".fbtn").forEach(b => b.onclick = () => { filter = b.dataset.f; drawFilters(); drawRuns(); });
+}
+function drawRuns(){
+  const rs = RUNS.filter(r => filter === "all" || r.suite === filter);
+  document.getElementById("runs").innerHTML = rs.map(r => {
+    const pts = r.points != null ? `<b>${num(r.points)}</b>/${r.max}` : Object.values(r.tasks).some(t=>t.points!=null) ? `${num(Object.values(r.tasks).reduce((a,t)=>a+(t.points||0),0))} so far` : "";
+    const pill = r.status !== "done" ? ` <span class="pill ${r.status}">${r.status}</span>` : "";
+    return `<button class="run ${r.id===sel?"sel":""}" data-id="${esc(r.id)}">
+      <div class="t">${esc(r.label)}${pill}</div>
+      <div class="m">${esc(r.model)}${r.setup?" · "+esc(r.setup):""}</div>
+      <div class="s"><span>${pts}</span><span>${r.minutes!=null?num(r.minutes)+" min":""}</span><span class="sub">${esc((r.time||"").replace("T"," ").slice(0,16))}</span></div></button>`;
+  }).join("") || `<div class="empty">No runs.</div>`;
+  document.querySelectorAll(".run").forEach(b => b.onclick = () => { sel = b.dataset.id; task = null; tab = "summary"; openFile = null; drawRuns(); drawRun(); });
+}
+async function drawRun(){
+  const r = RUNS.find(x => x.id === sel); const el = document.getElementById("detail");
+  if (!r) { el.innerHTML = `<div class="empty">Pick a run.</div>`; return; }
+  const ts = Object.keys(r.tasks);
+  if (!task || !ts.includes(task)) task = ts.find(t => r.tasks[t].points == null) && r.status==="running" ? ts.find(t => r.tasks[t].points == null) : ts[0];
+  const cards = ts.map(t => { const x = r.tasks[t]; const f = x.points != null ? x.points/(x.max||20) : 0;
+    return `<button class="task ${t===task?"sel":""}" data-t="${t}"><div class="n">${t}</div>
+      <div class="p">${x.points!=null?num(x.points):(r.status==="running"&&t===ts[ts.length-1]?"…":"–")}<span class="sub">/${x.max||20}</span></div>
+      <div class="sub">${x.min!=null&&x.min>0?x.min+" min":r.status==="running"&&t===ts[ts.length-1]?"working":""}</div>
+      <div class="bar"><i class="${barCls(f)}" style="width:${f*100}%"></i></div></button>`; }).join("");
+  el.innerHTML = `<div style="display:flex;gap:10px;align-items:baseline;flex-wrap:wrap"><h1>${esc(r.label)}</h1>
+      ${r.status!=="done"?`<span class="pill ${r.status}">${r.status}</span>`:""}
+      <span class="sub">${esc(r.model)}${r.setup?" · "+esc(r.setup):""} · ${esc((r.time||"").replace("T"," ").slice(0,16))}</span></div>
+    ${r.points!=null?`<div class="sub">Total <b>${num(r.points)}/${r.max}</b> in ${num(r.minutes)} min</div>`:""}
+    ${r.notes?`<div class="detail" style="margin-top:4px">${esc(r.notes)}</div>`:""}
+    <div class="tasks">${cards}</div><div id="taskdetail"><div class="empty">Loading…</div></div>`;
+  el.querySelectorAll(".task").forEach(b => b.onclick = () => { task = b.dataset.t; openFile = null; drawRun(); });
+  setHash();
+  if (!task) { document.getElementById("taskdetail").innerHTML = `<div class="empty">No tasks yet.</div>`; return; }
+  const res = await fetch(`/api/agenttask?s=${r.suite}&id=${encodeURIComponent(r.id)}&t=${task}`);
+  TD = res.ok ? await res.json() : null; drawTask(r);
+}
+function drawTask(r){
+  const el = document.getElementById("taskdetail");
+  if (!TD) { el.innerHTML = `<div class="empty">No data for this task.</div>`; return; }
+  const tabs = [["summary","Summary"],["report","Agent's report"],["timeline",`Timeline (${TD.timeline.length})`],["files",`Files (${TD.files.length})`]];
+  let h = `<div class="tabs">${tabs.map(([k,l])=>`<button class="tab ${tab===k?"on":""}" data-tab="${k}">${l}</button>`).join("")}</div>`;
+  if (tab === "summary") {
+    const g = TD.grade || {}, k = TD.tokens;
+    h += `<div class="stats">
+      <div class="stat"><div class="k">Score</div><div class="v">${g.points!=null?num(g.points)+"/"+(g.max||20):"–"}</div></div>
+      <div class="stat"><div class="k">Agent time</div><div class="v">${fmtT(g.wall_s || TD.elapsed)}</div></div>
+      <div class="stat"><div class="k">Model steps</div><div class="v">${k.steps}</div></div>
+      <div class="stat"><div class="k">Tool calls</div><div class="v">${Object.values(TD.tools).reduce((a,b)=>a+b,0)}</div></div>
+      <div class="stat"><div class="k">Tokens written</div><div class="v">${kfmt(k.output + k.reasoning)}</div></div>
+      <div class="stat"><div class="k">Largest context</div><div class="v">${kfmt(k.max_ctx)}</div></div></div>
+      <div class="toolc sub">${Object.entries(TD.tools).sort((a,b)=>b[1]-a[1]).map(([t,n])=>`<span class="pill">${esc(t)} ${n}</span>`).join("")}</div>
+      <h3>Grader checks</h3>`;
+    if (TD.checks.length) {
+      const fails = TD.checks.filter(c => c.ok !== "PASS");
+      h += `<div class="sub" style="margin-bottom:6px">${TD.checks.length - fails.length} of ${TD.checks.length} checks passed${fails.length?" — failed ones first":""}.</div><table>` +
+        [...fails, ...TD.checks.filter(c=>c.ok==="PASS")].map(c => `<tr><td class="${c.ok==="PASS"?"pass":"fail"}">${c.ok}</td><td style="font-variant-numeric:tabular-nums">${num(c.got)}/${num(c.max)}</td><td>${esc(c.name)}</td></tr>`).join("") + `</table>`;
+    } else if (TD.grade_txt) h += `<pre>${esc(TD.grade_txt)}</pre>`;
+    else h += `<div class="empty">${r.status==="running"?"Not graded yet — the agent is still working on this task.":"No grade output."}</div>`;
+    if (TD.err && TD.err.trim()) h += `<h3>OpenCode errors / stderr</h3><pre>${esc(TD.err)}</pre>`;
+  } else if (tab === "report") {
+    h += TD.report ? `<div class="sub" style="margin-bottom:6px">The agent's last message for this task.</div><pre class="report">${esc(TD.report)}</pre>` : `<div class="empty">No report yet.</div>`;
+  } else if (tab === "timeline") {
+    h += `<div class="sub" style="margin-bottom:6px">Every tool call and message, with time since the task started. Click one to see input and output.${r.status==="running"?" Refreshes every 15 s.":""}</div><div class="tl">` +
+      TD.timeline.map(e => e.kind === "text"
+        ? `<details class="ev text"><summary><span class="ts">${fmtT(e.t)}</span><span class="tool">say</span><span class="w">${esc(e.what.split("\n")[0])}</span></summary><pre class="report">${esc(e.what)}</pre></details>`
+        : `<details class="ev"><summary><span class="ts">${fmtT(e.t)}</span><span class="tool ${e.status==="error"?"fail":""}">${esc(e.tool)}</span><span class="w">${esc(e.what.split("\n")[0])}</span><span class="sub">${e.dur!=null?e.dur+" s":""}</span></summary><pre>${esc(e.what)}</pre>${e.out?`<pre>${esc(e.out)}</pre>`:""}</details>`
+      ).join("") + `</div>`;
+  } else if (tab === "files") {
+    const nch = TD.files.filter(f=>f.changed).length;
+    h += `<div class="sub" style="margin-bottom:6px">Work folder as the agent left it. <span class="chg">●</span> = written or edited by the agent (${nch}). Click a file to view it.</div>`;
+    if (openFile) h += `<div style="display:flex;gap:10px;align-items:baseline;margin-bottom:6px"><b style="font-family:ui-monospace,monospace">${esc(openFile)}</b><a href="#" id="closef">← all files</a></div><pre class="code" id="fview">Loading…</pre>`;
+    else h += `<table class="flist">` + [...TD.files].sort((a,b)=>(b.changed-a.changed)||a.path.localeCompare(b.path)).map(f => `<tr data-p="${esc(f.path)}"><td>${f.changed?'<span class="chg">● </span>':""}${esc(f.path)}</td><td class="sub" style="text-align:right">${kfmt(f.size)}B</td></tr>`).join("") + `</table>`;
+  }
+  el.innerHTML = h;
+  el.querySelectorAll(".tab").forEach(b => b.onclick = () => { tab = b.dataset.tab; openFile = null; setHash(); drawTask(r); });
+  el.querySelectorAll(".flist tr").forEach(tr => tr.onclick = () => { openFile = tr.dataset.p; drawTask(r); });
+  const cf = document.getElementById("closef"); if (cf) cf.onclick = ev => { ev.preventDefault(); openFile = null; drawTask(r); };
+  if (openFile) fetch(`/api/agentfile?s=${r.suite}&id=${encodeURIComponent(r.id)}&t=${task}&p=${encodeURIComponent(openFile)}`).then(x=>x.text()).then(t => {
+    document.getElementById("fview").innerHTML = t.split("\n").map(l => `<span>${esc(l)||" "}</span>`).join(""); });
+}
+loadRuns();
+setInterval(async () => {
+  const r = RUNS.find(x => x.id === sel);
+  if (!r || r.status !== "running" || openFile || document.querySelector("details[open]")) return;
+  RUNS = await (await fetch("/api/agentruns")).json(); drawFilters(); drawRuns(); await drawRun();
+}, 15000);
+</script>
+</body>
+</html>

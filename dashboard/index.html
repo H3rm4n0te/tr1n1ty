@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>tr1n1ty</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--text:#1b1f24;--muted:#5d6670;--line:#e2e5e9;--ok:#1a7f4b;--bad:#b42318;--idle:#8a939c;--accent:#2f6fde;--bar:#e8eefb}
+@media (prefers-color-scheme:dark){:root{--bg:#121417;--card:#1b1e23;--text:#e7e9ec;--muted:#9aa3ad;--line:#2b3037;--ok:#3fbf7f;--bad:#f0766b;--idle:#6b737c;--accent:#6c9cff;--bar:#243049}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:14px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:1100px;margin:0 auto;padding:20px 16px 40px}
+h1{font-size:20px;margin:0 0 2px}
+h2{font-size:15px;margin:28px 0 10px}
+.sub{color:var(--muted);font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px;margin-top:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.head{display:flex;align-items:center;gap:8px}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--idle);flex:none}
+.dot.ok{background:var(--ok)} .dot.bad{background:var(--bad)} .dot.busy{background:var(--accent);animation:p 1s infinite}
+@keyframes p{50%{opacity:.35}}
+.name{font-weight:600}
+.where{color:var(--muted);font-size:12px;margin-left:auto}
+.state{margin-top:8px;font-size:13px;color:var(--muted)}
+.big{font-size:24px;font-weight:600;color:var(--text);font-variant-numeric:tabular-nums}
+
+
+.pill{display:inline-block;padding:2px 8px;border-radius:999px;border:1px solid var(--line);font-size:12px;font-weight:600}
+.tablewrap{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:13px;font-variant-numeric:tabular-nums}
+th,td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child,td.l,th.l{text-align:left}
+th{color:var(--muted);font-weight:600;font-size:12px}
+tr:last-child td{border-bottom:0}
+.empty{padding:14px;color:var(--muted)}
+.notes{white-space:normal;color:var(--muted);text-align:left;min-width:220px}
+</style>
+</head>
+<body>
+<main>
+  <div style="display:flex;align-items:baseline;gap:10px;flex-wrap:wrap">
+    <h1>tr1n1ty</h1>
+    <span id="mode" class="pill">…</span>
+    <span class="sub" id="updated"></span>
+    <a href="/runs" style="margin-left:auto;color:var(--accent)">Agent runs →</a>
+  </div>
+  <div class="sub">Live status refreshes every 2 seconds. Speeds while busy are measured between refreshes.</div>
+
+  <div class="grid" id="servers"></div>
+  <div class="grid" id="gpus"></div>
+
+  <h2>Coding suite <span class="sub" id="suiterun"></span></h2>
+  <div class="sub" style="margin-bottom:8px">bigfix (4 bugs in a ~30k-token codebase), feature2 (query language), perf (10-30x speed-up, identical output), jsapp (Node.js store), interp (language interpreter). 20 points each. Full runs only in the summary; best average first.</div>
+  <div class="tablewrap"><table id="suitesum"></table></div>
+  <div class="tablewrap" style="margin-top:8px"><table id="suiteruns"></table></div>
+
+  <h2>Benchmark history</h2>
+  <div class="tablewrap"><table id="bench"></table></div>
+
+  <h2>Recent requests</h2>
+  <div class="tablewrap"><table id="reqs"></table></div>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const f1 = v => v == null ? "–" : (+v).toFixed(1);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+function serverCard(s){
+  const busy = s.slots.filter(x => x.busy);
+  let dot = s.healthy ? (busy.length ? "busy" : "ok") : "bad";
+  let body;
+  if (!s.healthy) body = `<div class="state">Not responding</div>`;
+  else if (!busy.length) body = `<div class="state">Idle · ${s.slots.length} slots</div>`;
+  else body = busy.map(x => {
+    const secs = Math.round(x.elapsed || 0);
+    return !x.decoded
+      ? `<div class="state">Slot ${x.id}: reading prompt · ${secs}s</div>
+         <div class="big">${f1(x.prompt_rate)} <span class="sub">tokens/s average</span></div>
+         <div class="sub">${x.prompt_done.toLocaleString()} tokens read so far${x.prompt_cached ? ` · ${x.prompt_cached.toLocaleString()} reused from cache` : ""} (updates every 2,048 tokens)</div>`
+      : `<div class="state">Slot ${x.id}: writing answer · ${secs}s</div>
+         <div class="big">${f1(x.gen_rate)} <span class="sub">tokens/s</span></div>
+         <div class="sub">${x.decoded.toLocaleString()} tokens written · prompt ${x.prompt_queued.toLocaleString()} tokens${x.prompt_rate ? ` read at ${f1(x.prompt_rate)} t/s` : ""}</div>`;
+  }).join("");
+  return `<div class="card"><div class="head"><span class="dot ${dot}"></span><span class="name">${esc(s.name)}</span><span class="where">${esc(s.where)}</span></div>${body}</div>`;
+}
+
+function gpuCard(g){
+  const pct = g.mem_total ? Math.round(100 * g.mem_used / g.mem_total) : 0;
+  return `<div class="card"><div class="head"><span class="dot ${g.util > 5 ? "busy" : "ok"}"></span><span class="name">GPU ${g.index}: ${esc(g.name)}</span></div>
+    <div class="state">${(g.mem_used/1024).toFixed(1)} / ${(g.mem_total/1024).toFixed(1)} GB memory (${pct}%) · ${g.util.toFixed(0)}% busy · ${g.temp.toFixed(0)} °C${g.power != null ? ` · ${g.power.toFixed(0)} W` : ""}</div></div>`;
+}
+
+async function status(){
+  try{
+    const d = await (await fetch("/api/status")).json();
+    $("servers").innerHTML = d.servers.map(serverCard).join("");
+    $("gpus").innerHTML = (d.gpus || []).map(gpuCard).join("");
+    $("mode").textContent = d.servers.some(x => x.healthy) ? "server up" : "server down";
+    $("updated").textContent = "updated " + new Date().toLocaleTimeString();
+  }catch(e){ $("updated").textContent = "dashboard server not reachable"; }
+}
+
+const TASKS = ["bigfix","feature2","perf","jsapp","interp"];
+function sumTable(rows){
+  return `<tr><th class="l">Model</th><th class="l">Setup</th><th>Runs</th><th>Avg score</th><th>Best</th><th>Avg minutes</th><th class="l">Last run</th></tr>` +
+    (rows.length ? rows.map(g => `<tr><td class="l"><b>${esc(g.model)}</b></td><td class="l">${esc(g.setup)}</td><td>${g.runs}</td><td><b>${f1(g.avg)}</b></td><td>${f1(g.best)}</td><td>${f1(g.avg_min)}</td><td class="l">${esc((g.last||"").slice(0,10))}</td></tr>`).join("")
+     : `<tr><td class="empty" colspan="7">No full runs yet. Run suite/run-suite.sh to add one.</td></tr>`);
+}
+function runsTable(runs, tasks){
+  return `<tr><th class="l">When</th><th class="l">Model</th><th class="l">Label</th>${tasks.map(t=>`<th>${t}</th>`).join("")}<th>Score</th><th>Minutes</th></tr>` +
+    runs.map(r => `<tr><td>${esc((r.time||"").replace("T"," ").slice(0,16))}</td><td class="l">${esc(r.model)}</td><td class="l">${esc(r.label)}</td>${tasks.map(t=>`<td>${r.tasks[t] == null ? "–" : r.tasks[t]}</td>`).join("")}<td><b>${f1(r.points)}</b>${r.max != 100 ? ` / ${r.max}` : ""}</td><td>${f1(r.minutes)}</td></tr>`).join("");
+}
+async function suite(){
+  try{
+    const d = await (await fetch("/api/suite")).json();
+    $("suitesum").innerHTML = sumTable(d.summary);
+    $("suiteruns").innerHTML = d.runs.length ? runsTable(d.runs, TASKS) : "";
+    $("suiterun").textContent = d.running ? "· a suite test is running now" : "";
+    if (d.running) $("mode").textContent = "suite test running";
+  }catch(e){}
+}
+
+async function tables(){
+  try{
+    const b = await (await fetch("/api/bench")).json();
+    $("bench").innerHTML = b.length
+      ? `<tr><th class="l">When</th><th class="l">Model</th><th class="l">Test</th><th>Prompt tokens</th><th>Prompt t/s</th><th>Answer t/s</th><th class="l">Notes</th></tr>` +
+        b.map(r => `<tr><td>${esc(r.time.replace("T"," ").slice(0,16))}</td><td class="l">${esc(r.model)}</td><td class="l">${esc(r.label)}</td><td>${r.prompt_tokens ? r.prompt_tokens.toLocaleString() : "–"}</td><td>${f1(r.prompt_tps)}</td><td>${r.gen_tps == null ? "–" : (+r.gen_tps).toFixed(2)}</td><td class="notes">${esc(r.notes)}</td></tr>`).join("")
+      : `<tr><td class="empty">No benchmarks recorded yet.</td></tr>`;
+    const q = await (await fetch("/api/requests")).json();
+    $("reqs").innerHTML = q.length
+      ? `<tr><th class="l">Finished</th><th class="l">Server</th><th>Prompt tokens</th><th>Prompt t/s</th><th>Answer tokens</th><th>Answer t/s</th><th>Total s</th></tr>` +
+        q.map(r => `<tr><td>${esc(r.time.slice(11,19))}</td><td class="l">${esc(r.server)}</td><td>${r.prompt_tokens ?? "–"}</td><td>${f1(r.prompt_tps)}</td><td>${r.gen_tokens ?? "–"}</td><td>${r.gen_tps == null ? "–" : r.gen_tps.toFixed(2)}</td><td>${f1((r.prompt_s||0)+(r.gen_s||0))}</td></tr>`).join("")
+      : `<tr><td class="empty">No requests since boot.</td></tr>`;
+  }catch(e){}
+}
+status(); tables(); suite();
+setInterval(status, 2000); setInterval(tables, 10000); setInterval(suite, 30000);
+</script>
+</body>
+</html>

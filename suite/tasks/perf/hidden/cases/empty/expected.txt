@@ -1,0 +1,19 @@
+# Activity report
+users:	0
+events:	0 valid, 0 skipped
+total amount:	0.00
+span:	-
+
+## Regions
+
+## Top events
+
+## Top users
+
+## Tags
+
+## Days
+
+## Users
+
+## Events

@@ -1,0 +1,221 @@
+# Activity report
+users:	29
+events:	147 valid, 3 skipped
+total amount:	113068.11
+span:	2025-03-01T00:16:30 .. 2025-03-05T01:36:30
+
+## Regions
+north	45	43458.29	965.74	6	2025-03-02T22:20:30
+east	38	23928.22	629.69	4	2025-03-03T08:22:00
+UNKNOWN	19	15606.97	821.42	2	2025-03-01T00:50:15
+south	24	15059.91	627.50	4	2025-03-04T12:17:30
+west	11	8233.26	748.48	2	2025-03-01T04:55:15
+Zürich	6	5221.97	870.33	2	2025-03-02T00:19:45
+Île-de-France	4	1559.49	389.87	1	2025-03-02T02:34:00
+
+## Top events
+1	e133	u85	2448.34
+2	e15	u107	2434.65
+3	e37	u453	2406.20
+4	e58	u182	2394.01
+5	e124	u76	2364.90
+
+## Top users
+1	u76	Chloé O'Brien	7	9458.24
+2	u245	Ivan Chen	10	8322.12
+3	u107	Hana Begum	5	8235.50
+4	u135	Eve Tanaka	7	8004.26
+5	u182	Olúfẹ́mi García	5	5271.21
+
+## Tags
+qmcj	56
+nzqaqmudp	46
+fwh	25
+xjzfl	24
+ophphdto	13
+
+## Days
+2025-03-01	32	16803.11
+2025-03-02	36	28827.65
+2025-03-03	32	27992.31
+2025-03-04	47	39445.04
+
+## Users
+u107	Hana Begum	north	5	8235.50	2025-03-02T04:21:30	2025-03-04T14:03:00
+u11	Tomás Ivanova	east	4	3116.65	2025-03-01T05:33:45	2025-03-03T10:50:45
+u132	Jürgen Begum	Zürich	6	5221.97	2025-03-01T23:31:15	2025-03-04T20:46:00
+u135	Eve Tanaka	UNKNOWN	7	8004.26	2025-03-01T14:09:30	2025-03-04T16:17:30
+u142	François García	west	6	2962.05	2025-03-01T04:55:15	2025-03-04T13:37:45
+u165	Chloé Nguyễn	south	3	2113.77	2025-03-02T17:15:45	2025-03-04T15:17:15
+u182	Olúfẹ́mi García	west	5	5271.21	2025-03-01T02:43:15	2025-03-04T08:54:45
+u189	Ἀλέξανδρος Dubois	north	5	2790.48	2025-03-01T11:28:00	2025-03-04T18:01:45
+u221	Łukasz Tanaka	east	5	2104.30	2025-03-01T04:07:00	2025-03-04T15:34:45
+u227	Łukasz Rossi	south	3	1240.34	2025-03-01T16:56:30	2025-03-02T11:32:45
+u232	Renée Smith	south	2	1348.89	2025-03-02T13:22:30	2025-03-04T15:57:30
+u245	Ivan Chen	east	10	8322.12	2025-03-01T05:18:30	2025-03-05T01:36:30
+u267	Ivan Øster	south	4	3177.71	2025-03-01T03:24:45	2025-03-04T20:17:30
+u288	María Yılmaz	south	1	99.99	2025-03-01T14:00:30	2025-03-01T16:06:30
+u310	Olúfẹ́mi Smith	north	3	3975.15	2025-03-02T22:20:30	2025-03-04T22:20:45
+u387	Dmitri Kowalski	south	4	2732.91	2025-03-02T23:36:15	2025-03-05T00:50:30
+u435	Zoë Šimek	UNKNOWN	5	2946.84	2025-03-01T00:47:45	2025-03-04T17:26:30
+u450	Olúfẹ́mi Müller	north	7	3218.76	2025-03-01T19:18:45	2025-03-04T20:26:30
+u453	Priya Kowalski	east	7	4844.27	2025-03-01T00:16:30	2025-03-05T00:25:00
+u458	Ana Tanaka	north	5	3478.85	2025-03-01T02:44:00	2025-03-04T20:43:15
+u472	Hana Tanaka	Île-de-France	4	1559.49	2025-03-02T02:34:00	2025-03-03T07:48:00
+u475	Chloé Müller	south	7	4346.30	2025-03-01T07:14:45	2025-03-04T13:24:00
+u510	Björn Tanaka	east	4	2072.74	2025-03-02T06:57:30	2025-03-04T02:00:00
+u547	Ἀλέξανδρος Dubois	east	1	99.99	2025-03-03T15:27:15	2025-03-03T16:45:30
+u550	Björn Šimek	north	3	2928.13	2025-03-02T18:40:00	2025-03-04T19:32:30
+u6	Kenji Rossi	north	5	4598.94	2025-03-01T08:49:30	2025-03-03T06:04:45
+u62	Yusuf Yılmaz	east	7	3368.15	2025-03-01T00:18:45	2025-03-04T14:46:00
+u76	Chloé O'Brien	north	7	9458.24	2025-03-02T07:13:45	2025-03-04T01:22:45
+u85	Quinn Rossi	north	5	4774.24	2025-03-01T23:39:15	2025-03-04T15:42:15
+
+## Events
+e146	u453	Priya Kowalski	2025-03-01T00:16:30	186.2	100.00	eaafbqoe,vltmm,kdgo
+e85	u62	Yusuf Yılmaz	2025-03-01T00:18:45	186.0	100.00	fwh,nzqaqmudp
+e61	u435	Zoë Šimek	2025-03-01T00:47:45	108.5	1644.23	
+e97	u436x	?	2025-03-01T00:50:15	52.0	100.00	
+e89	u182	Olúfẹ́mi García	2025-03-01T02:43:15	180.5	1405.55	
+e92	u458	Ana Tanaka	2025-03-01T02:44:00	91.2	1234.51	xjzfl,qmcj
+e87	u267	Ivan Øster	2025-03-01T03:24:45	107.5	1555.72	nzqaqmudp,wsvuhobik,tholvjdrr,qmcj
+e2	u221	Łukasz Tanaka	2025-03-01T04:07:00	102.5	-89.14	ophphdto
+e35	u142	François García	2025-03-01T04:55:15	45.5	232.15	fwh,nzqaqmudp,xjzfl
+e47	u245	Ivan Chen	2025-03-01T05:18:30	152.5	25.00	fwh,qmcj
+e26	u11	Tomás Ivanova	2025-03-01T05:33:45	110.5	99.99	nzqaqmudp,café
+e149	u11	Tomás Ivanova	2025-03-01T06:38:00	233.8	99.99	ophphdto,qmcj
+e11	u267	Ivan Øster	2025-03-01T06:42:30	46.8	241.58	fwh,wsvuhobik,nzqaqmudp
+e17	u475	Chloé Müller	2025-03-01T07:14:45	80.0	188.17	qmcj
+e45	u245	Ivan Chen	2025-03-01T08:20:45	235.0	2140.70	kfq
+e65	u182	Olúfẹ́mi García	2025-03-01T08:29:30	140.8	100.00	wsvuhobik
+e56	u6	Kenji Rossi	2025-03-01T08:49:30	190.0	2057.17	eaafbqoe
+e3	u189	Ἀλέξανδρος Dubois	2025-03-01T11:28:00	10.0	572.60	nzqaqmudp
+e69	u288	María Yılmaz	2025-03-01T14:00:30	126.0	99.99	eaafbqoe
+e8	u135	Eve Tanaka	2025-03-01T14:09:30	176.5	1013.60	
+e52	u293x	?	2025-03-01T16:38:30	116.8	104.16	nzqaqmudp,qmcj
+e123	u142	François García	2025-03-01T16:55:30	194.2	25.00	
+e40	u227	Łukasz Rossi	2025-03-01T16:56:30	240.0	100.00	tajihw,xjzfl,qmcj,ωmega
+e51	u161x	?	2025-03-01T18:55:15	104.5	74.34	qmcj,eaafbqoe,fwh
+e10	u450	Olúfẹ́mi Müller	2025-03-01T19:18:45	209.8	12.50	kfq,dvfvv,xjzfl,ophphdto
+e118	u453	Priya Kowalski	2025-03-01T19:54:00	77.5	624.38	
+e111	u221	Łukasz Tanaka	2025-03-01T20:18:15	2.5	82.89	qmcj
+e67	u245	Ivan Chen	2025-03-01T20:25:00	0.0	434.17	qmcj,fwh
+e93	u132	Jürgen Begum	2025-03-01T23:31:15	107.8	359.70	eaafbqoe
+e66	u11	Tomás Ivanova	2025-03-01T23:36:30	0.0	931.31	
+e83	u227	Łukasz Rossi	2025-03-01T23:37:45	124.5	1120.35	nzqaqmudp,xjzfl
+e108	u85	Quinn Rossi	2025-03-01T23:39:15	57.2	12.50	ﬁle
+e105	u132	Jürgen Begum	2025-03-02T00:19:45	236.5	1969.00	qmcj,pdaeqefk
+e49	u135	Eve Tanaka	2025-03-02T00:31:30	101.2	1344.63	fwh
+e78	u245	Ivan Chen	2025-03-02T01:09:45	0.0	2125.25	nzqaqmudp
+e25	u6	Kenji Rossi	2025-03-02T01:55:15	215.5	972.11	qmcj
+e126	u472	Hana Tanaka	2025-03-02T02:34:00	226.5	12.50	nzqaqmudp,🎉party,fwh
+e15	u107	Hana Begum	2025-03-02T04:21:30	51.0	2434.65	vltmm
+e86	u135	Eve Tanaka	2025-03-02T05:21:45	102.5	329.75	xjzfl
+e43	u475	Chloé Müller	2025-03-02T05:38:00	120.8	2148.59	qmcj
+e128	u510	Björn Tanaka	2025-03-02T06:57:30	221.5	1222.49	qmcj,nzqaqmudp
+e135	u76	Chloé O'Brien	2025-03-02T07:13:45	180.0	2244.48	nzqaqmudp,wsvuhobik
+e103	u76	Chloé O'Brien	2025-03-02T08:08:30	149.2	12.50	qmcj
+e106	u450	Olúfẹ́mi Müller	2025-03-02T10:00:30	123.2	12.50	über,qmcj,ophphdto,eaafbqoe
+e109	u227	Łukasz Rossi	2025-03-02T10:17:15	75.5	19.99	ntvsgzi,qmcj,nzqaqmudp
+e94	u135	Eve Tanaka	2025-03-02T11:08:00	17.5	2135.81	kfq,nzqaqmudp,qmcj
+e99	u76	Chloé O'Brien	2025-03-02T11:22:30	200.2	1743.64	qmcj,fwh
+e122	u232	Renée Smith	2025-03-02T13:22:30	134.8	1445.57	ntvsgzi,qmcj,nzqaqmudp
+e79	u142	François García	2025-03-02T14:53:30	106.0	99.99	vltmm,nzqaqmudp
+e1	u458	Ana Tanaka	2025-03-02T15:02:45	222.2	12.50	xjzfl,vltmm,fwh
+e23	u472	Hana Tanaka	2025-03-02T15:51:30	153.2	12.50	xjzfl,nzqaqmudp,tholvjdrr
+e27	u142	François García	2025-03-02T16:28:15	0.0	1130.32	東京,wsvuhobik,i̇zmir
+e29	u165	Chloé Nguyễn	2025-03-02T17:15:45	100.2	-56.87	nzqaqmudp
+e44	u221	Łukasz Tanaka	2025-03-02T17:42:30	105.0	100.00	qmcj,ophphdto
+e95	u472	Hana Tanaka	2025-03-02T18:35:15	227.5	12.50	qmcj,xmn,rnhhlw
+e100	u550	Björn Šimek	2025-03-02T18:40:00	0.2	1212.68	xmn
+e131	u245	Ivan Chen	2025-03-02T19:00:15	126.5	165.74	qmcj,kfq
+e112	u135	Eve Tanaka	2025-03-02T20:15:15	75.8	582.48	ntvsgzi
+e22	u85	Quinn Rossi	2025-03-02T20:50:45	90.2	1229.06	straße,vltmm
+e141	u85	Quinn Rossi	2025-03-02T21:03:30	184.8	50.00	ophphdto
+e98	u6	Kenji Rossi	2025-03-02T21:18:15	116.8	5.00	fwh
+e21	u189	Ἀλέξανδρος Dubois	2025-03-02T21:52:15	94.5	50.00	qmcj
+e80	u189	Ἀλέξανδρος Dubois	2025-03-02T21:57:00	226.2	12.50	fwh,xjzfl
+e34	u310	Olúfẹ́mi Smith	2025-03-02T22:20:30	211.0	252.56	nzqaqmudp
+e55	u221	Łukasz Tanaka	2025-03-02T22:37:45	54.2	1372.47	fwh,xjzfl
+e7	u62	Yusuf Yılmaz	2025-03-02T22:50:30	64.2	738.30	rnhhlw,vltmm
+e147	u6	Kenji Rossi	2025-03-02T23:12:00	22.5	1659.96	xjzfl
+e54	u387	Dmitri Kowalski	2025-03-02T23:36:15	77.5	12.50	qmcj
+e107	u165	Chloé Nguyễn	2025-03-03T00:36:45	112.5	1387.73	qmcj
+e101	u107	Hana Begum	2025-03-03T01:17:30	156.2	2053.34	xjzfl,wsvuhobik
+e104	u267	Ivan Øster	2025-03-03T01:19:30	137.2	100.00	ωmega,nzqaqmudp,rpioczx
+e48	u62	Yusuf Yılmaz	2025-03-03T01:22:00	180.8	436.91	xmn,nzqaqmudp,qmcj
+e16	u453	Priya Kowalski	2025-03-03T01:52:30	23.0	-109.51	
+e18	u6	Kenji Rossi	2025-03-03T02:30:45	214.0	-95.30	xjzfl,dvfvv
+e76	u510	Björn Tanaka	2025-03-03T02:52:15	75.0	228.64	
+e124	u76	Chloé O'Brien	2025-03-03T02:55:15	37.2	2364.90	
+e130	u472	Hana Tanaka	2025-03-03T05:35:00	133.0	1521.99	qmcj,xjzfl,nzqaqmudp
+e132	u510	Björn Tanaka	2025-03-03T07:10:00	169.5	25.00	vltmm,nzqaqmudp
+e129	u11	Tomás Ivanova	2025-03-03T07:19:00	211.8	1985.36	
+e30	u475	Chloé Müller	2025-03-03T07:37:15	98.8	19.99	qmcj
+e28	u76	Chloé O'Brien	2025-03-03T08:01:30	25.8	1793.45	ophphdto,xjzfl,qmcj
+e39	u62	Yusuf Yılmaz	2025-03-03T08:06:00	38.2	5.00	fwh,xjzfl
+e5	u453	Priya Kowalski	2025-03-03T08:22:00	189.0	1793.20	piftfjpic
+e75	u76	Chloé O'Brien	2025-03-03T10:16:00	59.2	247.83	qmcj,xjzfl,東京,nzqaqmudp
+e42	u387	Dmitri Kowalski	2025-03-03T11:41:15	85.2	1950.05	fwh,ophphdto
+e136	u475	Chloé Müller	2025-03-03T12:23:45	164.8	908.34	qmcj
+e88	u421x	?	2025-03-03T13:24:15	137.0	1678.70	nzqaqmudp,über
+e142	u547	Ἀλέξανδρος Dubois	2025-03-03T15:27:15	78.2	99.99	fwh,nzqaqmudp
+e50	u450	Olúfẹ́mi Müller	2025-03-03T15:37:30	19.2	99.99	ωmega
+e127	u310	Olúfẹ́mi Smith	2025-03-03T16:51:30	218.8	1361.26	fwh,qmcj,xjzfl
+e32	u132	Jürgen Begum	2025-03-03T16:51:30	185.8	408.63	
+e4	u475	Chloé Müller	2025-03-03T17:40:45	106.8	10.00	qmcj
+e119	u453	Priya Kowalski	2025-03-03T17:45:00	152.2	5.00	ophphdto
+e60	u135	Eve Tanaka	2025-03-03T19:07:00	9.0	2341.42	ωmega
+e121	u435	Zoë Šimek	2025-03-03T19:20:45	149.8	10.00	vltmm
+e115	u300x	?	2025-03-03T20:18:15	56.8	1272.38	dvfvv
+e14	u142	François García	2025-03-03T21:58:00	153.2	1424.77	qmcj
+e84	u182	Olúfẹ́mi García	2025-03-03T22:13:45	125.0	5.00	qmcj
+e82	u107	Hana Begum	2025-03-03T22:33:30	108.5	1623.91	
+e102	u85	Quinn Rossi	2025-03-03T23:17:15	131.5	1034.34	xmn
+e73	u76	Chloé O'Brien	2025-03-04T00:34:45	48.0	1051.44	qmcj,nzqaqmudp
+e53	u182	Olúfẹ́mi García	2025-03-04T01:04:45	40.0	1366.65	xjzfl
+e20	u510	Björn Tanaka	2025-03-04T01:19:45	40.2	596.61	ophphdto
+e114	u435	Zoë Šimek	2025-03-04T01:51:00	157.5	99.99	nzqaqmudp,kdgo
+e63	u107	Hana Begum	2025-03-04T02:19:15	58.2	25.00	nzqaqmudp
+e120	u458	Ana Tanaka	2025-03-04T02:49:00	82.5	549.65	kfq,nzqaqmudp
+e62	u245	Ivan Chen	2025-03-04T03:48:15	0.0	195.41	xjzfl,nzqaqmudp,qmcj
+e37	u453	Priya Kowalski	2025-03-04T04:49:00	104.8	2406.20	qmcj,vltmm
+e117	u62	Yusuf Yılmaz	2025-03-04T05:00:15	47.5	19.99	
+e19	u189	Ἀλέξανδρος Dubois	2025-03-04T05:07:45	226.2	5.00	vltmm
+e6	u245	Ivan Chen	2025-03-04T06:26:00	142.0	2318.74	
+e58	u182	Olúfẹ́mi García	2025-03-04T06:26:45	148.0	2394.01	qmcj
+e71	u435	Zoë Šimek	2025-03-04T07:58:00	111.5	1187.62	fwh
+e77	u550	Björn Šimek	2025-03-04T08:10:00	202.2	1702.95	qmcj
+e145	u132	Jürgen Begum	2025-03-04T09:45:00	189.0	205.39	nzqaqmudp
+e74	u62	Yusuf Yılmaz	2025-03-04T09:48:30	52.5	-61.60	qmcj
+e68	u475	Chloé Müller	2025-03-04T09:52:30	211.5	99.99	kfq,nzqaqmudp,straße,fwh
+e31	u142	François García	2025-03-04T10:32:00	185.8	49.82	qmcj,ophphdto,nzqaqmudp
+e138	u475	Chloé Müller	2025-03-04T11:05:00	116.5	971.22	vltmm,nzqaqmudp,qmcj
+e113	u450	Olúfẹ́mi Müller	2025-03-04T11:32:15	71.8	2060.47	fwh,xjzfl,nzqaqmudp,piftfjpic
+e150	u387	Dmitri Kowalski	2025-03-04T12:04:15	120.5	745.36	fwh,xjzfl
+e137	u232	Renée Smith	2025-03-04T12:17:30	220.0	-96.68	tholvjdrr,nzqaqmudp,qmcj,ωmega
+e134	u357x	?	2025-03-04T12:36:45	76.2	1326.29	eaafbqoe
+e64	u221	Łukasz Tanaka	2025-03-04T13:16:45	138.0	638.08	
+e9	u62	Yusuf Yılmaz	2025-03-04T13:18:00	88.0	2129.55	qmcj
+e96	u107	Hana Begum	2025-03-04T13:40:00	23.0	2098.60	qmcj,fwh
+e139	u450	Olúfẹ́mi Müller	2025-03-04T13:41:30	116.8	10.00	qmcj
+e133	u85	Quinn Rossi	2025-03-04T14:06:45	95.5	2448.34	xjzfl
+e46	u435	Zoë Šimek	2025-03-04T14:15:15	191.2	5.00	qmcj
+e72	u458	Ana Tanaka	2025-03-04T14:47:30	197.0	100.00	nzqaqmudp
+e24	u245	Ivan Chen	2025-03-04T14:55:00	156.0	114.15	vip
+e148	u165	Chloé Nguyễn	2025-03-04T15:05:00	12.2	782.91	fwh,東京,ophphdto
+e13	u135	Eve Tanaka	2025-03-04T15:59:30	18.0	256.57	piftfjpic,qmcj,xjzfl
+e33	u245	Ivan Chen	2025-03-04T16:39:30	82.2	777.96	qmcj
+e38	u450	Olúfẹ́mi Müller	2025-03-04T17:02:15	51.8	12.50	wsvuhobik
+e57	u189	Ἀλέξανδρος Dubois	2025-03-04T17:37:30	24.2	2150.38	
+e116	u310	Olúfẹ́mi Smith	2025-03-04T18:29:45	231.0	2361.33	qmcj,nzqaqmudp,wsvuhobik
+e110	u534x	?	2025-03-04T19:14:45	133.8	100.00	nzqaqmudp
+e125	u450	Olúfẹ́mi Müller	2025-03-04T19:15:30	71.0	1010.80	fwh,nzqaqmudp
+e81	u550	Björn Šimek	2025-03-04T19:22:30	10.0	12.50	vltmm,i̇zmir,nzqaqmudp,wsvuhobik
+e70	u267	Ivan Øster	2025-03-04T19:27:00	50.5	1280.41	qmcj,nzqaqmudp
+e143	u132	Jürgen Begum	2025-03-04T19:45:45	37.0	2179.25	nzqaqmudp,vip,npgnlhfz,qmcj
+e87	u453	Priya Kowalski	2025-03-04T20:33:15	231.8	25.00	nzqaqmudp,qmcj
+e144	u458	Ana Tanaka	2025-03-04T20:36:00	7.2	1582.19	ophphdto,nzqaqmudp
+e91	u132	Jürgen Begum	2025-03-04T20:46:00	0.0	100.00	vltmm
+e12	u245	Ivan Chen	2025-03-04T22:29:30	187.0	25.00	qmcj,fwh
+e140	u387	Dmitri Kowalski	2025-03-04T22:32:45	137.8	25.00	

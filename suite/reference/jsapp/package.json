@@ -1,0 +1,11 @@
+{
+  "name": "jlstore",
+  "version": "0.3.0",
+  "description": "Offline-first key-value store backed by an append-only JSON-lines event log",
+  "type": "module",
+  "main": "src/index.js",
+  "bin": { "jls": "bin/jls.js" },
+  "scripts": { "test": "node --test" },
+  "engines": { "node": ">=22" },
+  "license": "MIT"
+}

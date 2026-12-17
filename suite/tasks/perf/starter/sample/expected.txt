@@ -1,0 +1,281 @@
+# Activity report
+users:	27
+events:	146 valid, 4 skipped
+total amount:	124522.11
+span:	2025-03-01T01:50:15 .. 2025-03-04T23:39:45
+
+## Regions
+north	31	28535.20	920.49	3	2025-03-02T15:24:15
+south	23	23131.51	1005.72	2	2025-03-01T07:21:30
+UNKNOWN	16	16702.68	1043.92	3	2025-03-01T07:24:00
+central	21	15710.90	748.14	2	2025-03-01T05:31:15
+Nord-Ost	19	11515.13	606.06	3	2025-03-04T00:30:45
+east	12	11269.59	939.13	2	2025-03-02T04:08:30
+Zürich	5	5977.01	1195.40	2	2025-03-01T06:15:30
+west	9	5676.58	630.73	2	2025-03-03T23:05:45
+Île-de-France	4	3157.83	789.46	2	2025-03-04T21:18:30
+東京	6	2845.68	474.28	1	2025-03-01T17:59:30
+
+## Top events
+1	e72	u320	2461.68
+2	e33	u341	2395.92
+3	e15	u522	2386.41
+4	e110	u517	2355.52
+5	e30	u341	2347.06
+6	e84	u226	2334.12
+7	e111	u42	2322.93
+8	e102	u226	2314.80
+9	e64	u428x	2288.30
+10	e88	u299	2285.01
+11	e16	u561	2272.05
+12	e114	u303	2244.56
+13	e22	u523	2243.59
+14	e59	u129	2207.43
+15	e115	u226	2196.94
+16	e146	u226	2188.56
+17	e49	u303	2094.56
+18	e14	u481	2092.69
+19	e77	u444	2080.01
+20	e92	u303	2033.91
+21	e28	u409	2019.39
+22	e104	u330x	1953.40
+23	e94	u574x	1941.96
+24	e42	u129	1898.35
+25	e27	u115	1861.96
+
+## Top users
+1	u341	Tomás van Dijk	10	13274.77
+2	u226	Uma van Dijk	7	10009.39
+3	u320	Søren Øster	7	8927.08
+4	u303	Søren Straße	9	8472.32
+5	u129	Kenji Nguyễn	11	7617.67
+6	u517	Priya Smith	5	5977.01
+7	u409	Chloé García	8	5801.71
+8	u522	Björn Silva	6	5701.95
+9	u523	Gül Chen	4	5587.91
+10	u47	李 Yılmaz	7	4933.43
+11	u115	Ivan Øster	4	4196.19
+12	u118	李 Müller	6	3897.04
+13	u19	François Øster	4	3157.83
+14	u585	Renée Šimek	5	3018.56
+15	u481	Văn Ivanova	3	3013.62
+16	u42	Chloé O'Brien	6	2845.68
+17	u444	Søren Øster	6	2694.86
+18	u299	Hana Rossi	5	2342.51
+19	u561	Łukasz Straße	3	2223.02
+20	u28	Ana Yılmaz	3	1696.85
+21	u106	Nils Silva	4	1636.18
+22	u41	Nils García	4	1498.23
+23	u306	Xóchitl Kowalski	3	1156.75
+24	u139	Kenji Chen	2	743.15
+25	u564	Ivan Rossi	3	693.05
+
+## Tags
+dpyop	68
+zxqzeq	45
+ivrtxa	29
+szyc	19
+apbjwtss	18
+vgjjspq	12
+tztkota	9
+nplnlar	8
+xaqhyo	6
+ojanrudfu	5
+vip	5
+hufrsfczr	4
+qmlp	4
+uffqha	4
+café	3
+sbphxz	3
+grrhmqlsl	2
+naïve	2
+rhlhvh	2
+über	2
+🎉party	2
+hsdkaaaur	1
+i̇zmir	1
+jdxkxwqn	1
+mzgdpamn	1
+
+## Days
+2025-03-01	39	32426.94
+2025-03-02	34	33289.71
+2025-03-03	37	29037.23
+2025-03-04	36	29768.23
+
+## Users
+u106	Nils Silva	south	4	1636.18	2025-03-01T07:21:30	2025-03-04T01:26:30
+u115	Ivan Øster	central	4	4196.19	2025-03-01T02:58:45	2025-03-03T10:18:45
+u118	李 Müller	central	6	3897.04	2025-03-01T13:45:15	2025-03-03T23:26:15
+u129	Kenji Nguyễn	central	11	7617.67	2025-03-01T05:31:15	2025-03-04T17:18:30
+u139	Kenji Chen	west	2	743.15	2025-03-01T19:33:30	2025-03-04T01:11:15
+u166	Dmitri Begum	north	2	423.92	2025-03-01T13:15:00	2025-03-04T23:25:45
+u19	François Øster	Île-de-France	4	3157.83	2025-03-02T19:05:00	2025-03-04T22:58:15
+u226	Uma van Dijk	south	7	10009.39	2025-03-01T12:12:15	2025-03-04T23:39:45
+u28	Ana Yılmaz	north	3	1696.85	2025-03-03T01:32:30	2025-03-04T00:37:15
+u299	Hana Rossi	east	5	2342.51	2025-03-01T16:20:45	2025-03-04T20:42:30
+u303	Søren Straße	south	9	8472.32	2025-03-01T07:12:45	2025-03-04T19:44:00
+u306	Xóchitl Kowalski	north	3	1156.75	2025-03-02T23:02:00	2025-03-04T14:05:00
+u320	Søren Øster	east	7	8927.08	2025-03-01T02:52:15	2025-03-04T16:20:30
+u341	Tomás van Dijk	north	10	13274.77	2025-03-01T23:59:45	2025-03-04T14:02:30
+u409	Chloé García	Nord-Ost	8	5801.71	2025-03-01T20:39:45	2025-03-04T14:23:15
+u41	Nils García	UNKNOWN	4	1498.23	2025-03-01T05:08:45	2025-03-04T06:58:45
+u42	Chloé O'Brien	東京	6	2845.68	2025-03-01T17:59:30	2025-03-03T16:39:15
+u444	Søren Øster	Nord-Ost	6	2694.86	2025-03-01T07:11:00	2025-03-04T00:36:00
+u47	李 Yılmaz	west	7	4933.43	2025-03-01T22:11:15	2025-03-04T22:05:00
+u481	Văn Ivanova	south	3	3013.62	2025-03-01T19:55:30	2025-03-04T10:39:45
+u517	Priya Smith	Zürich	5	5977.01	2025-03-01T04:24:15	2025-03-04T01:10:00
+u522	Björn Silva	north	6	5701.95	2025-03-02T14:46:45	2025-03-04T17:24:15
+u523	Gül Chen	north	4	5587.91	2025-03-01T09:37:30	2025-03-04T15:00:30
+u561	Łukasz Straße	UNKNOWN	3	2223.02	2025-03-01T01:50:15	2025-03-04T06:40:00
+u564	Ivan Rossi	north	3	693.05	2025-03-01T20:18:30	2025-03-02T20:36:00
+u585	Renée Šimek	Nord-Ost	5	3018.56	2025-03-02T03:22:30	2025-03-04T01:21:45
+u590	Zoë Tanaka	south	0	0.00	-	-
+
+## Events
+e54	u561	Łukasz Straße	2025-03-01T01:50:15	33.5	-74.03	nplnlar,apbjwtss,sbphxz,dpyop
+e94	u574x	?	2025-03-01T01:56:00	183.5	1941.96	ivrtxa,apbjwtss,zxqzeq
+e74	u320	Søren Øster	2025-03-01T02:52:15	2.5	50.00	
+e27	u115	Ivan Øster	2025-03-01T02:58:45	230.5	1861.96	nplnlar
+e78	u517	Priya Smith	2025-03-01T04:24:15	196.0	50.00	xaqhyo,dpyop,szyc
+e57	u41	Nils García	2025-03-01T05:08:45	172.0	1453.25	dpyop,zxqzeq,apbjwtss
+e52	u129	Kenji Nguyễn	2025-03-01T05:31:15	185.8	10.00	vgjjspq,zxqzeq,dpyop
+e64	u428x	?	2025-03-01T05:32:45	179.8	2288.30	dpyop
+e68	u517	Priya Smith	2025-03-01T06:15:30	117.2	608.56	zxqzeq
+e121	u444	Søren Øster	2025-03-01T07:11:00	103.2	38.95	
+e130	u303	Søren Straße	2025-03-01T07:12:45	90.2	-22.05	vgjjspq,dpyop,zxqzeq
+e147	u106	Nils Silva	2025-03-01T07:21:30	209.2	19.99	dpyop,tztkota
+e73	u272x	?	2025-03-01T07:24:00	132.0	427.47	
+e87	u523	Gül Chen	2025-03-01T09:37:30	130.0	1269.46	vgjjspq,rhlhvh
+e21	u106	Nils Silva	2025-03-01T09:52:00	24.8	19.99	café,szyc,dpyop,apbjwtss
+e66	u561	Łukasz Straße	2025-03-01T10:01:45	46.5	25.00	apbjwtss,tztkota
+e1	u226	Uma van Dijk	2025-03-01T12:12:15	114.8	50.00	dpyop,zxqzeq
+e113	u166	Dmitri Begum	2025-03-01T13:15:00	116.5	10.00	qmlp,vgjjspq,ivrtxa,dpyop
+e36	u118	李 Müller	2025-03-01T13:45:15	70.5	19.99	ivrtxa
+e42	u129	Kenji Nguyễn	2025-03-01T15:19:00	205.8	1898.35	dpyop,apbjwtss
+e105	u129	Kenji Nguyễn	2025-03-01T15:48:30	66.5	810.85	dpyop,vip
+e76	u299	Hana Rossi	2025-03-01T16:20:45	0.0	10.00	ivrtxa
+e49	u303	Søren Straße	2025-03-01T17:05:45	96.5	2094.56	
+e22	u523	Gül Chen	2025-03-01T17:45:00	97.5	2243.59	
+e111	u42	Chloé O'Brien	2025-03-01T17:59:30	126.5	2322.93	szyc,dpyop
+e41	u129	Kenji Nguyễn	2025-03-01T18:58:45	95.2	1673.47	
+e7	u517	Priya Smith	2025-03-01T18:59:30	158.0	1729.41	
+e82	u229x	?	2025-03-01T19:13:45	19.5	1338.76	zxqzeq,dpyop
+e44	u129	Kenji Nguyễn	2025-03-01T19:22:30	211.8	50.00	zxqzeq
+e40	u139	Kenji Chen	2025-03-01T19:33:30	10.8	240.71	
+e93	u481	Văn Ivanova	2025-03-01T19:55:30	35.2	589.76	xaqhyo
+e4	u564	Ivan Rossi	2025-03-01T20:18:30	186.2	858.70	apbjwtss,zxqzeq
+e136	u409	Chloé García	2025-03-01T20:39:45	200.5	19.99	hufrsfczr,ivrtxa,jdxkxwqn,zxqzeq
+e17	u47	李 Yılmaz	2025-03-01T22:11:15	35.5	1155.22	dpyop,ivrtxa,hufrsfczr
+e115	u226	Uma van Dijk	2025-03-01T22:31:30	234.2	2196.94	qmlp
+e13	u106	Nils Silva	2025-03-01T23:15:00	171.2	942.21	apbjwtss,zxqzeq,xaqhyo
+e4	u115	Ivan Øster	2025-03-01T23:30:15	60.0	465.52	zxqzeq,ojanrudfu
+e9	u47	李 Yılmaz	2025-03-01T23:36:00	139.0	25.00	apbjwtss
+e148	u341	Tomás van Dijk	2025-03-01T23:59:45	235.0	1712.17	nplnlar
+e70	u320	Søren Øster	2025-03-02T00:59:00	193.8	1504.82	ivrtxa
+e107	u585	Renée Šimek	2025-03-02T03:22:30	38.5	19.99	zxqzeq
+e26	u585	Renée Šimek	2025-03-02T03:53:45	162.0	1680.43	
+e99	u299	Hana Rossi	2025-03-02T04:08:30	204.2	25.00	dpyop,zxqzeq,qmlp
+e142	u226	Uma van Dijk	2025-03-02T04:21:00	121.5	1032.28	xaqhyo
+e145	u564	Ivan Rossi	2025-03-02T04:35:45	110.0	12.50	zxqzeq
+e38	u118	李 Müller	2025-03-02T05:06:15	126.5	310.40	dpyop
+e43	u47	李 Yılmaz	2025-03-02T05:21:15	70.5	656.45	dpyop,ivrtxa
+e140	u115	Ivan Øster	2025-03-02T05:32:45	70.0	1843.71	grrhmqlsl,uffqha,dpyop
+e122	u303	Søren Straße	2025-03-02T05:46:30	208.0	282.60	dpyop,xaqhyo
+e95	u41	Nils García	2025-03-02T05:46:45	137.5	19.99	mzgdpamn
+e71	u47	李 Yılmaz	2025-03-02T06:39:30	101.2	1630.21	zxqzeq
+e103	u320	Søren Øster	2025-03-02T08:00:45	125.0	1503.34	dpyop
+e28	u409	Chloé García	2025-03-02T11:01:30	2.2	2019.39	vip,apbjwtss
+e149	u42	Chloé O'Brien	2025-03-02T11:11:30	182.5	25.00	tztkota,dpyop,naïve
+e37	u517	Priya Smith	2025-03-02T12:27:30	127.8	1233.52	dpyop
+e129	u118	李 Müller	2025-03-02T13:03:30	121.0	1682.01	ivrtxa,dpyop
+e86	u341	Tomás van Dijk	2025-03-02T13:59:45	167.5	1295.39	dpyop,rhlhvh
+e10	u522	Björn Silva	2025-03-02T14:46:45	231.5	309.52	
+e134	u180x	?	2025-03-02T14:58:45	157.0	1691.74	ivrtxa,σίσυφος
+e50	u42	Chloé O'Brien	2025-03-02T15:23:15	39.5	-34.65	
+e96	u341	Tomás van Dijk	2025-03-02T15:24:15	80.5	1831.36	ivrtxa,zxqzeq,qmlp
+e63	u564	Ivan Rossi	2025-03-02T17:08:15	207.8	-178.15	ivrtxa
+e91	u341	Tomás van Dijk	2025-03-02T18:28:15	157.8	809.56	sbphxz,vxlcovqdy,szyc
+e11	u140x	?	2025-03-02T18:29:45	173.5	1385.16	
+e29	u19	François Øster	2025-03-02T19:05:00	139.2	1445.41	zxqzeq,ivrtxa
+e143	u129	Kenji Nguyễn	2025-03-02T21:31:30	54.0	25.00	apbjwtss,dpyop,über
+e15	u522	Björn Silva	2025-03-02T21:35:30	19.2	2386.41	vgjjspq
+e127	u42	Chloé O'Brien	2025-03-02T22:00:30	6.2	99.99	szyc,ivrtxa
+e105	u195x	?	2025-03-02T22:17:30	175.2	899.31	zxqzeq,vip,ivrtxa,dpyop
+e72	u320	Søren Øster	2025-03-02T22:40:45	131.5	2461.68	zxqzeq,tztkota
+e77	u444	Søren Øster	2025-03-02T23:00:30	23.0	2080.01	dpyop
+e123	u306	Xóchitl Kowalski	2025-03-02T23:02:00	107.5	1295.33	dpyop,nplnlar,apbjwtss
+e6	u41	Nils García	2025-03-02T23:30:30	216.5	5.00	
+e47	u303	Søren Straße	2025-03-03T00:38:30	200.5	-116.80	zxqzeq,dpyop,hufrsfczr,nplnlar
+e55	u522	Björn Silva	2025-03-03T00:43:15	45.8	12.50	szyc,tztkota
+e61	u320	Søren Øster	2025-03-03T01:16:00	229.5	1545.57	ivrtxa
+e25	u252x	?	2025-03-03T01:22:00	204.2	1055.33	szyc,vgjjspq
+e83	u28	Ana Yılmaz	2025-03-03T01:32:30	200.8	1598.28	dpyop,zxqzeq,apbjwtss
+e30	u341	Tomás van Dijk	2025-03-03T02:17:30	72.2	2347.06	
+e79	u42	Chloé O'Brien	2025-03-03T02:33:15	43.2	332.29	dpyop
+e18	u444	Søren Øster	2025-03-03T03:35:30	59.5	25.00	apbjwtss,dpyop
+e53	u585	Renée Šimek	2025-03-03T05:07:15	127.0	943.70	zxqzeq
+e133	u303	Søren Straße	2025-03-03T05:31:30	194.5	1530.34	ojanrudfu,vgjjspq
+e62	u444	Søren Øster	2025-03-03T06:12:30	147.0	218.84	zxqzeq
+e112	u341	Tomás van Dijk	2025-03-03T06:30:45	36.2	159.00	dpyop,nvflrw
+e81	u115	Ivan Øster	2025-03-03T07:01:00	197.8	25.00	
+e33	u341	Tomás van Dijk	2025-03-03T09:26:45	111.0	2395.92	zxqzeq,dpyop
+e39	u129	Kenji Nguyễn	2025-03-03T09:39:00	198.2	25.00	dpyop
+e139	u118	李 Müller	2025-03-03T10:21:30	112.8	5.00	dpyop,zxqzeq
+e109	u523	Gül Chen	2025-03-03T10:37:30	106.2	930.55	yyawoix
+e8	u481	Văn Ivanova	2025-03-03T11:06:15	233.0	331.17	dpyop
+e104	u330x	?	2025-03-03T12:17:45	69.0	1953.40	vgjjspq,ojanrudfu
+e92	u303	Søren Straße	2025-03-03T13:26:00	74.5	2033.91	dpyop,naïve,ivrtxa
+e126	u42	Chloé O'Brien	2025-03-03T14:00:30	158.8	100.12	dpyop
+e65	u522	Björn Silva	2025-03-03T14:16:30	157.5	576.12	vip,szyc,zxqzeq
+e100	u444	Søren Øster	2025-03-03T14:21:45	113.0	142.06	dpyop,ojanrudfu,ivrtxa
+e132	u320	Søren Øster	2025-03-03T14:52:45	138.8	1830.27	ivrtxa,hufrsfczr,tztkota
+e32	u409	Chloé García	2025-03-03T17:43:45	99.5	305.43	dpyop
+e67	u341	Tomás van Dijk	2025-03-03T19:29:30	213.2	1731.29	nplnlar,dpyop
+e150	u28	Ana Yılmaz	2025-03-03T19:51:45	77.2	-120.12	dpyop,hsdkaaaur,vip
+e138	u118	李 Müller	2025-03-03T20:28:00	6.2	1859.65	dpyop,ivrtxa
+e120	u341	Tomás van Dijk	2025-03-03T20:37:00	16.8	90.23	szyc,ivrtxa
+e23	u585	Renée Šimek	2025-03-03T21:32:15	229.5	274.44	zxqzeq,szyc,dpyop
+e90	u47	李 Yılmaz	2025-03-03T21:34:00	102.5	-40.42	ivrtxa
+e58	u306	Xóchitl Kowalski	2025-03-03T21:35:45	92.5	50.00	uffqha,zxqzeq
+e131	u129	Kenji Nguyễn	2025-03-03T21:39:00	109.2	885.93	nplnlar
+e116	u28	Ana Yılmaz	2025-03-03T21:50:15	167.0	218.69	szyc,apbjwtss,nplnlar,dpyop
+e5	u118	李 Müller	2025-03-03T21:51:45	94.5	19.99	szyc,dpyop,ivrtxa
+e35	u47	李 Yılmaz	2025-03-03T23:05:45	190.5	1406.97	zxqzeq,dpyop
+e110	u517	Priya Smith	2025-03-03T23:07:30	122.5	2355.52	ωmega,dpyop
+e119	u585	Renée Šimek	2025-03-04T00:10:00	71.5	100.00	dpyop
+e128	u444	Søren Øster	2025-03-04T00:30:45	5.2	190.00	zxqzeq,dpyop
+e80	u139	Kenji Chen	2025-03-04T00:59:15	12.0	502.44	szyc,xaqhyo,🎉party
+e45	u409	Chloé García	2025-03-04T01:21:15	235.5	347.55	dpyop
+e114	u303	Søren Straße	2025-03-04T01:22:45	91.8	2244.56	szyc,dpyop,vgjjspq
+e51	u106	Nils Silva	2025-03-04T01:25:00	1.5	653.99	ivrtxa
+e69	u409	Chloé García	2025-03-04T01:52:30	78.5	850.60	zxqzeq,sbphxz
+e88	u299	Hana Rossi	2025-03-04T02:38:00	22.8	2285.01	zxqzeq
+e75	u41	Nils García	2025-03-04T03:11:00	227.8	19.99	
+e2	u409	Chloé García	2025-03-04T03:15:15	186.8	5.00	apbjwtss,szyc,zxqzeq,dpyop
+e135	u299	Hana Rossi	2025-03-04T03:56:00	170.0	10.00	ivrtxa,tztkota
+e16	u561	Łukasz Straße	2025-03-04T04:36:00	124.0	2272.05	zxqzeq,tztkota,dpyop
+e59	u129	Kenji Nguyễn	2025-03-04T05:12:00	102.5	2207.43	zxqzeq
+e84	u226	Uma van Dijk	2025-03-04T05:26:15	80.0	2334.12	
+e98	u409	Chloé García	2025-03-04T09:11:30	92.0	593.25	dpyop
+e60	u303	Søren Straße	2025-03-04T09:23:15	218.0	-21.59	ivrtxa,dpyop,grrhmqlsl,café
+e14	u481	Văn Ivanova	2025-03-04T10:39:45	0.0	2092.69	ivrtxa,dpyop,café,über
+e108	u523	Gül Chen	2025-03-04T11:24:30	216.0	1144.31	
+e106	u320	Søren Øster	2025-03-04T12:59:30	201.0	31.40	ojanrudfu,tztkota,szyc
+e144	u341	Tomás van Dijk	2025-03-04T13:29:15	33.2	902.79	zxqzeq
+e137	u306	Xóchitl Kowalski	2025-03-04T13:52:15	12.8	-188.58	zxqzeq
+e56	u409	Chloé García	2025-03-04T13:54:15	29.0	1660.50	szyc,zxqzeq,dpyop
+e20	u522	Björn Silva	2025-03-04T14:09:30	66.8	637.26	vgjjspq,dpyop
+e97	u129	Kenji Nguyễn	2025-03-04T15:04:30	134.0	-68.35	dpyop
+e101	u129	Kenji Nguyễn	2025-03-04T15:05:30	0.0	99.99	dpyop,szyc
+e85	u226	Uma van Dijk	2025-03-04T16:10:15	5.0	-107.31	dpyop
+e19	u19	François Øster	2025-03-04T16:12:15	234.0	99.99	vgjjspq,dpyop,uffqha
+e34	u522	Björn Silva	2025-03-04T16:57:45	26.5	1780.14	zxqzeq,dpyop,apbjwtss
+e146	u226	Uma van Dijk	2025-03-04T17:20:00	60.5	2188.56	zxqzeq,strasse
+e124	u303	Søren Straße	2025-03-04T18:28:45	75.2	446.79	uffqha,zxqzeq
+e117	u299	Hana Rossi	2025-03-04T19:53:00	49.5	12.50	zxqzeq,dpyop,i̇zmir
+e48	u47	李 Yılmaz	2025-03-04T19:53:30	131.5	100.00	zxqzeq,ivrtxa,apbjwtss
+e125	u19	François Øster	2025-03-04T21:01:45	116.5	622.68	zxqzeq
+e12	u19	François Øster	2025-03-04T21:18:30	29.0	989.75	🎉party,rgnbplsrg
+e3	u166	Dmitri Begum	2025-03-04T22:09:00	76.8	413.92	dpyop,szyc,ivrtxa,vgjjspq
+e102	u226	Uma van Dijk	2025-03-04T23:15:00	24.8	2314.80	

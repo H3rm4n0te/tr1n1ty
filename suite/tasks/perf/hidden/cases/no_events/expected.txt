@@ -1,0 +1,22 @@
+# Activity report
+users:	3
+events:	0 valid, 3 skipped
+total amount:	0.00
+span:	-
+
+## Regions
+
+## Top events
+
+## Top users
+
+## Tags
+
+## Days
+
+## Users
+u1	Cy	west	0	0.00	-	-
+u10	Al	UNKNOWN	0	0.00	-	-
+u2	Bob	east	0	0.00	-	-
+
+## Events
