@@ -1,0 +1,6 @@
+k1
+k2
+same A
+mine
+same B
+k3

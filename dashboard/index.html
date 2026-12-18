@@ -49,8 +49,8 @@ tr:last-child td{border-bottom:0}
   <div class="grid" id="servers"></div>
   <div class="grid" id="gpus"></div>
 
-  <h2>Coding suite <span class="sub" id="suiterun"></span></h2>
-  <div class="sub" style="margin-bottom:8px">bigfix (4 bugs in a ~30k-token codebase), feature2 (query language), perf (10-30x speed-up, identical output), jsapp (Node.js store), interp (language interpreter). 20 points each. Full runs only in the summary; best average first.</div>
+  <h2>tr1n1ty task library <span class="sub" id="suiterun"></span></h2>
+  <div class="sub" style="margin-bottom:8px">One row per model + setup (label without the trailing rN). Each cell = average points out of 20 over every graded attempt of that task (n = attempts, worst shown when it differs). Score % = average over the tasks covered. Hover a task name for its catalog entry.</div>
   <div class="tablewrap"><table id="suitesum"></table></div>
   <div class="tablewrap" style="margin-top:8px"><table id="suiteruns"></table></div>
 
@@ -100,21 +100,25 @@ async function status(){
   }catch(e){ $("updated").textContent = "dashboard server not reachable"; }
 }
 
-const TASKS = ["bigfix","feature2","perf","jsapp","interp"];
-function sumTable(rows){
-  return `<tr><th class="l">Model</th><th class="l">Setup</th><th>Runs</th><th>Avg score</th><th>Best</th><th>Avg minutes</th><th class="l">Last run</th></tr>` +
-    (rows.length ? rows.map(g => `<tr><td class="l"><b>${esc(g.model)}</b></td><td class="l">${esc(g.setup)}</td><td>${g.runs}</td><td><b>${f1(g.avg)}</b></td><td>${f1(g.best)}</td><td>${f1(g.avg_min)}</td><td class="l">${esc((g.last||"").slice(0,10))}</td></tr>`).join("")
-     : `<tr><td class="empty" colspan="7">No full runs yet. Run suite/run-suite.sh to add one.</td></tr>`);
+function cell(c){
+  if (!c) return `<td class="empty">–</td>`;
+  const col = c.avg >= 19 ? "var(--ok)" : c.avg >= 12 ? "var(--warn,#c98a00)" : "var(--bad)";
+  return `<td style="color:${col}"><b>${f1(c.avg)}</b><span class="sub"> ×${c.n}${c.worst < c.avg ? " · min " + f1(c.worst) : ""}</span></td>`;
+}
+function sumTable(rows, tasks){
+  return `<tr><th class="l">Model</th><th class="l">Setup</th><th>Runs</th>${tasks.map(t=>`<th>${esc(t)}</th>`).join("")}<th>Score %</th><th>Tasks</th><th>Avg minutes / run</th></tr>` +
+    (rows.length ? rows.map(g => `<tr><td class="l"><b>${esc(g.model)}</b></td><td class="l">${esc(g.setup)}</td><td>${g.runs}</td>${tasks.map(t=>cell(g.cells[t])).join("")}<td><b>${f1(g.pct)}</b></td><td>${g.tasks_covered}</td><td>${g.avg_min == null ? "–" : f1(g.avg_min)}</td></tr>`).join("")
+     : `<tr><td class="empty" colspan="${tasks.length+6}">No runs yet. Run library/run.sh to add one.</td></tr>`);
 }
 function runsTable(runs, tasks){
-  return `<tr><th class="l">When</th><th class="l">Model</th><th class="l">Label</th>${tasks.map(t=>`<th>${t}</th>`).join("")}<th>Score</th><th>Minutes</th></tr>` +
-    runs.map(r => `<tr><td>${esc((r.time||"").replace("T"," ").slice(0,16))}</td><td class="l">${esc(r.model)}</td><td class="l">${esc(r.label)}</td>${tasks.map(t=>`<td>${r.tasks[t] == null ? "–" : r.tasks[t]}</td>`).join("")}<td><b>${f1(r.points)}</b>${r.max != 100 ? ` / ${r.max}` : ""}</td><td>${f1(r.minutes)}</td></tr>`).join("");
+  return `<tr><th class="l">When</th><th class="l">Model</th><th class="l">Label</th>${tasks.map(t=>`<th>${esc(t)}</th>`).join("")}<th>Score</th><th>Minutes</th></tr>` +
+    runs.map(r => `<tr><td>${esc((r.time||"").replace("T"," ").slice(0,16))}</td><td class="l">${esc(r.model)}</td><td class="l">${esc(r.label)}</td>${tasks.map(t=>`<td>${r.tasks[t] == null ? "–" : r.tasks[t]}</td>`).join("")}<td><b>${f1(r.points)}</b> / ${r.max}</td><td>${f1(r.minutes)}</td></tr>`).join("");
 }
 async function suite(){
   try{
     const d = await (await fetch("/api/suite")).json();
-    $("suitesum").innerHTML = sumTable(d.summary);
-    $("suiteruns").innerHTML = d.runs.length ? runsTable(d.runs, TASKS) : "";
+    $("suitesum").innerHTML = sumTable(d.summary, d.tasks);
+    $("suiteruns").innerHTML = d.runs.length ? runsTable(d.runs, d.tasks) : "";
     $("suiterun").textContent = d.running ? "· a suite test is running now" : "";
     if (d.running) $("mode").textContent = "suite test running";
   }catch(e){}

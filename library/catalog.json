@@ -1,0 +1,28 @@
+{
+  "_about": "tr1n1ty task library. Every task is worth 20 points. timeout = seconds per task. origin = where the task first appeared (old suite v1/v2/v3 or v3 spare). profiles: quick (~1 h, smoke test), core (~4 h, setting changes), full = every task.",
+  "profiles": {
+    "quick": ["bigfix", "bash", "otp"],
+    "core": ["migrate", "otp", "android", "swift", "blackbox", "perf", "interp", "bash"]
+  },
+  "tasks": {
+    "bugfix":         {"origin": "v1",    "lang": ["python"],              "skills": ["bugfix"],                          "timeout": 2400},
+    "feature":        {"origin": "v1",    "lang": ["python"],              "skills": ["feature"],                         "timeout": 2400},
+    "refactor":       {"origin": "v1",    "lang": ["python"],              "skills": ["refactor"],                        "timeout": 2400},
+    "bash":           {"origin": "v1",    "lang": ["bash"],                "skills": ["scratch", "cli", "error-handling"],"timeout": 2400},
+    "csvq":           {"origin": "v1",    "lang": ["python"],              "skills": ["scratch", "cli"],                  "timeout": 3600},
+    "bigfix":         {"origin": "v2",    "lang": ["python"],              "skills": ["bugfix", "large-codebase"],        "timeout": 2400},
+    "feature2":       {"origin": "v2",    "lang": ["python"],              "skills": ["feature", "parser"],               "timeout": 2400},
+    "perf":           {"origin": "v2",    "lang": ["python"],              "skills": ["performance"],                     "timeout": 2400},
+    "jsapp":          {"origin": "v2",    "lang": ["javascript"],          "skills": ["feature", "concurrency"],          "timeout": 2400},
+    "interp":         {"origin": "v2",    "lang": ["python"],              "skills": ["scratch", "parser"],               "timeout": 2400},
+    "migrate":        {"origin": "v3",    "lang": ["elixir", "sql"],       "skills": ["migrations", "database", "concurrency", "bugfix"], "timeout": 2700},
+    "otp":            {"origin": "v3",    "lang": ["elixir"],              "skills": ["concurrency", "bugfix", "feature"],"timeout": 2700},
+    "android":        {"origin": "v3",    "lang": ["kotlin"],              "skills": ["concurrency", "bugfix", "feature", "mobile"], "timeout": 2700},
+    "swift":          {"origin": "v3",    "lang": ["swift"],               "skills": ["concurrency", "bugfix", "feature", "mobile"], "timeout": 2700},
+    "blackbox":       {"origin": "v3",    "lang": ["python"],              "skills": ["reverse-engineering", "scratch"],  "timeout": 2700},
+    "merge":          {"origin": "spare", "lang": ["python"],              "skills": ["algorithm", "scratch"],            "timeout": 2700},
+    "migrate-sqlite": {"origin": "spare", "lang": ["python", "sql"],       "skills": ["migrations", "database"],          "timeout": 2700},
+    "sched-asyncio":  {"origin": "spare", "lang": ["python"],              "skills": ["concurrency", "bugfix", "feature"],"timeout": 2700},
+    "cache-c":        {"origin": "spare", "lang": ["c"],                   "skills": ["concurrency", "memory-safety", "bugfix", "feature"], "timeout": 2700}
+  }
+}

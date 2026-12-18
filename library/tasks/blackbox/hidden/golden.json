@@ -1,0 +1,4378 @@
+[
+{
+"group": "basic",
+"name": "ws_default",
+"args": [
+"sales.txt"
+],
+"stdin": "",
+"files": {
+"sales.txt": "region qty price item\nnorth 12 3.50 widget\nsouth 7 12.25 gadget\neast 30 0.99 bolt\nwest 7 4.5 nut\nnorth 3 120 engine\n"
+},
+"exit": 0,
+"stdout": "region  qty  price  item\nnorth    12   3.50  widget\nsouth     7  12.25  gadget\neast     30   0.99  bolt\nwest      7    4.5  nut\nnorth     3    120  engine\n",
+"stderr": ""
+},
+{
+"group": "basic",
+"name": "stdin_default",
+"args": [],
+"stdin": "region qty price item\nnorth 12 3.50 widget\nsouth 7 12.25 gadget\neast 30 0.99 bolt\nwest 7 4.5 nut\nnorth 3 120 engine\n",
+"files": {},
+"exit": 0,
+"stdout": "region  qty  price  item\nnorth    12   3.50  widget\nsouth     7  12.25  gadget\neast     30   0.99  bolt\nwest      7    4.5  nut\nnorth     3    120  engine\n",
+"stderr": ""
+},
+{
+"group": "basic",
+"name": "sep_pipe",
+"args": [
+"-S",
+" | ",
+"sales.txt"
+],
+"stdin": "",
+"files": {
+"sales.txt": "region qty price item\nnorth 12 3.50 widget\nsouth 7 12.25 gadget\neast 30 0.99 bolt\nwest 7 4.5 nut\nnorth 3 120 engine\n"
+},
+"exit": 0,
+"stdout": "region | qty | price | item\nnorth  |  12 |  3.50 | widget\nsouth  |   7 | 12.25 | gadget\neast   |  30 |  0.99 | bolt\nwest   |   7 |   4.5 | nut\nnorth  |   3 |   120 | engine\n",
+"stderr": ""
+},
+{
+"group": "basic",
+"name": "sep_empty",
+"args": [
+"--sep=",
+"sales.txt"
+],
+"stdin": "",
+"files": {
+"sales.txt": "region qty price item\nnorth 12 3.50 widget\nsouth 7 12.25 gadget\neast 30 0.99 bolt\nwest 7 4.5 nut\nnorth 3 120 engine\n"
+},
+"exit": 0,
+"stdout": "regionqtypriceitem\nnorth  12 3.50widget\nsouth   712.25gadget\neast   30 0.99bolt\nwest    7  4.5nut\nnorth   3  120engine\n",
+"stderr": ""
+},
+{
+"group": "basic",
+"name": "rule",
+"args": [
+"-r",
+"sales.txt"
+],
+"stdin": "",
+"files": {
+"sales.txt": "region qty price item\nnorth 12 3.50 widget\nsouth 7 12.25 gadget\neast 30 0.99 bolt\nwest 7 4.5 nut\nnorth 3 120 engine\n"
+},
+"exit": 0,
+"stdout": "region  qty  price  item\n------  ---  -----  ------\nnorth    12   3.50  widget\nsouth     7  12.25  gadget\neast     30   0.99  bolt\nwest      7    4.5  nut\nnorth     3    120  engine\n",
+"stderr": ""
+},
+{
+"group": "basic",
+"name": "rule_sep",
+"args": [
+"--rule",
+"-S",
+"|",
+"sales.txt"
+],
+"stdin": "",
+"files": {
+"sales.txt": "region qty price item\nnorth 12 3.50 widget\nsouth 7 12.25 gadget\neast 30 0.99 bolt\nwest 7 4.5 nut\nnorth 3 120 engine\n"
+},
+"exit": 0,
+"stdout": "region|qty|price|item\n------|---|-----|------\nnorth | 12| 3.50|widget\nsouth |  7|12.25|gadget\neast  | 30| 0.99|bolt\nwest  |  7|  4.5|nut\nnorth |  3|  120|engine\n",
+"stderr": ""
+},
+{
+"group": "basic",
+"name": "no_header",
+"args": [
+"-H",
+"sales.txt"
+],
+"stdin": "",
+"files": {
+"sales.txt": "region qty price item\nnorth 12 3.50 widget\nsouth 7 12.25 gadget\neast 30 0.99 bolt\nwest 7 4.5 nut\nnorth 3 120 engine\n"
+},
+"exit": 0,
+"stdout": "region  qty  price  item\nnorth   12   3.50   widget\nsouth   7    12.25  gadget\neast    30   0.99   bolt\nwest    7    4.5    nut\nnorth   3    120    engine\n",
+"stderr": ""
+},
+{
+"group": "basic",
+"name": "no_header_rule",
+"args": [
+"-H",
+"-r",
+"sales.txt"
+],
+"stdin": "",
+"files": {
+"sales.txt": "region qty price item\nnorth 12 3.50 widget\nsouth 7 12.25 gadget\neast 30 0.99 bolt\nwest 7 4.5 nut\nnorth 3 120 engine\n"
+},
+"exit": 0,
+"stdout": "region  qty  price  item\nnorth   12   3.50   widget\nsouth   7    12.25  gadget\neast    30   0.99   bolt\nwest    7    4.5    nut\nnorth   3    120    engine\n",
+"stderr": ""
+},
+{
+"group": "basic",
+"name": "ragged",
+"args": [],
+"stdin": "a b c\n1 2\n3 4 5 6 7\nx\n",
+"files": {},
+"exit": 0,
+"stdout": "a  b  c  4  5\n1  2\n3  4  5  6  7\nx\n",
+"stderr": ""
+},
+{
+"group": "basic",
+"name": "crlf_blank_lines",
+"args": [],
+"stdin": "k v\r\n\r\none 1\r\n\n   \n\ttwo\t22\r\n",
+"files": {},
+"exit": 0,
+"stdout": "k     v\none   1\ntwo  22\n",
+"stderr": ""
+},
+{
+"group": "basic",
+"name": "header_only",
+"args": [
+"-r"
+],
+"stdin": "alpha beta gamma\n",
+"files": {},
+"exit": 0,
+"stdout": "alpha  beta  gamma\n-----  ----  -----\n",
+"stderr": ""
+},
+{
+"group": "basic",
+"name": "empty_input",
+"args": [
+"-r",
+"--sum"
+],
+"stdin": "",
+"files": {},
+"exit": 0,
+"stdout": "",
+"stderr": ""
+},
+{
+"group": "basic",
+"name": "no_trailing_newline",
+"args": [],
+"stdin": "x y\nlong-value 2",
+"files": {},
+"exit": 0,
+"stdout": "x           y\nlong-value  2\n",
+"stderr": ""
+},
+{
+"group": "columns",
+"name": "names",
+"args": [
+"-d",
+",",
+"-c",
+"city,name",
+"people.csv"
+],
+"stdin": "",
+"files": {
+"people.csv": "name,age,city,score\nAlice,34,Paris,88.5\nbob,27,Berlin,92\nCarol,34,Tokyo,79.25\ndave,,Rome,\nEve,41,Oslo,100\n"
+},
+"exit": 0,
+"stdout": "city    name\nParis   Alice\nBerlin  bob\nTokyo   Carol\nRome    dave\nOslo    Eve\n",
+"stderr": ""
+},
+{
+"group": "columns",
+"name": "indexes",
+"args": [
+"-d",
+",",
+"-c",
+"3,1",
+"people.csv"
+],
+"stdin": "",
+"files": {
+"people.csv": "name,age,city,score\nAlice,34,Paris,88.5\nbob,27,Berlin,92\nCarol,34,Tokyo,79.25\ndave,,Rome,\nEve,41,Oslo,100\n"
+},
+"exit": 0,
+"stdout": "city    name\nParis   Alice\nBerlin  bob\nTokyo   Carol\nRome    dave\nOslo    Eve\n",
+"stderr": ""
+},
+{
+"group": "columns",
+"name": "range",
+"args": [
+"-d",
+",",
+"-c",
+"2-3",
+"people.csv"
+],
+"stdin": "",
+"files": {
+"people.csv": "name,age,city,score\nAlice,34,Paris,88.5\nbob,27,Berlin,92\nCarol,34,Tokyo,79.25\ndave,,Rome,\nEve,41,Oslo,100\n"
+},
+"exit": 0,
+"stdout": "age  city\n 34  Paris\n 27  Berlin\n 34  Tokyo\n     Rome\n 41  Oslo\n",
+"stderr": ""
+},
+{
+"group": "columns",
+"name": "open_range",
+"args": [
+"-d",
+",",
+"-c",
+"3-",
+"people.csv"
+],
+"stdin": "",
+"files": {
+"people.csv": "name,age,city,score\nAlice,34,Paris,88.5\nbob,27,Berlin,92\nCarol,34,Tokyo,79.25\ndave,,Rome,\nEve,41,Oslo,100\n"
+},
+"exit": 0,
+"stdout": "city    score\nParis    88.5\nBerlin     92\nTokyo   79.25\nRome\nOslo      100\n",
+"stderr": ""
+},
+{
+"group": "columns",
+"name": "reverse_range",
+"args": [
+"-d",
+",",
+"-c",
+"4-2",
+"people.csv"
+],
+"stdin": "",
+"files": {
+"people.csv": "name,age,city,score\nAlice,34,Paris,88.5\nbob,27,Berlin,92\nCarol,34,Tokyo,79.25\ndave,,Rome,\nEve,41,Oslo,100\n"
+},
+"exit": 0,
+"stdout": "score  city    age\n 88.5  Paris    34\n   92  Berlin   27\n79.25  Tokyo    34\n       Rome\n  100  Oslo     41\n",
+"stderr": ""
+},
+{
+"group": "columns",
+"name": "duplicate",
+"args": [
+"-d",
+",",
+"-c",
+"name,1,name",
+"people.csv"
+],
+"stdin": "",
+"files": {
+"people.csv": "name,age,city,score\nAlice,34,Paris,88.5\nbob,27,Berlin,92\nCarol,34,Tokyo,79.25\ndave,,Rome,\nEve,41,Oslo,100\n"
+},
+"exit": 0,
+"stdout": "name   name   name\nAlice  Alice  Alice\nbob    bob    bob\nCarol  Carol  Carol\ndave   dave   dave\nEve    Eve    Eve\n",
+"stderr": ""
+},
+{
+"group": "columns",
+"name": "mixed",
+"args": [
+"-d",
+",",
+"--columns=score,1-2",
+"people.csv"
+],
+"stdin": "",
+"files": {
+"people.csv": "name,age,city,score\nAlice,34,Paris,88.5\nbob,27,Berlin,92\nCarol,34,Tokyo,79.25\ndave,,Rome,\nEve,41,Oslo,100\n"
+},
+"exit": 0,
+"stdout": "score  name   age\n 88.5  Alice   34\n   92  bob     27\n79.25  Carol   34\n       dave\n  100  Eve     41\n",
+"stderr": ""
+},
+{
+"group": "columns",
+"name": "attached",
+"args": [
+"-d,",
+"-cage",
+"people.csv"
+],
+"stdin": "",
+"files": {
+"people.csv": "name,age,city,score\nAlice,34,Paris,88.5\nbob,27,Berlin,92\nCarol,34,Tokyo,79.25\ndave,,Rome,\nEve,41,Oslo,100\n"
+},
+"exit": 0,
+"stdout": "age\n 34\n 27\n 34\n\n 41\n",
+"stderr": ""
+},
+{
+"group": "columns",
+"name": "no_header_index",
+"args": [
+"-H",
+"-c",
+"3,1",
+"sales.txt"
+],
+"stdin": "",
+"files": {
+"sales.txt": "region qty price item\nnorth 12 3.50 widget\nsouth 7 12.25 gadget\neast 30 0.99 bolt\nwest 7 4.5 nut\nnorth 3 120 engine\n"
+},
+"exit": 0,
+"stdout": "price  region\n3.50   north\n12.25  south\n0.99   east\n4.5    west\n120    north\n",
+"stderr": ""
+},
+{
+"group": "columns",
+"name": "ragged_names",
+"args": [
+"-c",
+"4,1"
+],
+"stdin": "a b\n1 2 3 4\n",
+"files": {},
+"exit": 0,
+"stdout": "4  a\n4  1\n",
+"stderr": ""
+},
+{
+"group": "columns",
+"name": "last_wins",
+"args": [
+"-c",
+"1",
+"-c",
+"item,qty",
+"sales.txt"
+],
+"stdin": "",
+"files": {
+"sales.txt": "region qty price item\nnorth 12 3.50 widget\nsouth 7 12.25 gadget\neast 30 0.99 bolt\nwest 7 4.5 nut\nnorth 3 120 engine\n"
+},
+"exit": 0,
+"stdout": "item    qty\nwidget   12\ngadget    7\nbolt     30\nnut       7\nengine    3\n",
+"stderr": ""
+},
+{
+"group": "columns",
+"name": "digit_name",
+"args": [
+"-c",
+"2",
+"-r"
+],
+"stdin": "2 x\na b\n",
+"files": {},
+"exit": 0,
+"stdout": "x\n-\nb\n",
+"stderr": ""
+},
+{
+"group": "sorting",
+"name": "string",
+"args": [
+"-s",
+"region",
+"sales.txt"
+],
+"stdin": "",
+"files": {
+"sales.txt": "region qty price item\nnorth 12 3.50 widget\nsouth 7 12.25 gadget\neast 30 0.99 bolt\nwest 7 4.5 nut\nnorth 3 120 engine\n"
+},
+"exit": 0,
+"stdout": "region  qty  price  item\neast     30   0.99  bolt\nnorth    12   3.50  widget\nnorth     3    120  engine\nsouth     7  12.25  gadget\nwest      7    4.5  nut\n",
+"stderr": ""
+},
+{
+"group": "sorting",
+"name": "string_case",
+"args": [
+"-d",
+",",
+"-s",
+"name",
+"people.csv"
+],
+"stdin": "",
+"files": {
+"people.csv": "name,age,city,score\nAlice,34,Paris,88.5\nbob,27,Berlin,92\nCarol,34,Tokyo,79.25\ndave,,Rome,\nEve,41,Oslo,100\n"
+},
+"exit": 0,
+"stdout": "name   age  city    score\nAlice   34  Paris    88.5\nCarol   34  Tokyo   79.25\nEve     41  Oslo      100\nbob     27  Berlin     92\ndave        Rome\n",
+"stderr": ""
+},
+{
+"group": "sorting",
+"name": "numeric",
+"args": [
+"-s",
+"qty:n",
+"sales.txt"
+],
+"stdin": "",
+"files": {
+"sales.txt": "region qty price item\nnorth 12 3.50 widget\nsouth 7 12.25 gadget\neast 30 0.99 bolt\nwest 7 4.5 nut\nnorth 3 120 engine\n"
+},
+"exit": 0,
+"stdout": "region  qty  price  item\nnorth     3    120  engine\nsouth     7  12.25  gadget\nwest      7    4.5  nut\nnorth    12   3.50  widget\neast     30   0.99  bolt\n",
+"stderr": ""
+},
+{
+"group": "sorting",
+"name": "numeric_rev",
+"args": [
+"-s",
+"price:nr",
+"sales.txt"
+],
+"stdin": "",
+"files": {
+"sales.txt": "region qty price item\nnorth 12 3.50 widget\nsouth 7 12.25 gadget\neast 30 0.99 bolt\nwest 7 4.5 nut\nnorth 3 120 engine\n"
+},
+"exit": 0,
+"stdout": "region  qty  price  item\nnorth     3    120  engine\nsouth     7  12.25  gadget\nwest      7    4.5  nut\nnorth    12   3.50  widget\neast     30   0.99  bolt\n",
+"stderr": ""
+},
+{
+"group": "sorting",
+"name": "numeric_vs_text",
+"args": [
+"-s",
+"price:n"
+],
+"stdin": "region qty price item\nnorth 12 3.50 widget\nsouth 7 12.25 gadget\neast 30 0.99 bolt\nwest 7 4.5 nut\nnorth 3 120 engine\n",
+"files": {},
+"exit": 0,
+"stdout": "region  qty  price  item\neast     30   0.99  bolt\nnorth    12   3.50  widget\nwest      7    4.5  nut\nsouth     7  12.25  gadget\nnorth     3    120  engine\n",
+"stderr": ""
+},
+{
+"group": "sorting",
+"name": "numeric_nonnum",
+"args": [
+"-d",
+",",
+"-s",
+"val:n",
+"-"
+],
+"stdin": "id,val,note\n1,5,ok\n2,-3,\n3,abc,x\n4,,y\n5,+.5,z\n6,7.,w\n7,1e3,v\n8,-0,u\n",
+"files": {},
+"exit": 0,
+"stdout": "id  val  note\n 3  abc  x\n 4       y\n 7  1e3  v\n 2  -3\n 8  -0   u\n 5  +.5  z\n 1  5    ok\n 6  7.   w\n",
+"stderr": ""
+},
+{
+"group": "sorting",
+"name": "numeric_nonnum_rev",
+"args": [
+"-d",
+",",
+"-s",
+"val:rn"
+],
+"stdin": "id,val,note\n1,5,ok\n2,-3,\n3,abc,x\n4,,y\n5,+.5,z\n6,7.,w\n7,1e3,v\n8,-0,u\n",
+"files": {},
+"exit": 0,
+"stdout": "id  val  note\n 6  7.   w\n 1  5    ok\n 5  +.5  z\n 8  -0   u\n 2  -3\n 3  abc  x\n 4       y\n 7  1e3  v\n",
+"stderr": ""
+},
+{
+"group": "sorting",
+"name": "string_rev_stable",
+"args": [
+"-s",
+"qty:r"
+],
+"stdin": "region qty price item\nnorth 12 3.50 widget\nsouth 7 12.25 gadget\neast 30 0.99 bolt\nwest 7 4.5 nut\nnorth 3 120 engine\n",
+"files": {},
+"exit": 0,
+"stdout": "region  qty  price  item\nsouth     7  12.25  gadget\nwest      7    4.5  nut\neast     30   0.99  bolt\nnorth     3    120  engine\nnorth    12   3.50  widget\n",
+"stderr": ""
+},
+{
+"group": "sorting",
+"name": "multi_key",
+"args": [
+"-s",
+"qty:n,region",
+"sales.txt"
+],
+"stdin": "",
+"files": {
+"sales.txt": "region qty price item\nnorth 12 3.50 widget\nsouth 7 12.25 gadget\neast 30 0.99 bolt\nwest 7 4.5 nut\nnorth 3 120 engine\n"
+},
+"exit": 0,
+"stdout": "region  qty  price  item\nnorth     3    120  engine\nsouth     7  12.25  gadget\nwest      7    4.5  nut\nnorth    12   3.50  widget\neast     30   0.99  bolt\n",
+"stderr": ""
+},
+{
+"group": "sorting",
+"name": "multi_key2",
+"args": [
+"-d",
+",",
+"-s",
+"age:nr,name:r",
+"people.csv"
+],
+"stdin": "",
+"files": {
+"people.csv": "name,age,city,score\nAlice,34,Paris,88.5\nbob,27,Berlin,92\nCarol,34,Tokyo,79.25\ndave,,Rome,\nEve,41,Oslo,100\n"
+},
+"exit": 0,
+"stdout": "name   age  city    score\nEve     41  Oslo      100\nCarol   34  Tokyo   79.25\nAlice   34  Paris    88.5\nbob     27  Berlin     92\ndave        Rome\n",
+"stderr": ""
+},
+{
+"group": "sorting",
+"name": "natural",
+"args": [
+"-s",
+"file:v"
+],
+"stdin": "file report\nfile10.txt a\nfile2.txt b\nfile1.txt c\nFile3.txt d\nfile02.txt e\nfile2.txt f\na01 g\na1 h\na001b i\n10 j\n9b k\n",
+"files": {},
+"exit": 0,
+"stdout": "file        report\n9b          k\n10          j\nFile3.txt   d\na01         g\na1          h\na001b       i\nfile1.txt   c\nfile02.txt  e\nfile2.txt   b\nfile2.txt   f\nfile10.txt  a\n",
+"stderr": ""
+},
+{
+"group": "sorting",
+"name": "natural_rev",
+"args": [
+"-s",
+"1:vr",
+"-c",
+"1"
+],
+"stdin": "file report\nfile10.txt a\nfile2.txt b\nfile1.txt c\nFile3.txt d\nfile02.txt e\nfile2.txt f\na01 g\na1 h\na001b i\n10 j\n9b k\n",
+"files": {},
+"exit": 0,
+"stdout": "file\nfile10.txt\nfile2.txt\nfile2.txt\nfile02.txt\nfile1.txt\na001b\na1\na01\nFile3.txt\n10\n9b\n",
+"stderr": ""
+},
+{
+"group": "sorting",
+"name": "plain_vs_natural",
+"args": [
+"-s",
+"file",
+"-c",
+"file"
+],
+"stdin": "file report\nfile10.txt a\nfile2.txt b\nfile1.txt c\nFile3.txt d\nfile02.txt e\nfile2.txt f\na01 g\na1 h\na001b i\n10 j\n9b k\n",
+"files": {},
+"exit": 0,
+"stdout": "file\n10\n9b\nFile3.txt\na001b\na01\na1\nfile02.txt\nfile1.txt\nfile10.txt\nfile2.txt\nfile2.txt\n",
+"stderr": ""
+},
+{
+"group": "sorting",
+"name": "by_hidden_col",
+"args": [
+"-c",
+"item",
+"-s",
+"price:n",
+"sales.txt"
+],
+"stdin": "",
+"files": {
+"sales.txt": "region qty price item\nnorth 12 3.50 widget\nsouth 7 12.25 gadget\neast 30 0.99 bolt\nwest 7 4.5 nut\nnorth 3 120 engine\n"
+},
+"exit": 0,
+"stdout": "item\nbolt\nwidget\nnut\ngadget\nengine\n",
+"stderr": ""
+},
+{
+"group": "sorting",
+"name": "no_header",
+"args": [
+"-H",
+"-s",
+"2:n,1",
+"sales.txt"
+],
+"stdin": "",
+"files": {
+"sales.txt": "region qty price item\nnorth 12 3.50 widget\nsouth 7 12.25 gadget\neast 30 0.99 bolt\nwest 7 4.5 nut\nnorth 3 120 engine\n"
+},
+"exit": 0,
+"stdout": "region  qty  price  item\nnorth   3    120    engine\nsouth   7    12.25  gadget\nwest    7    4.5    nut\nnorth   12   3.50   widget\neast    30   0.99   bolt\n",
+"stderr": ""
+},
+{
+"group": "sorting",
+"name": "numeric_ties",
+"args": [
+"-s",
+"v:n"
+],
+"stdin": "k v\na 1.0\nb 1\nc 01\nd -0\ne 0\nf +1\n",
+"files": {},
+"exit": 0,
+"stdout": "k    v\nd   -0\ne    0\na  1.0\nb    1\nc   01\nf   +1\n",
+"stderr": ""
+},
+{
+"group": "sorting",
+"name": "empty_cells_string",
+"args": [
+"-d",
+",",
+"-s",
+"age"
+],
+"stdin": "name,age,city,score\nAlice,34,Paris,88.5\nbob,27,Berlin,92\nCarol,34,Tokyo,79.25\ndave,,Rome,\nEve,41,Oslo,100\n",
+"files": {},
+"exit": 0,
+"stdout": "name   age  city    score\ndave        Rome\nbob     27  Berlin     92\nAlice   34  Paris    88.5\nCarol   34  Tokyo   79.25\nEve     41  Oslo      100\n",
+"stderr": ""
+},
+{
+"group": "numeric",
+"name": "mixed_column",
+"args": [
+"-d",
+","
+],
+"stdin": "id,val,note\n1,5,ok\n2,-3,\n3,abc,x\n4,,y\n5,+.5,z\n6,7.,w\n7,1e3,v\n8,-0,u\n",
+"files": {},
+"exit": 0,
+"stdout": "id  val  note\n 1  5    ok\n 2  -3\n 3  abc  x\n 4       y\n 5  +.5  z\n 6  7.   w\n 7  1e3  v\n 8  -0   u\n",
+"stderr": ""
+},
+{
+"group": "numeric",
+"name": "empties_ok",
+"args": [
+"-d",
+",",
+"people.csv"
+],
+"stdin": "",
+"files": {
+"people.csv": "name,age,city,score\nAlice,34,Paris,88.5\nbob,27,Berlin,92\nCarol,34,Tokyo,79.25\ndave,,Rome,\nEve,41,Oslo,100\n"
+},
+"exit": 0,
+"stdout": "name   age  city    score\nAlice   34  Paris    88.5\nbob     27  Berlin     92\nCarol   34  Tokyo   79.25\ndave        Rome\nEve     41  Oslo      100\n",
+"stderr": ""
+},
+{
+"group": "numeric",
+"name": "forms",
+"args": [],
+"stdin": "v w\n+.5 1e5\n7. 1,000\n-12 0x1F\n.25 -\n",
+"files": {},
+"exit": 0,
+"stdout": "  v  w\n+.5  1e5\n 7.  1,000\n-12  0x1F\n.25  -\n",
+"stderr": ""
+},
+{
+"group": "numeric",
+"name": "header_alignment",
+"args": [
+"-d",
+","
+],
+"stdin": "a-long-header,b\n1,x\n22,y\n",
+"files": {},
+"exit": 0,
+"stdout": "a-long-header  b\n            1  x\n           22  y\n",
+"stderr": ""
+},
+{
+"group": "numeric",
+"name": "all_empty",
+"args": [
+"-d",
+",",
+"-r"
+],
+"stdin": "a,b\n,1\n,2\n",
+"files": {},
+"exit": 0,
+"stdout": "a  b\n-  -\n   1\n   2\n",
+"stderr": ""
+},
+{
+"group": "numeric",
+"name": "fullwidth_digits",
+"args": [
+"-d",
+","
+],
+"stdin": "n,m\n１２,3\n4,5\n",
+"files": {},
+"exit": 0,
+"stdout": "n     m\n１２  3\n4     5\n",
+"stderr": ""
+},
+{
+"group": "numeric",
+"name": "padded_csv",
+"args": [
+"-d",
+",",
+"--sum"
+],
+"stdin": "name , amount\n x , 12 \ny,  3.5\n  z ,\n",
+"files": {},
+"exit": 0,
+"stdout": "name  amount\nx         12\ny        3.5\nz\n----  ------\nSUM     15.5\n",
+"stderr": ""
+},
+{
+"group": "trunc",
+"name": "basic",
+"args": [
+"-w",
+"10"
+],
+"stdin": "id desc\n1 short\n2 a-rather-long-description\n3 exactly10c\n",
+"files": {},
+"exit": 0,
+"stdout": "id  desc\n 1  short\n 2  a-rather-…\n 3  exactly10c\n",
+"stderr": ""
+},
+{
+"group": "trunc",
+"name": "header",
+"args": [
+"-w",
+"3"
+],
+"stdin": "id desc\n1 short\n2 a-rather-long-description\n3 exactly10c\n",
+"files": {},
+"exit": 0,
+"stdout": "id  de…\n 1  sh…\n 2  a-…\n 3  ex…\n",
+"stderr": ""
+},
+{
+"group": "trunc",
+"name": "width1",
+"args": [
+"-w",
+"1"
+],
+"stdin": "id desc\n1 short\n2 a-rather-long-description\n3 exactly10c\n",
+"files": {},
+"exit": 0,
+"stdout": "…  …\n1  …\n2  …\n3  …\n",
+"stderr": ""
+},
+{
+"group": "trunc",
+"name": "numbers",
+"args": [
+"--max-width=4",
+"sales.txt"
+],
+"stdin": "",
+"files": {
+"sales.txt": "region qty price item\nnorth 12 3.50 widget\nsouth 7 12.25 gadget\neast 30 0.99 bolt\nwest 7 4.5 nut\nnorth 3 120 engine\n"
+},
+"exit": 0,
+"stdout": "reg…  qty  pri…  item\nnor…   12  3.50  wid…\nsou…    7  12.…  gad…\neast   30  0.99  bolt\nwest    7   4.5  nut\nnor…    3   120  eng…\n",
+"stderr": ""
+},
+{
+"group": "trunc",
+"name": "wide_chars",
+"args": [
+"-d",
+",",
+"-w",
+"4"
+],
+"stdin": "word,lang,n\n東京,ja,1\n서울,ko,22\ncafé,fr,333\ncafé,fr,4\n🍕🍣,emoji,5\nＡＢＣ,full,66\nplain,en,7\n",
+"files": {},
+"exit": 0,
+"stdout": "word  lang    n\n東京  ja      1\n서울  ko     22\ncafé  fr    333\ncafé  fr      4\n🍕🍣  emo…    5\nＡ…   full   66\npla…  en      7\n",
+"stderr": ""
+},
+{
+"group": "trunc",
+"name": "wide_chars5",
+"args": [
+"-d",
+",",
+"-w5"
+],
+"stdin": "x\n東京大阪福岡\nab東京\n",
+"files": {},
+"exit": 0,
+"stdout": "x\n東京…\nab東…\n",
+"stderr": ""
+},
+{
+"group": "trunc",
+"name": "combining",
+"args": [
+"-w",
+"4"
+],
+"stdin": "w\ncafés\nééééé\n",
+"files": {},
+"exit": 0,
+"stdout": "w\ncaf…\nééé…\n",
+"stderr": ""
+},
+{
+"group": "trunc",
+"name": "wide_enough",
+"args": [
+"-w",
+"1000"
+],
+"stdin": "id desc\n1 short\n2 a-rather-long-description\n3 exactly10c\n",
+"files": {},
+"exit": 0,
+"stdout": "id  desc\n 1  short\n 2  a-rather-long-description\n 3  exactly10c\n",
+"stderr": ""
+},
+{
+"group": "trunc",
+"name": "footer",
+"args": [
+"-w",
+"4",
+"--avg",
+"sales.txt"
+],
+"stdin": "",
+"files": {
+"sales.txt": "region qty price item\nnorth 12 3.50 widget\nsouth 7 12.25 gadget\neast 30 0.99 bolt\nwest 7 4.5 nut\nnorth 3 120 engine\n"
+},
+"exit": 0,
+"stdout": "reg…   qty  pri…  item\nnor…    12  3.50  wid…\nsou…     7  12.…  gad…\neast    30  0.99  bolt\nwest     7   4.5  nut\nnor…     3   120  eng…\n----  ----  ----  ----\nAVG   11.…  28.…\n",
+"stderr": ""
+},
+{
+"group": "footer",
+"name": "sum_ints",
+"args": [
+"--sum",
+"-c",
+"region,qty",
+"sales.txt"
+],
+"stdin": "",
+"files": {
+"sales.txt": "region qty price item\nnorth 12 3.50 widget\nsouth 7 12.25 gadget\neast 30 0.99 bolt\nwest 7 4.5 nut\nnorth 3 120 engine\n"
+},
+"exit": 0,
+"stdout": "region  qty\nnorth    12\nsouth     7\neast     30\nwest      7\nnorth     3\n------  ---\nSUM      59\n",
+"stderr": ""
+},
+{
+"group": "footer",
+"name": "sum_decimals",
+"args": [
+"--sum",
+"sales.txt"
+],
+"stdin": "",
+"files": {
+"sales.txt": "region qty price item\nnorth 12 3.50 widget\nsouth 7 12.25 gadget\neast 30 0.99 bolt\nwest 7 4.5 nut\nnorth 3 120 engine\n"
+},
+"exit": 0,
+"stdout": "region  qty   price  item\nnorth    12    3.50  widget\nsouth     7   12.25  gadget\neast     30    0.99  bolt\nwest      7     4.5  nut\nnorth     3     120  engine\n------  ---  ------  ------\nSUM      59  141.24\n",
+"stderr": ""
+},
+{
+"group": "footer",
+"name": "avg",
+"args": [
+"--avg",
+"sales.txt"
+],
+"stdin": "",
+"files": {
+"sales.txt": "region qty price item\nnorth 12 3.50 widget\nsouth 7 12.25 gadget\neast 30 0.99 bolt\nwest 7 4.5 nut\nnorth 3 120 engine\n"
+},
+"exit": 0,
+"stdout": "region    qty    price  item\nnorth      12     3.50  widget\nsouth       7    12.25  gadget\neast       30     0.99  bolt\nwest        7      4.5  nut\nnorth       3      120  engine\n------  -----  -------  ------\nAVG     11.80  28.2480\n",
+"stderr": ""
+},
+{
+"group": "footer",
+"name": "both",
+"args": [
+"--avg",
+"--sum",
+"-r",
+"sales.txt"
+],
+"stdin": "",
+"files": {
+"sales.txt": "region qty price item\nnorth 12 3.50 widget\nsouth 7 12.25 gadget\neast 30 0.99 bolt\nwest 7 4.5 nut\nnorth 3 120 engine\n"
+},
+"exit": 0,
+"stdout": "region    qty    price  item\n------  -----  -------  ------\nnorth      12     3.50  widget\nsouth       7    12.25  gadget\neast       30     0.99  bolt\nwest        7      4.5  nut\nnorth       3      120  engine\n------  -----  -------  ------\nSUM        59   141.24\nAVG     11.80  28.2480\n",
+"stderr": ""
+},
+{
+"group": "footer",
+"name": "first_col_numeric",
+"args": [
+"--sum",
+"-c",
+"qty,region,price",
+"sales.txt"
+],
+"stdin": "",
+"files": {
+"sales.txt": "region qty price item\nnorth 12 3.50 widget\nsouth 7 12.25 gadget\neast 30 0.99 bolt\nwest 7 4.5 nut\nnorth 3 120 engine\n"
+},
+"exit": 0,
+"stdout": "qty  region   price\n 12  north     3.50\n  7  south    12.25\n 30  east      0.99\n  7  west       4.5\n  3  north      120\n---  ------  ------\n 59          141.24\n",
+"stderr": ""
+},
+{
+"group": "footer",
+"name": "empties",
+"args": [
+"-d",
+",",
+"--sum",
+"--avg",
+"people.csv"
+],
+"stdin": "",
+"files": {
+"people.csv": "name,age,city,score\nAlice,34,Paris,88.5\nbob,27,Berlin,92\nCarol,34,Tokyo,79.25\ndave,,Rome,\nEve,41,Oslo,100\n"
+},
+"exit": 0,
+"stdout": "name     age  city      score\nAlice     34  Paris      88.5\nbob       27  Berlin       92\nCarol     34  Tokyo     79.25\ndave          Rome\nEve       41  Oslo        100\n-----  -----  ------  -------\nSUM      136           359.75\nAVG    34.00          89.9375\n",
+"stderr": ""
+},
+{
+"group": "footer",
+"name": "negative",
+"args": [
+"--sum",
+"--avg"
+],
+"stdin": "k v\na -1.5\nb 0.25\nc -3\n",
+"files": {},
+"exit": 0,
+"stdout": "k          v\na       -1.5\nb       0.25\nc         -3\n---  -------\nSUM    -4.25\nAVG  -1.4167\n",
+"stderr": ""
+},
+{
+"group": "footer",
+"name": "rounding",
+"args": [
+"--avg"
+],
+"stdin": "k v\na 1.005\nb 2.675\nc 0.125\n",
+"files": {},
+"exit": 0,
+"stdout": "k          v\na      1.005\nb      2.675\nc      0.125\n---  -------\nAVG  1.26833\n",
+"stderr": ""
+},
+{
+"group": "footer",
+"name": "rounding2",
+"args": [
+"--sum",
+"--avg"
+],
+"stdin": "k v w\na 0.1 2\nb 0.2 3\nc 0.4 2\nd 0.15 2\n",
+"files": {},
+"exit": 0,
+"stdout": "k         v     w\na       0.1     2\nb       0.2     3\nc       0.4     2\nd      0.15     2\n---  ------  ----\nSUM    0.85     9\nAVG  0.2125  2.25\n",
+"stderr": ""
+},
+{
+"group": "footer",
+"name": "header_only",
+"args": [
+"--sum",
+"--avg"
+],
+"stdin": "a b\n",
+"files": {},
+"exit": 0,
+"stdout": "a    b\n---  -\nSUM\nAVG\n",
+"stderr": ""
+},
+{
+"group": "footer",
+"name": "no_header",
+"args": [
+"-H",
+"--sum",
+"sales.txt"
+],
+"stdin": "",
+"files": {
+"sales.txt": "region qty price item\nnorth 12 3.50 widget\nsouth 7 12.25 gadget\neast 30 0.99 bolt\nwest 7 4.5 nut\nnorth 3 120 engine\n"
+},
+"exit": 0,
+"stdout": "region  qty  price  item\nnorth   12   3.50   widget\nsouth   7    12.25  gadget\neast    30   0.99   bolt\nwest    7    4.5    nut\nnorth   3    120    engine\n------  ---  -----  ------\nSUM\n",
+"stderr": ""
+},
+{
+"group": "footer",
+"name": "sep",
+"args": [
+"-S",
+"|",
+"--sum",
+"-c",
+"2-3",
+"sales.txt"
+],
+"stdin": "",
+"files": {
+"sales.txt": "region qty price item\nnorth 12 3.50 widget\nsouth 7 12.25 gadget\neast 30 0.99 bolt\nwest 7 4.5 nut\nnorth 3 120 engine\n"
+},
+"exit": 0,
+"stdout": "qty| price\n 12|  3.50\n  7| 12.25\n 30|  0.99\n  7|   4.5\n  3|   120\n---|------\n 59|141.24\n",
+"stderr": ""
+},
+{
+"group": "footer",
+"name": "big",
+"args": [
+"--sum",
+"--avg"
+],
+"stdin": "k v\na 123456789012345678\nb 98765.4321\n",
+"files": {},
+"exit": 0,
+"stdout": "k                           v\na          123456789012345678\nb                  98765.4321\n---  ------------------------\nSUM   123456789012444448.0000\nAVG  61728394506222224.000000\n",
+"stderr": ""
+},
+{
+"group": "footer",
+"name": "neg_zero",
+"args": [
+"--sum",
+"--avg"
+],
+"stdin": "k v\na -0.001\nb -0.000\n",
+"files": {},
+"exit": 0,
+"stdout": "k           v\na      -0.001\nb      -0.000\n---  --------\nSUM    -0.001\nAVG  -0.00050\n",
+"stderr": ""
+},
+{
+"group": "unicode",
+"name": "table",
+"args": [
+"-d",
+","
+],
+"stdin": "word,lang,n\n東京,ja,1\n서울,ko,22\ncafé,fr,333\ncafé,fr,4\n🍕🍣,emoji,5\nＡＢＣ,full,66\nplain,en,7\n",
+"files": {},
+"exit": 0,
+"stdout": "word    lang     n\n東京    ja       1\n서울    ko      22\ncafé    fr     333\ncafé    fr       4\n🍕🍣    emoji    5\nＡＢＣ  full    66\nplain   en       7\n",
+"stderr": ""
+},
+{
+"group": "unicode",
+"name": "sorted",
+"args": [
+"-d",
+",",
+"-s",
+"word",
+"-r"
+],
+"stdin": "word,lang,n\n東京,ja,1\n서울,ko,22\ncafé,fr,333\ncafé,fr,4\n🍕🍣,emoji,5\nＡＢＣ,full,66\nplain,en,7\n",
+"files": {},
+"exit": 0,
+"stdout": "word    lang     n\n------  -----  ---\ncafé    fr       4\ncafé    fr     333\nplain   en       7\n東京    ja       1\n서울    ko      22\nＡＢＣ  full    66\n🍕🍣    emoji    5\n",
+"stderr": ""
+},
+{
+"group": "unicode",
+"name": "right_aligned",
+"args": [
+"-d",
+",",
+"-c",
+"n,word",
+"--sum"
+],
+"stdin": "word,lang,n\n東京,ja,1\n서울,ko,22\ncafé,fr,333\ncafé,fr,4\n🍕🍣,emoji,5\nＡＢＣ,full,66\nplain,en,7\n",
+"files": {},
+"exit": 0,
+"stdout": "  n  word\n  1  東京\n 22  서울\n333  café\n  4  café\n  5  🍕🍣\n 66  ＡＢＣ\n  7  plain\n---  ------\n438\n",
+"stderr": ""
+},
+{
+"group": "unicode",
+"name": "header_wide",
+"args": [],
+"stdin": "名前 値\nab 1\nabcdef 2\n",
+"files": {},
+"exit": 0,
+"stdout": "名前    値\nab       1\nabcdef   2\n",
+"stderr": ""
+},
+{
+"group": "unicode",
+"name": "zero_width",
+"args": [
+"-d",
+","
+],
+"stdin": "a,b\nx​y,1\n️,2\nhangulᄀ,3\n",
+"files": {},
+"exit": 0,
+"stdout": "a         b\nx​y        1\n️          2\nhangulᄀ  3\n",
+"stderr": ""
+},
+{
+"group": "unicode",
+"name": "select_by_name",
+"args": [
+"-d",
+",",
+"-c",
+"値,名前"
+],
+"stdin": "名前,値\n東,1\n",
+"files": {},
+"exit": 0,
+"stdout": "値  名前\n 1  東\n",
+"stderr": ""
+},
+{
+"group": "input",
+"name": "two_files",
+"args": [
+"a.txt",
+"b.txt"
+],
+"stdin": "",
+"files": {
+"a.txt": "k v\nx 1\n",
+"b.txt": "k v\ny 2\nz 3\n"
+},
+"exit": 0,
+"stdout": "k  v\nx  1\ny  2\nz  3\n",
+"stderr": ""
+},
+{
+"group": "input",
+"name": "two_files_noheader",
+"args": [
+"-H",
+"a.txt",
+"b.txt"
+],
+"stdin": "",
+"files": {
+"a.txt": "k v\nx 1\n",
+"b.txt": "k v\ny 2\n"
+},
+"exit": 0,
+"stdout": "k  v\nx  1\nk  v\ny  2\n",
+"stderr": ""
+},
+{
+"group": "input",
+"name": "file_and_stdin",
+"args": [
+"a.txt",
+"-"
+],
+"stdin": "h h\nfrom stdin\n",
+"files": {
+"a.txt": "c d\nfrom file\n"
+},
+"exit": 0,
+"stdout": "c     d\nfrom  file\nfrom  stdin\n",
+"stderr": ""
+},
+{
+"group": "input",
+"name": "first_file_empty",
+"args": [
+"e.txt",
+"a.txt"
+],
+"stdin": "",
+"files": {
+"e.txt": "\n\n",
+"a.txt": "k v\nx 1\n"
+},
+"exit": 0,
+"stdout": "k  v\nx  1\n",
+"stderr": ""
+},
+{
+"group": "input",
+"name": "header_wider_later",
+"args": [
+"a.txt",
+"b.txt"
+],
+"stdin": "",
+"files": {
+"a.txt": "a b\n1 2\n",
+"b.txt": "p q r s\n3 4 5 6\n"
+},
+"exit": 0,
+"stdout": "a  b  3  4\n1  2\n3  4  5  6\n",
+"stderr": ""
+},
+{
+"group": "input",
+"name": "quotes",
+"args": [
+"-d",
+","
+],
+"stdin": "name,quote,n\n\"Smith, J\",\"He said \"\"hi\"\"\",1\n  plain  ,  \"  kept  \"  ,2\n\"a\"b c ,x,3\n,\"\",4\n",
+"files": {},
+"exit": 0,
+"stdout": "name      quote         n\nSmith, J  He said \"hi\"  1\nplain       kept        2\nab c      x             3\n                        4\n",
+"stderr": ""
+},
+{
+"group": "input",
+"name": "semicolon",
+"args": [
+"-d",
+";"
+],
+"stdin": "a;b;c\n1;;3\n;x;\n",
+"files": {},
+"exit": 0,
+"stdout": "a  b  c\n1     3\n   x\n",
+"stderr": ""
+},
+{
+"group": "input",
+"name": "tab",
+"args": [
+"-d",
+"\\t"
+],
+"stdin": "a b\tc\n1 2\t 3 \n",
+"files": {},
+"exit": 0,
+"stdout": "a b  c\n1 2  3\n",
+"stderr": ""
+},
+{
+"group": "input",
+"name": "pipe_empty_fields",
+"args": [
+"--delim=|"
+],
+"stdin": "a|b|c\n|2|\n1||\n",
+"files": {},
+"exit": 0,
+"stdout": "a  b  c\n   2\n1\n",
+"stderr": ""
+},
+{
+"group": "input",
+"name": "ws_tabs",
+"args": [],
+"stdin": "a\t\tb   c\n1\t2 \t 3\n",
+"files": {},
+"exit": 0,
+"stdout": "a  b  c\n1  2  3\n",
+"stderr": ""
+},
+{
+"group": "input",
+"name": "dashdash",
+"args": [
+"--",
+"-x.txt"
+],
+"stdin": "",
+"files": {
+"-x.txt": "k\nv\n"
+},
+"exit": 0,
+"stdout": "k\nv\n",
+"stderr": ""
+},
+{
+"group": "input",
+"name": "options_after_files",
+"args": [
+"sales.txt",
+"-c",
+"item"
+],
+"stdin": "",
+"files": {
+"sales.txt": "region qty price item\nnorth 12 3.50 widget\nsouth 7 12.25 gadget\neast 30 0.99 bolt\nwest 7 4.5 nut\nnorth 3 120 engine\n"
+},
+"exit": 0,
+"stdout": "item\nwidget\ngadget\nbolt\nnut\nengine\n",
+"stderr": ""
+},
+{
+"group": "input",
+"name": "spaces_in_delim_mode",
+"args": [
+"-d",
+","
+],
+"stdin": "a , b\n x y , z\n",
+"files": {},
+"exit": 0,
+"stdout": "a    b\nx y  z\n",
+"stderr": ""
+},
+{
+"group": "errors",
+"name": "unknown_long",
+"args": [
+"--foo",
+"sales.txt"
+],
+"stdin": "",
+"files": {
+"sales.txt": "region qty price item\nnorth 12 3.50 widget\nsouth 7 12.25 gadget\neast 30 0.99 bolt\nwest 7 4.5 nut\nnorth 3 120 engine\n"
+},
+"exit": 2,
+"stdout": "",
+"stderr": "tabfmt: unknown option '--foo'\nusage: tabfmt [OPTIONS] [FILE...]\n"
+},
+{
+"group": "errors",
+"name": "unknown_short",
+"args": [
+"-x"
+],
+"stdin": "region qty price item\nnorth 12 3.50 widget\nsouth 7 12.25 gadget\neast 30 0.99 bolt\nwest 7 4.5 nut\nnorth 3 120 engine\n",
+"files": {},
+"exit": 2,
+"stdout": "",
+"stderr": "tabfmt: unknown option '-x'\nusage: tabfmt [OPTIONS] [FILE...]\n"
+},
+{
+"group": "errors",
+"name": "bundled",
+"args": [
+"-Hr"
+],
+"stdin": "region qty price item\nnorth 12 3.50 widget\nsouth 7 12.25 gadget\neast 30 0.99 bolt\nwest 7 4.5 nut\nnorth 3 120 engine\n",
+"files": {},
+"exit": 2,
+"stdout": "",
+"stderr": "tabfmt: unknown option '-Hr'\nusage: tabfmt [OPTIONS] [FILE...]\n"
+},
+{
+"group": "errors",
+"name": "missing_arg_short",
+"args": [
+"sales.txt",
+"-w"
+],
+"stdin": "",
+"files": {
+"sales.txt": "region qty price item\nnorth 12 3.50 widget\nsouth 7 12.25 gadget\neast 30 0.99 bolt\nwest 7 4.5 nut\nnorth 3 120 engine\n"
+},
+"exit": 2,
+"stdout": "",
+"stderr": "tabfmt: option '-w' requires an argument\nusage: tabfmt [OPTIONS] [FILE...]\n"
+},
+{
+"group": "errors",
+"name": "missing_arg_long",
+"args": [
+"--sort"
+],
+"stdin": "region qty price item\nnorth 12 3.50 widget\nsouth 7 12.25 gadget\neast 30 0.99 bolt\nwest 7 4.5 nut\nnorth 3 120 engine\n",
+"files": {},
+"exit": 2,
+"stdout": "",
+"stderr": "tabfmt: option '--sort' requires an argument\nusage: tabfmt [OPTIONS] [FILE...]\n"
+},
+{
+"group": "errors",
+"name": "flag_with_value",
+"args": [
+"--rule=yes"
+],
+"stdin": "region qty price item\nnorth 12 3.50 widget\nsouth 7 12.25 gadget\neast 30 0.99 bolt\nwest 7 4.5 nut\nnorth 3 120 engine\n",
+"files": {},
+"exit": 2,
+"stdout": "",
+"stderr": "tabfmt: unknown option '--rule=yes'\nusage: tabfmt [OPTIONS] [FILE...]\n"
+},
+{
+"group": "errors",
+"name": "width_zero",
+"args": [
+"-w",
+"0"
+],
+"stdin": "region qty price item\nnorth 12 3.50 widget\nsouth 7 12.25 gadget\neast 30 0.99 bolt\nwest 7 4.5 nut\nnorth 3 120 engine\n",
+"files": {},
+"exit": 2,
+"stdout": "",
+"stderr": "tabfmt: invalid width '0'\n"
+},
+{
+"group": "errors",
+"name": "width_text",
+"args": [
+"--max-width",
+"abc"
+],
+"stdin": "region qty price item\nnorth 12 3.50 widget\nsouth 7 12.25 gadget\neast 30 0.99 bolt\nwest 7 4.5 nut\nnorth 3 120 engine\n",
+"files": {},
+"exit": 2,
+"stdout": "",
+"stderr": "tabfmt: invalid width 'abc'\n"
+},
+{
+"group": "errors",
+"name": "width_big",
+"args": [
+"-w",
+"1001"
+],
+"stdin": "region qty price item\nnorth 12 3.50 widget\nsouth 7 12.25 gadget\neast 30 0.99 bolt\nwest 7 4.5 nut\nnorth 3 120 engine\n",
+"files": {},
+"exit": 2,
+"stdout": "",
+"stderr": "tabfmt: invalid width '1001'\n"
+},
+{
+"group": "errors",
+"name": "width_neg",
+"args": [
+"-w",
+"-3"
+],
+"stdin": "region qty price item\nnorth 12 3.50 widget\nsouth 7 12.25 gadget\neast 30 0.99 bolt\nwest 7 4.5 nut\nnorth 3 120 engine\n",
+"files": {},
+"exit": 2,
+"stdout": "",
+"stderr": "tabfmt: invalid width '-3'\n"
+},
+{
+"group": "errors",
+"name": "delim_long",
+"args": [
+"-d",
+"ab"
+],
+"stdin": "region qty price item\nnorth 12 3.50 widget\nsouth 7 12.25 gadget\neast 30 0.99 bolt\nwest 7 4.5 nut\nnorth 3 120 engine\n",
+"files": {},
+"exit": 2,
+"stdout": "",
+"stderr": "tabfmt: delimiter must be a single character\n"
+},
+{
+"group": "errors",
+"name": "delim_empty",
+"args": [
+"-d",
+""
+],
+"stdin": "region qty price item\nnorth 12 3.50 widget\nsouth 7 12.25 gadget\neast 30 0.99 bolt\nwest 7 4.5 nut\nnorth 3 120 engine\n",
+"files": {},
+"exit": 2,
+"stdout": "",
+"stderr": "tabfmt: delimiter must be a single character\n"
+},
+{
+"group": "errors",
+"name": "delim_nonascii",
+"args": [
+"-d",
+"é"
+],
+"stdin": "region qty price item\nnorth 12 3.50 widget\nsouth 7 12.25 gadget\neast 30 0.99 bolt\nwest 7 4.5 nut\nnorth 3 120 engine\n",
+"files": {},
+"exit": 2,
+"stdout": "",
+"stderr": "tabfmt: delimiter must be a single character\n"
+},
+{
+"group": "errors",
+"name": "col_unknown",
+"args": [
+"-c",
+"region,nope"
+],
+"stdin": "region qty price item\nnorth 12 3.50 widget\nsouth 7 12.25 gadget\neast 30 0.99 bolt\nwest 7 4.5 nut\nnorth 3 120 engine\n",
+"files": {},
+"exit": 2,
+"stdout": "",
+"stderr": "tabfmt: unknown column 'nope'\n"
+},
+{
+"group": "errors",
+"name": "col_zero",
+"args": [
+"-c",
+"0"
+],
+"stdin": "region qty price item\nnorth 12 3.50 widget\nsouth 7 12.25 gadget\neast 30 0.99 bolt\nwest 7 4.5 nut\nnorth 3 120 engine\n",
+"files": {},
+"exit": 2,
+"stdout": "",
+"stderr": "tabfmt: unknown column '0'\n"
+},
+{
+"group": "errors",
+"name": "col_too_big",
+"args": [
+"-c",
+"5"
+],
+"stdin": "region qty price item\nnorth 12 3.50 widget\nsouth 7 12.25 gadget\neast 30 0.99 bolt\nwest 7 4.5 nut\nnorth 3 120 engine\n",
+"files": {},
+"exit": 2,
+"stdout": "",
+"stderr": "tabfmt: unknown column '5'\n"
+},
+{
+"group": "errors",
+"name": "range_out",
+"args": [
+"-c",
+"2-9"
+],
+"stdin": "region qty price item\nnorth 12 3.50 widget\nsouth 7 12.25 gadget\neast 30 0.99 bolt\nwest 7 4.5 nut\nnorth 3 120 engine\n",
+"files": {},
+"exit": 2,
+"stdout": "",
+"stderr": "tabfmt: unknown column '2-9'\n"
+},
+{
+"group": "errors",
+"name": "empty_item",
+"args": [
+"-c",
+"1,,2"
+],
+"stdin": "region qty price item\nnorth 12 3.50 widget\nsouth 7 12.25 gadget\neast 30 0.99 bolt\nwest 7 4.5 nut\nnorth 3 120 engine\n",
+"files": {},
+"exit": 2,
+"stdout": "",
+"stderr": "tabfmt: unknown column ''\n"
+},
+{
+"group": "errors",
+"name": "bad_flag",
+"args": [
+"-s",
+"qty:x"
+],
+"stdin": "region qty price item\nnorth 12 3.50 widget\nsouth 7 12.25 gadget\neast 30 0.99 bolt\nwest 7 4.5 nut\nnorth 3 120 engine\n",
+"files": {},
+"exit": 2,
+"stdout": "",
+"stderr": "tabfmt: bad sort key 'qty:x'\n"
+},
+{
+"group": "errors",
+"name": "flag_nv",
+"args": [
+"-s",
+"region,qty:nv"
+],
+"stdin": "region qty price item\nnorth 12 3.50 widget\nsouth 7 12.25 gadget\neast 30 0.99 bolt\nwest 7 4.5 nut\nnorth 3 120 engine\n",
+"files": {},
+"exit": 2,
+"stdout": "",
+"stderr": "tabfmt: bad sort key 'qty:nv'\n"
+},
+{
+"group": "errors",
+"name": "empty_flags",
+"args": [
+"-s",
+"qty:"
+],
+"stdin": "region qty price item\nnorth 12 3.50 widget\nsouth 7 12.25 gadget\neast 30 0.99 bolt\nwest 7 4.5 nut\nnorth 3 120 engine\n",
+"files": {},
+"exit": 2,
+"stdout": "",
+"stderr": "tabfmt: bad sort key 'qty:'\n"
+},
+{
+"group": "errors",
+"name": "empty_col",
+"args": [
+"-s",
+":n"
+],
+"stdin": "region qty price item\nnorth 12 3.50 widget\nsouth 7 12.25 gadget\neast 30 0.99 bolt\nwest 7 4.5 nut\nnorth 3 120 engine\n",
+"files": {},
+"exit": 2,
+"stdout": "",
+"stderr": "tabfmt: bad sort key ':n'\n"
+},
+{
+"group": "errors",
+"name": "dup_flag",
+"args": [
+"-s",
+"qty:nrn"
+],
+"stdin": "region qty price item\nnorth 12 3.50 widget\nsouth 7 12.25 gadget\neast 30 0.99 bolt\nwest 7 4.5 nut\nnorth 3 120 engine\n",
+"files": {},
+"exit": 2,
+"stdout": "",
+"stderr": "tabfmt: bad sort key 'qty:nrn'\n"
+},
+{
+"group": "errors",
+"name": "sort_unknown",
+"args": [
+"-s",
+"nope:n"
+],
+"stdin": "region qty price item\nnorth 12 3.50 widget\nsouth 7 12.25 gadget\neast 30 0.99 bolt\nwest 7 4.5 nut\nnorth 3 120 engine\n",
+"files": {},
+"exit": 2,
+"stdout": "",
+"stderr": "tabfmt: unknown column 'nope'\n"
+},
+{
+"group": "errors",
+"name": "missing_file",
+"args": [
+"sales.txt",
+"nofile.txt"
+],
+"stdin": "",
+"files": {
+"sales.txt": "region qty price item\nnorth 12 3.50 widget\nsouth 7 12.25 gadget\neast 30 0.99 bolt\nwest 7 4.5 nut\nnorth 3 120 engine\n"
+},
+"exit": 1,
+"stdout": "",
+"stderr": "tabfmt: cannot open 'nofile.txt': No such file or directory\n"
+},
+{
+"group": "errors",
+"name": "unterminated",
+"args": [
+"-d",
+",",
+"q.csv"
+],
+"stdin": "",
+"files": {
+"q.csv": "a,b\n\n1,\"oops\n2,3\n"
+},
+"exit": 1,
+"stdout": "",
+"stderr": "tabfmt: q.csv:3: unterminated quote\n"
+},
+{
+"group": "errors",
+"name": "unterminated_stdin",
+"args": [
+"-d",
+","
+],
+"stdin": "a,b\n1,2\n\"x,3\n",
+"files": {},
+"exit": 1,
+"stdout": "",
+"stderr": "tabfmt: <stdin>:3: unterminated quote\n"
+},
+{
+"group": "errors",
+"name": "help",
+"args": [
+"--help"
+],
+"stdin": "",
+"files": {},
+"exit": 0,
+"stdout": "usage: tabfmt [OPTIONS] [FILE...]\nPrint tabular data as an aligned table.\n\n  -d, --delim CHAR      split fields on CHAR (default: runs of blanks)\n  -H, --no-header       input has no header row\n  -c, --columns LIST    columns to show (names, indexes, ranges)\n  -s, --sort KEYS       sort rows by KEYS (COL[:FLAGS], flags n r v)\n  -w, --max-width N     truncate cells wider than N\n  -S, --sep STR         column separator (default: two spaces)\n  -r, --rule            underline the header\n      --sum             add a SUM footer row\n      --avg             add an AVG footer row\n  -h, --help            show this help\n",
+"stderr": ""
+},
+{
+"group": "errors",
+"name": "help_short_after",
+"args": [
+"sales.txt",
+"-h",
+"--foo"
+],
+"stdin": "",
+"files": {
+"sales.txt": "region qty price item\nnorth 12 3.50 widget\nsouth 7 12.25 gadget\neast 30 0.99 bolt\nwest 7 4.5 nut\nnorth 3 120 engine\n"
+},
+"exit": 0,
+"stdout": "usage: tabfmt [OPTIONS] [FILE...]\nPrint tabular data as an aligned table.\n\n  -d, --delim CHAR      split fields on CHAR (default: runs of blanks)\n  -H, --no-header       input has no header row\n  -c, --columns LIST    columns to show (names, indexes, ranges)\n  -s, --sort KEYS       sort rows by KEYS (COL[:FLAGS], flags n r v)\n  -w, --max-width N     truncate cells wider than N\n  -S, --sep STR         column separator (default: two spaces)\n  -r, --rule            underline the header\n      --sum             add a SUM footer row\n      --avg             add an AVG footer row\n  -h, --help            show this help\n",
+"stderr": ""
+},
+{
+"group": "errors",
+"name": "error_before_help",
+"args": [
+"--foo",
+"--help"
+],
+"stdin": "",
+"files": {},
+"exit": 2,
+"stdout": "",
+"stderr": "tabfmt: unknown option '--foo'\nusage: tabfmt [OPTIONS] [FILE...]\n"
+},
+{
+"group": "errors",
+"name": "empty_input_bad_col",
+"args": [
+"-c",
+"x"
+],
+"stdin": "",
+"files": {},
+"exit": 2,
+"stdout": "",
+"stderr": "tabfmt: unknown column 'x'\n"
+},
+{
+"group": "random",
+"name": "r000",
+"args": [
+"-s",
+"qty:rn,total:nr",
+"-r",
+"--sum"
+],
+"stdin": "qty id code total\ncherry 52145 naïve lemon\nkiwi 1 apple lemon\ngrape 75989 item10 date\nBanana 93094 kiwi naïve\nitem2 6 cherry v1.10\nü 79657 Zebra v1.10\nBanana 6\nZebra 5 v1.10 naïve\n東京 29482 Banana fig\nitem2 13719 Beta grape\napple -47 Banana ü\nv1.10 6 item10 Zebra\n",
+"files": {},
+"exit": 0,
+"stdout": "qty         id  code    total\n------  ------  ------  -----\ncherry   52145  naïve   lemon\nkiwi         1  apple   lemon\ngrape    75989  item10  date\nBanana   93094  kiwi    naïve\nitem2        6  cherry  v1.10\nü        79657  Zebra   v1.10\nBanana       6\nZebra        5  v1.10   naïve\n東京     29482  Banana  fig\nitem2    13719  Beta    grape\napple      -47  Banana  ü\nv1.10        6  item10  Zebra\n------  ------  ------  -----\nSUM     344063\n",
+"stderr": ""
+},
+{
+"group": "random",
+"name": "r001",
+"args": [
+"-d",
+",",
+"-H",
+"-w",
+"9",
+"--avg"
+],
+"stdin": "rank,city\n8,\"118\"\n60,6\n-41,57445\n5,77682\n\"-37\",8\n-18,76\n47,129\n42659,1\n",
+"files": {},
+"exit": 0,
+"stdout": "rank   city\n8      118\n60     6\n-41    57445\n5      77682\n-37    8\n-18    76\n47     129\n42659  1\n-----  -----\nAVG\n",
+"stderr": ""
+},
+{
+"group": "random",
+"name": "r002",
+"args": [
+"-c",
+"4",
+"-s",
+"total",
+"-S",
+" | ",
+"-r",
+"--sum",
+"--avg",
+"data.txt"
+],
+"stdin": "",
+"files": {
+"data.txt": "price total qty note city tag\n東京 file46b kiwi 481.915 757.75 x\nitem2 file100 x 384.486 -8.60 item7\nitem2 file14 Zebra 571.32 974.444 東京\nzz v49 naïve 627.33 849.84 x\ncherry x-5 zz -57.6 75.8 apple\nBeta file96.txt lemon 340.7 428.68 mango\nalpha f11 x 602.22 482.9 zz\nlemon v29 item10 345.04 337.86 ü\nalpha f67 x 421.46 867.8 v1.9\nElder file86 item10 471.327 738.8 item2\nv1.9 f23.txt 서울 69.030 -56.63 fig\n"
+},
+"exit": 0,
+"stdout": "     note\n---------\n   602.22\n   69.030\n   421.46\n  384.486\n   571.32\n  481.915\n  471.327\n    340.7\n   345.04\n   627.33\n    -57.6\n---------\n 4257.228\n387.02073\n",
+"stderr": ""
+},
+{
+"group": "random",
+"name": "r003",
+"args": [
+"--delim=|",
+"-s",
+"3",
+"--avg",
+"data.txt"
+],
+"stdin": "",
+"files": {
+"data.txt": "code|\"price\"|rank|city\n|file71|922.9|mango\nZebra|v15b|83.8|date\nx|v115.txt|\"803.843\"|zz\n\"grape\"|f37|14.38|naïve\napple|v5|-19.36|item2, mango\n|x-44b|293.714|grape\nitem7|f96b|936.1|item10\nnaïve\n東京 item10|x-2.txt|915.287|grape\n東京|f109|278.32|Banana, 서울\nitem2, Banana|f105|309.766|cherry\n"
+},
+"exit": 0,
+"stdout": "code           price          rank  city\nnaïve\napple          v5           -19.36  item2, mango\ngrape          f37           14.38  naïve\n東京           f109         278.32  Banana, 서울\n               x-44b       293.714  grape\nitem2, Banana  f105        309.766  cherry\nx              v115.txt    803.843  zz\nZebra          v15b           83.8  date\n東京 item10    x-2.txt     915.287  grape\n               file71        922.9  mango\nitem7          f96b          936.1  item10\n-------------  --------  ---------  ------------\nAVG                      453.87500\n",
+"stderr": ""
+},
+{
+"group": "random",
+"name": "r004",
+"args": [
+"-d;",
+"-c",
+"tag,2-,price",
+"-w",
+"3",
+"-S",
+" ",
+"--sum",
+"data.txt"
+],
+"stdin": "",
+"files": {
+"data.txt": "name;\"price\";tag\nf28b;v102b;kiwi\nf64b;x-51;apple\nx-17;v4;\nf18.txt;f67.txt;\n;v12;東京\nf95.txt;v109;item7\n"
+},
+"exit": 0,
+"stdout": "tag pr… tag pr…\nki… v1… ki… v1…\nap… x-… ap… x-…\n    v4      v4\n    f6…     f6…\n東… v12 東… v12\nit… v1… it… v1…\n--- --- --- ---\nSUM\n",
+"stderr": ""
+},
+{
+"group": "random",
+"name": "r005",
+"args": [
+"--delim=,",
+"-s",
+"code:nr,total:r",
+"-S",
+"|",
+"data.txt"
+],
+"stdin": "",
+"files": {
+"data.txt": "note,code,total\n7,,lemon\n183,66,東京\n9,83,v1.9\n80221,102,grape v1.9\n"
+},
+"exit": 0,
+"stdout": " note|code|total\n80221| 102|grape v1.9\n    9|  83|v1.9\n  183|  66|東京\n    7|    |lemon\n",
+"stderr": ""
+},
+{
+"group": "random",
+"name": "r006",
+"args": [
+"--delim=|",
+"-s",
+"1,id:rn",
+"-r",
+"--sum"
+],
+"stdin": "id|note\n5|ü\n151|Beta\n",
+"files": {},
+"exit": 0,
+"stdout": " id  note\n---  ----\n151  Beta\n  5  ü\n---  ----\n156\n",
+"stderr": ""
+},
+{
+"group": "random",
+"name": "r007",
+"args": [
+"-d,",
+"-c",
+"4,3",
+"-s",
+"name:vr",
+"-w",
+"2",
+"-S",
+"|",
+"--sum",
+"data.txt"
+],
+"stdin": "",
+"files": {
+"data.txt": "name,id,city,rank\n83.2,x-58.txt,item10,v76\n710.329,v106b,Elder,x-10\n611.141,,,x-99\n873.66,f15b,\"東京, v1.9\",v90b\n26.72,f112b,item10,\n"
+},
+"exit": 0,
+"stdout": "r…|c…\nv…|…\nx…|E…\nx…|\nv…|i…\n  |i…\n--|--\nS…|\n",
+"stderr": ""
+},
+{
+"group": "random",
+"name": "r008",
+"args": [],
+"stdin": "note id tag\n54228 ü 95\n92955 Zebra 3\n99217 Beta 25\n114 alpha 9\n",
+"files": {},
+"exit": 0,
+"stdout": " note  id     tag\n54228  ü       95\n92955  Zebra    3\n99217  Beta    25\n  114  alpha    9\n",
+"stderr": ""
+},
+{
+"group": "random",
+"name": "r009",
+"args": [
+"-d",
+",",
+"-s",
+"price",
+"-r",
+"--sum",
+"--avg",
+"-s",
+"1:nv"
+],
+"stdin": "price,qty,city\nitem2,149.7,\"kiwi\"\napple,232.72,lemon fig\nkiwi 東京,-92.019,cherry Beta\n,509.910,kiwi\nv1.9,\"974.4\",\ncherry,,item7\n,82.57,v1.10\nü,932.3,mango\n東京,324.1,Elder\nBeta,311.3,東京\n",
+"files": {},
+"exit": 2,
+"stdout": "",
+"stderr": "tabfmt: bad sort key '1:nv'\n"
+},
+{
+"group": "random",
+"name": "r010",
+"args": [
+"data.txt"
+],
+"stdin": "",
+"files": {
+"data.txt": "price rank id total city qty\nitem2 mango 302.8 alpha 48999 item2\nv1.9 grape 275.19 ü 1 item2\n"
+},
+"exit": 0,
+"stdout": "price  rank       id  total   city  qty\nitem2  mango   302.8  alpha  48999  item2\nv1.9   grape  275.19  ü          1  item2\n",
+"stderr": ""
+},
+{
+"group": "random",
+"name": "r011",
+"args": [
+"-w",
+"9",
+"--sum",
+"--avg",
+"data.txt"
+],
+"stdin": "",
+"files": {
+"data.txt": "tag qty rank city name\n141 f61.txt 163.275 37009 東京\n21398 v91 354.972 14861 item2\n99377 x-59b 423.83 137 東京\n7 file11.txt -22.0 5 Zebra\n0 file48 984.182 155 fig\n8 v114 432.96 3 item10\n4 x-4.txt -29.58 102 grape\n18231 file82b 575.91 166 Zebra\n1 f13 221.501 79873 mango\n"
+},
+"exit": 0,
+"stdout": "     tag  qty             rank      city  name\n     141  f61.txt      163.275     37009  東京\n   21398  v91          354.972     14861  item2\n   99377  x-59b         423.83       137  東京\n       7  file11.t…      -22.0         5  Zebra\n       0  file48       984.182       155  fig\n       8  v114          432.96         3  item10\n       4  x-4.txt       -29.58       102  grape\n   18231  file82b       575.91       166  Zebra\n       1  f13          221.501     79873  mango\n--------  ---------  ---------  --------  ------\n  139167              3105.050    132311\n15463.00             345.00556  14701.22\n",
+"stderr": ""
+},
+{
+"group": "random",
+"name": "r012",
+"args": [
+"-c",
+"5,code",
+"-S",
+"\t",
+"--sum",
+"data.txt"
+],
+"stdin": "",
+"files": {
+"data.txt": "total qty price city code id\nv45.txt 9 cherry date lemon fig\nv35 43092 item2 Beta Elder Beta\nf3b 178 v1.10 kiwi grape Zebra\nf53.txt 1 Elder v1.9 Banana v1.10\nx-60 4 ü item7 kiwi Banana\nfile107b 2 Zebra zz zz Banana\nf28b 92612 Zebra item2 Banana item2\nv105 55395 mango grape 東京 v1.9\nf106 92546 zz v1.9 東京 kiwi\nfile102 -25 Beta item7 item2 v1.10\nx-60.txt 22155 alpha cherry ü lemon\n"
+},
+"exit": 0,
+"stdout": "code  \tcode\nlemon \tlemon\nElder \tElder\ngrape \tgrape\nBanana\tBanana\nkiwi  \tkiwi\nzz    \tzz\nBanana\tBanana\n東京  \t東京\n東京  \t東京\nitem2 \titem2\nü     \tü\n------\t------\nSUM   \t\n",
+"stderr": ""
+},
+{
+"group": "random",
+"name": "r013",
+"args": [
+"--delim=,",
+"-H",
+"--sum",
+"--avg"
+],
+"stdin": "rank,code,tag,city,name,id\n728.356,117.5,東京,335.55,x-84,x-32\n674.491,306.180,mango,144.9,v62.txt,x-61b\n\"-62.993\",\"273.0\",,129.05,f75b,f8b\n624.253,57.5,apple,890.410,file0,file103\n248.457,0.14,v1.9,238.513,\"file78\",v40b\n-0.173,280.80,grape,571.659,v109.txt,v14\n",
+"files": {},
+"exit": 0,
+"stdout": "rank     code     tag    city     name      id\n728.356  117.5    東京   335.55   x-84      x-32\n674.491  306.180  mango  144.9    v62.txt   x-61b\n-62.993  273.0           129.05   f75b      f8b\n624.253  57.5     apple  890.410  file0     file103\n248.457  0.14     v1.9   238.513  file78    v40b\n-0.173   280.80   grape  571.659  v109.txt  v14\n-------  -------  -----  -------  --------  -------\nSUM\nAVG\n",
+"stderr": ""
+},
+{
+"group": "random",
+"name": "r014",
+"args": [
+"-c",
+"city,1-,2",
+"-s",
+"city:rn,2:v"
+],
+"stdin": "total city note\nfile105.txt 90850 v1.9\nf81 5 grape\nfile48b 7 ü\nv71 183 서울\n",
+"files": {},
+"exit": 0,
+"stdout": " city  total         city  note    city\n90850  file105.txt  90850  v1.9   90850\n  183  v71            183  서울     183\n    7  file48b          7  ü          7\n    5  f81              5  grape      5\n",
+"stderr": ""
+},
+{
+"group": "random",
+"name": "r015",
+"args": [
+"-d",
+",",
+"-s",
+"1:vr",
+"-w",
+"6",
+"-r"
+],
+"stdin": "rank,\"id\"\n\"248.283\",601.4\n43.5,368.0\n,588.49\n805.56,915.163\n448.39,529.043\n,\"46.4\"\n762.353,287.64\n\"936.758\",\n816.5,-58.46\n565.175,\n675.3,42.571\n",
+"files": {},
+"exit": 0,
+"stdout": "  rank      id\n------  ------\n936.7…\n 816.5  -58.46\n805.56  915.1…\n762.3…  287.64\n 675.3  42.571\n565.1…\n448.39  529.0…\n248.2…   601.4\n  43.5   368.0\n        588.49\n          46.4\n",
+"stderr": ""
+},
+{
+"group": "random",
+"name": "r016",
+"args": [
+"-d",
+"|",
+"-c",
+"2,note,3-2",
+"-s",
+"name:v",
+"--sum",
+"--avg",
+"data.txt"
+],
+"stdin": "",
+"files": {
+"data.txt": "code|name|note\n38210|file53|item2\n|x-44.txt|\n17744||\n25976|x-45.txt|mango 서울\n93|v65.txt|서울\n-21|x-28.txt|cherry\n19139|file35|cherry\n3|x-13b|v1.9\n"
+},
+"exit": 0,
+"stdout": "name      note        note        name\n\nfile35    cherry      cherry      file35\nfile53    item2       item2       file53\nv65.txt   서울        서울        v65.txt\nx-13b     v1.9        v1.9        x-13b\nx-28.txt  cherry      cherry      x-28.txt\nx-44.txt                          x-44.txt\nx-45.txt  mango 서울  mango 서울  x-45.txt\n--------  ----------  ----------  --------\nSUM\nAVG\n",
+"stderr": ""
+},
+{
+"group": "random",
+"name": "r017",
+"args": [
+"-d",
+",",
+"-c",
+"4,2-5,1",
+"-s",
+"city:r,4:rn",
+"-S",
+"\t",
+"--sum",
+"data.txt"
+],
+"stdin": "",
+"files": {
+"data.txt": "name,price,code,rank,city\n\"x, Beta\",24487,424.118,file9.txt,item7 Beta\nfig,1,874.24,v84.txt,Beta\nx,32583,810.581,v77,v1.9 ü\nBanana,3,654.52,v43,\"Beta, item7\"\nfig,62,,x-106,\ngrape,2,271.64,x-18b,cherry\nlemon,4,,v54b,cherry\nZebra,2,\"461.88\",v90b,\"東京\"\n서울,49438,154.88,v17.txt,v1.10\n"
+},
+"exit": 0,
+"stdout": "rank     \t price\t    code\trank     \tcity       \tname\nv90b     \t     2\t  461.88\tv90b     \t東京       \tZebra\nv77      \t 32583\t 810.581\tv77      \tv1.9 ü     \tx\nv17.txt  \t 49438\t  154.88\tv17.txt  \tv1.10      \t서울\nfile9.txt\t 24487\t 424.118\tfile9.txt\titem7 Beta \tx, Beta\nx-18b    \t     2\t  271.64\tx-18b    \tcherry     \tgrape\nv54b     \t     4\t        \tv54b     \tcherry     \tlemon\nv43      \t     3\t  654.52\tv43      \tBeta, item7\tBanana\nv84.txt  \t     1\t  874.24\tv84.txt  \tBeta       \tfig\nx-106    \t    62\t        \tx-106    \t           \tfig\n---------\t------\t--------\t---------\t-----------\t-------\nSUM      \t106582\t3651.859\t         \t           \t\n",
+"stderr": ""
+},
+{
+"group": "random",
+"name": "r018",
+"args": [
+"-d",
+",",
+"-H",
+"-c",
+"1",
+"--avg"
+],
+"stdin": "total,city,name\n-74.46,x,item2\n439.175,mango,x\n966.0,v1.10,kiwi\n166.646,x,東京\n-65.58,x Zebra,서울\n527.4,fig,Banana\n805.00,cherry,Beta date\n888.3,ü,alpha\n401.17,\"Zebra, 서울\",cherry grape\n520.144,mango,kiwi\n",
+"files": {},
+"exit": 0,
+"stdout": "total\n-74.46\n439.175\n966.0\n166.646\n-65.58\n527.4\n805.00\n888.3\n401.17\n520.144\n-------\nAVG\n",
+"stderr": ""
+},
+{
+"group": "random",
+"name": "r019",
+"args": [
+"-c",
+"id,4",
+"-s",
+"price:vr",
+"-r",
+"--sum"
+],
+"stdin": "code id price city\n64371 서울 apple 東京\n74030 grape v1.10 zz\n-49 v1.10 Elder Elder\n90812 서울 grape Elder\n43523 kiwi ü cherry\n-24 alpha 東京 ü\n22311 lemon fig 東京\n43997 alpha lemon 서울\n183 item2 x\n",
+"files": {},
+"exit": 0,
+"stdout": "id     city\n-----  ------\nalpha  ü\nkiwi   cherry\nitem2\ngrape  zz\nalpha  서울\n서울   Elder\nlemon  東京\n서울   東京\nv1.10  Elder\n-----  ------\nSUM\n",
+"stderr": ""
+},
+{
+"group": "random",
+"name": "r020",
+"args": [
+"-d;",
+"-c",
+"1,2-",
+"-s",
+"total:n,price:n",
+"-w",
+"9"
+],
+"stdin": "\"total\";price;\"id\"\n30710;alpha;5\n0;item7;40\n37;fig;66869\n\"9\";Elder;\n159;mango;\n",
+"files": {},
+"exit": 0,
+"stdout": "total  price     id\n    0  item7     40\n    9  Elder\n   37  fig    66869\n  159  mango\n30710  alpha      5\n",
+"stderr": ""
+},
+{
+"group": "random",
+"name": "r021",
+"args": [
+"-d|",
+"-c",
+"city",
+"--sum",
+"--avg",
+"data.txt"
+],
+"stdin": "",
+"files": {
+"data.txt": "id|city|name|price|total\nf41|f48.txt|zz|-85.006|806.39\nfile45b|f19b||484.0|520.043\nf87|file42|||845.255\nv23|file45|cherry, 서울|418.4|\nx-95.txt|x-79.txt|x, Beta|\"357.27\"|\"572.1\"\nf3|\"file42\"|Elder cherry|418.90|489.78\nx-72|file52b|item7|840.10\nfile32|f92|zz|284.70|\"382.4\"\nx-94|\"file20.txt\"|東京, v1.9|676.398\nv86.txt|v62|item2|257.7|\nf23b|x-44|grape item10|\"915.368\"|902.6\n\"x-83\"|f53|서울|\"264.73\"|367.61\n"
+},
+"exit": 0,
+"stdout": "city\nf48.txt\nf19b\nfile42\nfile45\nx-79.txt\nfile42\nfile52b\nf92\nfile20.txt\nv62\nx-44\nf53\n----------\nSUM\nAVG\n",
+"stderr": ""
+},
+{
+"group": "random",
+"name": "r022",
+"args": [
+"-c",
+"rank,rank",
+"-w",
+"8",
+"-S",
+"|",
+"-r",
+"--avg"
+],
+"stdin": "rank name qty total\nBeta 서울 13 186.7\ngrape 서울 196 782.05\nBanana 東京 96053 -80.037\nBanana alpha 153 156.9\ngrape zz -31 -15.359\n",
+"files": {},
+"exit": 0,
+"stdout": "rank  |rank\n------|------\nBeta  |Beta\ngrape |grape\nBanana|Banana\nBanana|Banana\ngrape |grape\n------|------\nAVG   |\n",
+"stderr": ""
+},
+{
+"group": "random",
+"name": "r023",
+"args": [
+"-d",
+"|",
+"-c",
+"city",
+"-w",
+"2",
+"--sum",
+"data.txt"
+],
+"stdin": "",
+"files": {
+"data.txt": "\"rank\"|city|price\n\"file13.txt\"|Beta|86524\nv4|fig|176\n|東京 apple|8\nv89|ü|15\nv67|zz|9\nfile21|item2|45496\n"
+},
+"exit": 0,
+"stdout": "c…\nB…\nf…\n…\nü\nzz\ni…\n--\nS…\n",
+"stderr": ""
+},
+{
+"group": "random",
+"name": "r024",
+"args": [
+"-s",
+"2:v,city:v",
+"-w",
+"6",
+"--sum",
+"--avg",
+"-c",
+"nope",
+"data.txt"
+],
+"stdin": "",
+"files": {
+"data.txt": "tag qty city note\napple Elder ü v22\nv1.9 Zebra kiwi x-8b\nBeta lemon fig f94\ndate zz Banana f3\n東京 date kiwi f111.txt\nnaïve alpha cherry v79\nx zz Banana v63.txt\nv1.10 서울 ü v56b\n서울 v1.10 서울 f98b\n"
+},
+"exit": 2,
+"stdout": "",
+"stderr": "tabfmt: unknown column 'nope'\n"
+},
+{
+"group": "random",
+"name": "r025",
+"args": [
+"-d,",
+"-w",
+"5",
+"--sum"
+],
+"stdin": "code,note,city\n8129,81.673,v1.9\n6,125.1,item2\n\"3\",572.745,v1.9\n,459.3,zz\n161,918.330,naïve\n5,983.6,Elder\n8,777.6,Zebra\n-37,68.99,apple\n124,122.048,naïve\n",
+"files": {},
+"exit": 0,
+"stdout": "code   note  city\n8129  81.6…  v1.9\n   6  125.1  item2\n   3  572.…  v1.9\n      459.3  zz\n 161  918.…  naïve\n   5  983.6  Elder\n   8  777.6  Zebra\n -37  68.99  apple\n 124  122.…  naïve\n----  -----  -----\n8399  4109…\n",
+"stderr": ""
+},
+{
+"group": "random",
+"name": "r026",
+"args": [
+"--delim=,",
+"-c",
+"price,3,3",
+"--avg"
+],
+"stdin": "price,total,rank,\"tag\"\nx-55b,6,mango,file83.txt\nv52.txt,43,\"fig\",x-93.txt\nfile62b,1,Beta,x-17b\nf61b,-19,item2,f16\nx-80.txt,98125,x,v51\nv38b,3,Elder,file16.txt\n\"v39\",9967,Banana,x-23\n,59,\"item10, date\",f20.txt\nv33,,item7,file91.txt\nv11,91233,v1.9 grape,v6b\nx-107,-2,lemon,\"f73\"\nfile27.txt,-35,,\"f7\"\n",
+"files": {},
+"exit": 0,
+"stdout": "price       rank          rank\nx-55b       mango         mango\nv52.txt     fig           fig\nfile62b     Beta          Beta\nf61b        item2         item2\nx-80.txt    x             x\nv38b        Elder         Elder\nv39         Banana        Banana\n            item10, date  item10, date\nv33         item7         item7\nv11         v1.9 grape    v1.9 grape\nx-107       lemon         lemon\nfile27.txt\n----------  ------------  ------------\nAVG\n",
+"stderr": ""
+},
+{
+"group": "random",
+"name": "r027",
+"args": [
+"-c",
+"city,city",
+"-s",
+"note:nr",
+"-r",
+"data.txt"
+],
+"stdin": "",
+"files": {
+"data.txt": "rank tag city note\n東京 x-52 0 서울\nzz v82b 78107 naïve\nv1.9 file51 65 v1.10\nlemon file7 89950 東京\nzz x-56b 79611 Banana\nkiwi file63 38606 Elder\nitem2 file44 6\n"
+},
+"exit": 0,
+"stdout": " city   city\n-----  -----\n    0      0\n78107  78107\n   65     65\n89950  89950\n79611  79611\n38606  38606\n    6      6\n",
+"stderr": ""
+},
+{
+"group": "random",
+"name": "r028",
+"args": [
+"-c",
+"tag",
+"-S",
+" ",
+"-r",
+"--sum",
+"--avg"
+],
+"stdin": "rank city price note tag\ngrape 219.855 cherry 6 f110\nElder 195.9 fig 4 f68b\n서울 -98.741 cherry 60 f31\nitem7 673.444 item10 4 v8\nZebra 202.02 Zebra 4499 x-2\nlemon 989.096 zz 9 x-38\nv1.9 35.776 apple 31415 file120.txt\nzz -92.42 Zebra 77594 file118.txt\nElder 671.25 x 80 file5\n",
+"files": {},
+"exit": 0,
+"stdout": "tag\n-----------\nf110\nf68b\nf31\nv8\nx-2\nx-38\nfile120.txt\nfile118.txt\nfile5\n-----------\nSUM\nAVG\n",
+"stderr": ""
+},
+{
+"group": "random",
+"name": "r029",
+"args": [
+"-s",
+"qty",
+"-w",
+"7",
+"data.txt"
+],
+"stdin": "",
+"files": {
+"data.txt": "tag qty\n東京 file85\n"
+},
+"exit": 0,
+"stdout": "tag   qty\n東京  file85\n",
+"stderr": ""
+},
+{
+"group": "random",
+"name": "r030",
+"args": [
+"--delim=,"
+],
+"stdin": "price,qty,city\n0,,item7\n\"14070\",\"Beta\",mango\n104,lemon,Banana\n",
+"files": {},
+"exit": 0,
+"stdout": "price  qty    city\n    0         item7\n14070  Beta   mango\n  104  lemon  Banana\n",
+"stderr": ""
+},
+{
+"group": "random",
+"name": "r031",
+"args": [
+"--delim=,",
+"-s",
+"4",
+"-w",
+"8",
+"-S",
+" ",
+"-r",
+"--sum",
+"--avg",
+"-c",
+"0"
+],
+"stdin": "qty,city,rank,price,id,tag\n928.5,\"fig\",\"747.172\",x-12,\"mango\",\"date\"\n204.99,\"Elder\",555.584,v114,cherry,\"date, ü\"\n307.879,grape,53.172,\"file61\",item10,alpha zz\n",
+"files": {},
+"exit": 2,
+"stdout": "",
+"stderr": "tabfmt: unknown column '0'\n"
+},
+{
+"group": "random",
+"name": "r032",
+"args": [
+"-s",
+"2:vr",
+"--sum",
+"data.txt"
+],
+"stdin": "",
+"files": {
+"data.txt": "qty rank code note total\n"
+},
+"exit": 0,
+"stdout": "qty  rank  code  note  total\n---  ----  ----  ----  -----\nSUM\n",
+"stderr": ""
+},
+{
+"group": "random",
+"name": "r033",
+"args": [
+"--delim=|",
+"-H",
+"-s",
+"4:rn",
+"data.txt"
+],
+"stdin": "",
+"files": {
+"data.txt": "\"name\"|city|note|price|tag|total\nv108|apple|grape|\"181.67\"|2|zz\nv6|\"Banana\"|kiwi|846.22|20|zz\nf70|x|東京|56.9|-33|kiwi\nf85|ü|item7|178.080|6|item2\nfile0|zz|item2\n\"f58\"|grape|東京|928.20|8|item2\n|cherry|v1.10||4|apple\nf116b|||\"277.839\"|8464|alpha\n"
+},
+"exit": 0,
+"stdout": "f58    grape   東京   928.20   8     item2\nv6     Banana  kiwi   846.22   20    zz\nf116b                 277.839  8464  alpha\nv108   apple   grape  181.67   2     zz\nf85    ü       item7  178.080  6     item2\nf70    x       東京   56.9     -33   kiwi\nname   city    note   price    tag   total\nfile0  zz      item2\n       cherry  v1.10           4     apple\n",
+"stderr": ""
+},
+{
+"group": "random",
+"name": "r034",
+"args": [
+"-d",
+"|",
+"-H",
+"-c",
+"1,3,3-2",
+"-s",
+"4:vr",
+"--sum"
+],
+"stdin": "note|city|\"total\"|qty\nx-29b|\"604.89\"|ü|file16\nf44|113.59|zz|\"x-78\"\nx-8b|144.1|v1.10|f96\nv66|623.576||x-7\nf80|198.6||x-97.txt\nx-96b|121.15|ü Elder|\"x-4.txt\"\n",
+"files": {},
+"exit": 0,
+"stdout": "f80                      198.6\nf44    zz       zz       113.59\nv66                      623.576\nx-96b  ü Elder  ü Elder  121.15\nnote   total    total    city\nx-29b  ü        ü        604.89\nx-8b   v1.10    v1.10    144.1\n-----  -------  -------  -------\nSUM\n",
+"stderr": ""
+},
+{
+"group": "random",
+"name": "r035",
+"args": [
+"-H",
+"-c",
+"1,3",
+"-s",
+"4",
+"-w",
+"6",
+"--sum"
+],
+"stdin": "id total rank name note qty\nmango 561.99 file82 69121 x-88 729.14\nBeta 177.7 file33 2 file20.txt 320.036\n",
+"files": {},
+"exit": 0,
+"stdout": "Beta   file33\nmango  file82\nid     rank\n-----  ------\nSUM\n",
+"stderr": ""
+},
+{
+"group": "random",
+"name": "r036",
+"args": [
+"--delim=,",
+"-r"
+],
+"stdin": "rank,total\nf57.txt,ü Zebra\nfile35,zz\n",
+"files": {},
+"exit": 0,
+"stdout": "rank     total\n-------  -------\nf57.txt  ü Zebra\nfile35   zz\n",
+"stderr": ""
+},
+{
+"group": "random",
+"name": "r037",
+"args": [
+"-d;",
+"-c",
+"city,city",
+"-s",
+"4,note:v",
+"data.txt"
+],
+"stdin": "",
+"files": {
+"data.txt": "note;\"city\";name;rank;\"price\"\nBanana;date;v1.9;東京;523.864\nkiwi;x;item2;v1.9\nitem2;서울, v1.9;alpha;x;744.7\nü;서울, Elder;v1.10;fig;920.975\nBanana, naïve;apple;grape;item7;72.5\n\"naïve\";v1.9;\"kiwi, apple\";v1.9 zz;244.997\nZebra;v1.10;東京;kiwi;52.22\n"
+},
+"exit": 0,
+"stdout": "city         city\n서울, Elder  서울, Elder\napple        apple\nv1.10        v1.10\nx            x\nv1.9         v1.9\n서울, v1.9   서울, v1.9\ndate         date\n",
+"stderr": ""
+},
+{
+"group": "random",
+"name": "r038",
+"args": [
+"--delim=,",
+"-s",
+"city:v,3:v",
+"-w",
+"5",
+"--sum"
+],
+"stdin": "\"rank\",note,price,city\nx-101,ü,139,\n\"file13\",x,8,86\nv0,Elder,73706,179\nv9.txt,alpha,75901,6477\nfile51,fig,8,9240\nf57,Banana,3,3\n",
+"files": {},
+"exit": 0,
+"stdout": "rank   note   price   city\nx-101  ü        139\nf57    Bana…      3      3\nfile…  x          8     86\nv0     Elder  73706    179\nv9.t…  alpha  75901   6477\nfile…  fig        8   9240\n-----  -----  -----  -----\nSUM           1497…  15985\n",
+"stderr": ""
+},
+{
+"group": "random",
+"name": "r039",
+"args": [
+"-c",
+"2,3-4,code",
+"-s",
+"id:vr,5:r",
+"-w",
+"6"
+],
+"stdin": "tag code city name rank id\n658.680 f45.txt item7 f49.txt 605.6 8\n753.7 file109.txt Elder v57.txt 220.3 81710\n51.23 x-58.txt x x-0.txt 569.54 16\n628.5 f38.txt x f83b 655.6 96671\n723.76 v115.txt zz x-104b 237.02 2\n348.2 f86.txt alpha f76.txt 203.2 70823\n124.325 v23 lemon v78 881.8 5\n90.2 file55b cherry x-94.txt 931.22 116\n105.488 x-116 fig file70 901.810 166\n798.989 file39 ü x-73.txt 783.162 69613\n533.48 f29b alpha file102 919.03 73\n",
+"files": {},
+"exit": 0,
+"stdout": "code    city    name    code\nf38.t…  x       f83b    f38.t…\nfile1…  Elder   v57.t…  file1…\nf86.t…  alpha   f76.t…  f86.t…\nfile39  ü       x-73.…  file39\nx-116   fig     file70  x-116\nfile5…  cherry  x-94.…  file5…\nf29b    alpha   file1…  f29b\nx-58.…  x       x-0.t…  x-58.…\nf45.t…  item7   f49.t…  f45.t…\nv23     lemon   v78     v23\nv115.…  zz      x-104b  v115.…\n",
+"stderr": ""
+},
+{
+"group": "random",
+"name": "r040",
+"args": [
+"-d;",
+"-c",
+"1",
+"-s",
+"code:v,tag:rn",
+"-r",
+"--sum"
+],
+"stdin": "tag;rank;code;city\n715.4;-80.25;9518;lemon\n40.0;440.52;91085;zz\n98.76;967.7;98706;item7\n",
+"files": {},
+"exit": 0,
+"stdout": "   tag\n------\n 715.4\n  40.0\n 98.76\n------\n854.16\n",
+"stderr": ""
+},
+{
+"group": "random",
+"name": "r041",
+"args": [
+"-s",
+"note:vr",
+"-S",
+"\t"
+],
+"stdin": "note code city total\n",
+"files": {},
+"exit": 0,
+"stdout": "note\tcode\tcity\ttotal\n",
+"stderr": ""
+},
+{
+"group": "random",
+"name": "r042",
+"args": [
+"-d",
+",",
+"-s",
+"2:vr",
+"-w",
+"4",
+"-S",
+" ",
+"data.txt"
+],
+"stdin": "",
+"files": {
+"data.txt": "price,name,qty,city\n\"751.78\",date,\"0\",file114b\n52.980,date,3,x-16b\n50.8,fig,\"193\",v120\n492.00,\"Banana\",\"19782\",v101b\n567.566,v1.10,,f98\n952.05,v1.9,48789,\"x-67.txt\"\n735.7,\"grape, alpha\",76113,x-34.txt\n\"36.00\",\"서울\",144,\"f49\"\n-53.17,date,80005,v85\n,Banana naïve,,file63.txt\n"
+},
+"exit": 0,
+"stdout": "pri… name  qty city\n36.… 서울  144 f49\n567… v1.…      f98\n952… v1.9 487… x-6…\n735… gra… 761… x-3…\n50.8 fig   193 v120\n751… date    0 fil…\n52.… date    3 x-1…\n-53… date 800… v85\n     Ban…      fil…\n492… Ban… 197… v10…\n",
+"stderr": ""
+},
+{
+"group": "random",
+"name": "r043",
+"args": [
+"--delim=,",
+"-c",
+"note,4-4",
+"-s",
+"2:r,3:vr",
+"-S",
+" ",
+"-r",
+"--sum",
+"--avg"
+],
+"stdin": "id,city,\"note\",code\n59670,\"860.75\",\"Banana\",file58\n",
+"files": {},
+"exit": 0,
+"stdout": "note   code\n------ ------\nBanana file58\n------ ------\nSUM\nAVG\n",
+"stderr": ""
+},
+{
+"group": "random",
+"name": "r044",
+"args": [
+"-c",
+"3,city,4",
+"-s",
+"3:r,total",
+"--sum",
+"--avg"
+],
+"stdin": "city tag rank total\n2 6 192.54 東京\n5 130 209.281 x\n92673 8 440.82 Elder\n8 5 561.4 fig\n36864 97932 311.018 ü\n83 144 771.74 lemon\n14724 85 459.5 date\n0 0 223.17 ü\n75 17418 462.80 東京\n",
+"files": {},
+"exit": 0,
+"stdout": "     rank      city  total\n   771.74        83  lemon\n    561.4         8  fig\n   462.80        75  東京\n    459.5     14724  date\n   440.82     92673  Elder\n  311.018     36864  ü\n   223.17         0  ü\n  209.281         5  x\n   192.54         2  東京\n---------  --------  -----\n 3632.269    144434\n403.58544  16048.22\n",
+"stderr": ""
+},
+{
+"group": "random",
+"name": "r045",
+"args": [
+"-d",
+";",
+"-w",
+"9",
+"-r",
+"--sum",
+"data.txt"
+],
+"stdin": "",
+"files": {
+"data.txt": "code;price;id;city;tag;note\n128.23;3;Banana v1.10;alpha;v1.10;26506\n\"210.801\";87448;item2;서울 date;alpha;143\n659.46;5;zz;;Zebra grape;0\n361.73;57247;x;item2, Zebra;item7;4\n285.053;4;東京;apple;kiwi, ü;153\n513.0;6;\"Beta\";mango;zz;33156\n"
+},
+"exit": 0,
+"stdout": "    code   price  id         city       tag         note\n--------  ------  ---------  ---------  ---------  -----\n  128.23       3  Banana v…  alpha      v1.10      26506\n 210.801   87448  item2      서울 date  alpha        143\n  659.46       5  zz                    Zebra gr…      0\n  361.73   57247  x          item2, Z…  item7          4\n 285.053       4  東京       apple      kiwi, ü      153\n   513.0       6  Beta       mango      zz         33156\n--------  ------  ---------  ---------  ---------  -----\n2158.274  144713                                   59962\n",
+"stderr": ""
+},
+{
+"group": "random",
+"name": "r046",
+"args": [
+"--delim=,",
+"-c",
+"2-3,2",
+"-s",
+"3:nr",
+"-w",
+"8",
+"--avg",
+"data.txt"
+],
+"stdin": "",
+"files": {
+"data.txt": "rank,id,tag,price\nZebra,8,,x\n서울,44420,file37,kiwi\napple,56098,x-42,fig\nitem7,67385,x-41,date\nalpha,3,\"x-77.txt\",\"naïve\"\n"
+},
+"exit": 0,
+"stdout": "      id  tag             id\n       8                   8\n   44420  file37       44420\n   56098  x-42         56098\n   67385  x-41         67385\n       3  x-77.txt         3\n--------  --------  --------\n33582.80            33582.80\n",
+"stderr": ""
+},
+{
+"group": "random",
+"name": "r047",
+"args": [
+"-w",
+"6",
+"--avg"
+],
+"stdin": "city price\n87552 ü\n7 서울\n-6 naïve\n76179 alpha\n21829 Elder\n",
+"files": {},
+"exit": 0,
+"stdout": "  city  price\n 87552  ü\n     7  서울\n    -6  naïve\n 76179  alpha\n 21829  Elder\n------  -----\n37112…\n",
+"stderr": ""
+},
+{
+"group": "random",
+"name": "r048",
+"args": [
+"-r",
+"--sum",
+"data.txt"
+],
+"stdin": "",
+"files": {
+"data.txt": "qty note id price total city\nZebra item7 file44b 262.90 -30 date\nBeta mango f40.txt 203.389 28513 Zebra\n"
+},
+"exit": 0,
+"stdout": "qty    note   id         price  total  city\n-----  -----  -------  -------  -----  -----\nZebra  item7  file44b   262.90    -30  date\nBeta   mango  f40.txt  203.389  28513  Zebra\n-----  -----  -------  -------  -----  -----\nSUM                    466.289  28483\n",
+"stderr": ""
+},
+{
+"group": "random",
+"name": "r049",
+"args": [
+"--delim=,",
+"-c",
+"1,note",
+"-w",
+"9"
+],
+"stdin": "rank,note,price\n481.566,,2\n20.366,\"zz, item10\",7\n,alpha,44630\n\"347.85\",cherry,152\n943.466,서울,-7\n\"704.9\",\"서울\",49724\n\"308.33\",,105\n",
+"files": {},
+"exit": 0,
+"stdout": "   rank  note\n481.566\n 20.366  zz, item…\n         alpha\n 347.85  cherry\n943.466  서울\n  704.9  서울\n 308.33\n",
+"stderr": ""
+},
+{
+"group": "random",
+"name": "r050",
+"args": [
+"-c",
+"id,qty",
+"-s",
+"id:vr,total:vr",
+"-r",
+"--avg"
+],
+"stdin": "total id qty\ndate apple 東京\nv1.10 apple date\nnaïve ü kiwi\ncherry alpha v1.9\ncherry item10 grape\ndate zz item10\nalpha 東京 東京\n",
+"files": {},
+"exit": 0,
+"stdout": "id      qty\n------  ------\n東京    東京\nü       kiwi\nzz      item10\nitem10  grape\napple   date\napple   東京\nalpha   v1.9\n------  ------\nAVG\n",
+"stderr": ""
+},
+{
+"group": "random",
+"name": "r051",
+"args": [
+"--delim=|",
+"-s",
+"5:r,city",
+"--sum",
+"--avg"
+],
+"stdin": "city|note|tag|rank|price\n|item2|332.1|v49b|489.356\n389.5|서울|811.04|x-73|686.2\n",
+"files": {},
+"exit": 0,
+"stdout": "   city  note        tag  rank      price\n  389.5  서울     811.04  x-73      686.2\n         item2     332.1  v49b    489.356\n-------  -----  --------  ----  ---------\n  389.5          1143.14         1175.556\n389.500         571.5700        587.77800\n",
+"stderr": ""
+},
+{
+"group": "random",
+"name": "r052",
+"args": [
+"-d,",
+"-H",
+"-s",
+"2:rn,1:vr",
+"-r"
+],
+"stdin": "name,qty\n12.433,date\n",
+"files": {},
+"exit": 0,
+"stdout": "name    qty\n12.433  date\n",
+"stderr": ""
+},
+{
+"group": "random",
+"name": "r053",
+"args": [
+"-d",
+";",
+"-s",
+"1,qty:vr",
+"-S",
+" ",
+"--avg"
+],
+"stdin": "tag;id;rank;qty\nBanana;naïve;-95.756;124.80\nnaïve;Elder;24.75;629.667\nkiwi;\"naïve\";317.396;333.8\nmango;x;;931.183\nmango 東京;alpha;\"942.071\";463.3\napple;mango;39.580;\ndate;Zebra 서울;269.172;441.947\n",
+"files": {},
+"exit": 0,
+"stdout": "tag        id              rank       qty\nBanana     naïve        -95.756    124.80\napple      mango         39.580\ndate       Zebra 서울   269.172   441.947\nkiwi       naïve        317.396     333.8\nmango      x                      931.183\nmango 東京 alpha        942.071     463.3\nnaïve      Elder          24.75   629.667\n---------- ---------- --------- ---------\nAVG                   249.53550 487.44950\n",
+"stderr": ""
+},
+{
+"group": "random",
+"name": "r054",
+"args": [
+"-c",
+"rank,1-3,3",
+"-s",
+"2:v",
+"-r",
+"--sum",
+"data.txt"
+],
+"stdin": "",
+"files": {
+"data.txt": "id rank tag name\nf43.txt 42137 -16 197\nf13 6 6270 2\n"
+},
+"exit": 0,
+"stdout": " rank  id        rank   tag   tag\n-----  -------  -----  ----  ----\n    6  f13          6  6270  6270\n42137  f43.txt  42137   -16   -16\n-----  -------  -----  ----  ----\n42143           42143  6254  6254\n",
+"stderr": ""
+},
+{
+"group": "random",
+"name": "r055",
+"args": [
+"-c",
+"2-2",
+"-s",
+"5",
+"--avg"
+],
+"stdin": "name id code rank tag\n52 197 886.88 f62 zz\n0 9 390.03 x-107.txt x\n105 4 624.93 file95.txt Zebra\n-14 6 36.190 file16 grape\n174 17665 -29.5 x-26 Zebra\n26076 -9 -41.952 v87.txt naïve\n1 2 453.0 file31 apple\n46408 5 669.471 f114b Zebra\n98 6 862.701 f33 서울\n",
+"files": {},
+"exit": 0,
+"stdout": "     id\n      4\n  17665\n      5\n      2\n      6\n     -9\n      9\n    197\n      6\n-------\n1987.22\n",
+"stderr": ""
+},
+{
+"group": "random",
+"name": "r056",
+"args": [
+"-w",
+"9",
+"-r"
+],
+"stdin": "price id qty\n864.2 423.968 Banana\n840.2 895.21 item10\n442.194 255.215 v1.10\n681.3 94.5 v1.9\n902.12 249.235 grape\n-77.1 89.18 Beta\n",
+"files": {},
+"exit": 0,
+"stdout": "  price       id  qty\n-------  -------  ------\n  864.2  423.968  Banana\n  840.2   895.21  item10\n442.194  255.215  v1.10\n  681.3     94.5  v1.9\n 902.12  249.235  grape\n  -77.1    89.18  Beta\n",
+"stderr": ""
+},
+{
+"group": "random",
+"name": "r057",
+"args": [
+"-s",
+"2:n,id:nr",
+"--sum",
+"--avg",
+"data.txt"
+],
+"stdin": "",
+"files": {
+"data.txt": "id code\nx-62 262.5\nfile10.txt 448.134\nx-32 57.953\nf42 720.67\n"
+},
+"exit": 0,
+"stdout": "id               code\nx-32           57.953\nx-62            262.5\nfile10.txt    448.134\nf42            720.67\n----------  ---------\nSUM          1489.257\nAVG         372.31425\n",
+"stderr": ""
+},
+{
+"group": "random",
+"name": "r058",
+"args": [
+"--delim=;",
+"-H",
+"-s",
+"3:nr",
+"-S",
+"\t",
+"--sum",
+"--avg"
+],
+"stdin": "code;qty;note;price\nzz;file5b;Elder;851.937\nBeta;\"v30\";grape;582.40\nx;x-119;서울;249.2\n",
+"files": {},
+"exit": 0,
+"stdout": "code\tqty   \tnote \tprice\nzz  \tfile5b\tElder\t851.937\nBeta\tv30   \tgrape\t582.40\nx   \tx-119 \t서울 \t249.2\n----\t------\t-----\t-------\nSUM \t      \t     \t\nAVG \t      \t     \t\n",
+"stderr": ""
+},
+{
+"group": "random",
+"name": "r059",
+"args": [
+"-d",
+"|",
+"data.txt"
+],
+"stdin": "",
+"files": {
+"data.txt": "qty|\"name\"\nfile39b|423.603\nfile102|788.824\n"
+},
+"exit": 0,
+"stdout": "qty         name\nfile39b  423.603\nfile102  788.824\n",
+"stderr": ""
+},
+{
+"group": "random",
+"name": "r060",
+"args": [
+"--delim=,",
+"-c",
+"price,6-4",
+"-s",
+"6:rn",
+"--sum",
+"--avg"
+],
+"stdin": "id,\"price\",tag,rank,note,city\nalpha,Elder,file26,50.3,v8b,Beta\n\"Zebra, v1.10\",ü,\"v16b\",17.16,,Beta\n\"zz\",서울,v4,708.6,x-96,\"apple, Banana\"\n\"ü\",\"kiwi, grape\",file46.txt,902.53,x-37b,zz\n",
+"files": {},
+"exit": 0,
+"stdout": "price        city           note       rank\nElder        Beta           v8b        50.3\nü            Beta                     17.16\n서울         apple, Banana  x-96      708.6\nkiwi, grape  zz             x-37b    902.53\n-----------  -------------  -----  --------\nSUM                                 1678.59\nAVG                                419.6475\n",
+"stderr": ""
+},
+{
+"group": "random",
+"name": "r061",
+"args": [
+"-d",
+",",
+"-c",
+"2"
+],
+"stdin": "rank,price,qty,\"code\"\nf28.txt,,item2,\nfile70b,alpha,ü,\"mango\"\nf5,naïve,item2,date\nfile22b,,Banana item2,v1.9\n",
+"files": {},
+"exit": 0,
+"stdout": "price\n\nalpha\nnaïve\n\n",
+"stderr": ""
+},
+{
+"group": "random",
+"name": "r062",
+"args": [
+"--delim=,",
+"-s",
+"4:rn",
+"-r",
+"--sum"
+],
+"stdin": "total,price,id,name,qty\n,Zebra,863.6,,x\n684.29,,,lemon,date\n-9.258,,130.6,v1.10,\"東京, mango\"\n896.276,,,fig,東京\n-14.6,\"date\",963.396,,Elder\n458.33,ü,818.4,Elder,x\n837.46,\"kiwi, item10\",752.14,grape,naïve\n951.48,\"kiwi\",218.802,fig,Elder\n",
+"files": {},
+"exit": 0,
+"stdout": "   total  price               id  name   qty\n--------  ------------  --------  -----  -----------\n          Zebra            863.6         x\n  684.29                          lemon  date\n  -9.258                   130.6  v1.10  東京, mango\n 896.276                          fig    東京\n   -14.6  date           963.396         Elder\n  458.33  ü                818.4  Elder  x\n  837.46  kiwi, item10    752.14  grape  naïve\n  951.48  kiwi           218.802  fig    Elder\n--------  ------------  --------  -----  -----------\n3803.978                3746.938\n",
+"stderr": ""
+},
+{
+"group": "random",
+"name": "r063",
+"args": [
+"-s",
+"code:n",
+"-S",
+"|",
+"data.txt"
+],
+"stdin": "",
+"files": {
+"data.txt": "code id tag name qty\nBanana alpha Beta 18235 -28.2\nitem7 item7 Zebra 8 169.0\ndate fig 서울 184 764.95\nkiwi apple v1.10 190 745.6\nv1.10 Zebra naïve 177 257.8\n"
+},
+"exit": 0,
+"stdout": "code  |id   |tag  | name|   qty\nBanana|alpha|Beta |18235| -28.2\nitem7 |item7|Zebra|    8| 169.0\ndate  |fig  |서울 |  184|764.95\nkiwi  |apple|v1.10|  190| 745.6\nv1.10 |Zebra|naïve|  177| 257.8\n",
+"stderr": ""
+},
+{
+"group": "random",
+"name": "r064",
+"args": [
+"--delim=|",
+"-r",
+"data.txt"
+],
+"stdin": "",
+"files": {
+"data.txt": "total|qty|name|note|id|\"rank\"\nBanana|grape|312.363|東京|x-91b|187\nx, grape|mango|813.777|item2|x-115b|9\n\"cherry\"|mango|539.64|grape, Elder|file33|6\n\"x\"|mango|-78.092|Banana||33\ncherry, item10|grape|30.5|grape|x-81|97743\n||411.6|zz|\"v16b\"|8\n"
+},
+"exit": 0,
+"stdout": "total           qty       name  note          id       rank\n--------------  -----  -------  ------------  ------  -----\nBanana          grape  312.363  東京          x-91b     187\nx, grape        mango  813.777  item2         x-115b      9\ncherry          mango   539.64  grape, Elder  file33      6\nx               mango  -78.092  Banana                   33\ncherry, item10  grape     30.5  grape         x-81    97743\n                         411.6  zz            v16b        8\n",
+"stderr": ""
+},
+{
+"group": "random",
+"name": "r065",
+"args": [
+"--delim=|",
+"-s",
+"note:v"
+],
+"stdin": "note|city\n|cherry, lemon\n|v1.10\nBeta|Zebra, v1.9\nx|\nnaïve|apple\n\"v1.9\"|cherry\n",
+"files": {},
+"exit": 0,
+"stdout": "note   city\n       cherry, lemon\n       v1.10\nBeta   Zebra, v1.9\nnaïve  apple\nv1.9   cherry\nx\n",
+"stderr": ""
+},
+{
+"group": "random",
+"name": "r066",
+"args": [
+"-c",
+"4",
+"-s",
+"5:vr,rank:nr",
+"-S",
+" | "
+],
+"stdin": "rank qty tag city price total\nkiwi x -16 21 36679 862.258\nitem2 Beta 70 4 64200 473.05\n東京 v1.10 8 1 27362 851.960\nitem10 Elder 38 68 4 806.02\nitem2 x 0 8 43042 643.867\nBanana cherry 72379 173 4 826.743\nlemon x 75564 81425 68 516.198\nx alpha 5 194 31614 943.932\napple cherry 97644 2 -2 644.183\ncherry item10 2 37 6 166.285\n",
+"files": {},
+"exit": 0,
+"stdout": " city\n    4\n    8\n   21\n  194\n    1\n81425\n   37\n   68\n  173\n    2\n",
+"stderr": ""
+},
+{
+"group": "random",
+"name": "r067",
+"args": [
+"-d,",
+"-s",
+"city:r",
+"-S",
+" | ",
+"--avg",
+"data.txt"
+],
+"stdin": "",
+"files": {
+"data.txt": "city,\"note\",code,tag\n\"f92\",item2,768.75,684.426\nfile24.txt,cherry,427.2,72.200\nfile108,grape,-63.290,171.23\nv8.txt,v1.9,,864.3\n,Zebra,990.1,927.174\nx-77,\"mango, Elder\",-42.6,-78.731\n"
+},
+"exit": 0,
+"stdout": "city       | note         |      code |       tag\nx-77       | mango, Elder |     -42.6 |   -78.731\nv8.txt     | v1.9         |           |     864.3\nfile24.txt | cherry       |     427.2 |    72.200\nfile108    | grape        |   -63.290 |    171.23\nf92        | item2        |    768.75 |   684.426\n           | Zebra        |     990.1 |   927.174\n---------- | ------------ | --------- | ---------\nAVG        |              | 416.03200 | 440.09983\n",
+"stderr": ""
+},
+{
+"group": "random",
+"name": "r068",
+"args": [
+"-d",
+",",
+"-H",
+"-s",
+"2:vr"
+],
+"stdin": "code,tag\nx-91,Zebra\nfile76b,grape\nfile79,lemon ü\nf46b,\"grape\"\nx-36.txt,\"alpha\"\nv119,Beta v1.9\n,\n",
+"files": {},
+"exit": 0,
+"stdout": "code      tag\nfile79    lemon ü\nfile76b   grape\nf46b      grape\nx-36.txt  alpha\nx-91      Zebra\nv119      Beta v1.9\n\n",
+"stderr": ""
+},
+{
+"group": "random",
+"name": "r069",
+"args": [
+"-c",
+"tag",
+"-s",
+"rank,rank:rn",
+"-r"
+],
+"stdin": "rank tag\nv1.10 file57\nkiwi v108\nfig v15\nBeta v34\nmango v33b\nitem7 x-77.txt\n",
+"files": {},
+"exit": 0,
+"stdout": "tag\n--------\nv34\nv15\nx-77.txt\nv108\nv33b\nfile57\n",
+"stderr": ""
+},
+{
+"group": "random",
+"name": "r070",
+"args": [
+"-d,",
+"-s",
+"name:nr,id",
+"-r"
+],
+"stdin": "name,id\n4,cherry\n-14,x\n32991,\"item10\"\n,x\n114,ü\n",
+"files": {},
+"exit": 0,
+"stdout": " name  id\n-----  ------\n32991  item10\n  114  ü\n    4  cherry\n  -14  x\n       x\n",
+"stderr": ""
+},
+{
+"group": "random",
+"name": "r071",
+"args": [
+"--delim=;",
+"-c",
+"3,city,3",
+"-S",
+" ",
+"-r",
+"--avg",
+"data.txt"
+],
+"stdin": "",
+"files": {
+"data.txt": "qty;\"city\";code\n-12.59;f35b;\n677.4;x-14b;v82.txt\n928.305;\"file22b\";f107\n161.81;;\"v58.txt\"\n"
+},
+"exit": 0,
+"stdout": "code    city    code\n------- ------- -------\n        f35b\nv82.txt x-14b   v82.txt\nf107    file22b f107\nv58.txt         v58.txt\n------- ------- -------\nAVG\n",
+"stderr": ""
+},
+{
+"group": "random",
+"name": "r072",
+"args": [
+"-c",
+"qty,1",
+"-w",
+"5",
+"--avg"
+],
+"stdin": "note qty tag\nv90 kiwi item10\nfile36b alpha item7\nx-55.txt grape x\nv100.txt x item2\nfile31b grape 東京\nfile85 kiwi naïve\nfile35.txt naïve item2\nf68 v1.9 naïve\n",
+"files": {},
+"exit": 0,
+"stdout": "qty    note\nkiwi   v90\nalpha  file…\ngrape  x-55…\nx      v100…\ngrape  file…\nkiwi   file…\nnaïve  file…\nv1.9   f68\n-----  -----\nAVG\n",
+"stderr": ""
+},
+{
+"group": "random",
+"name": "r073",
+"args": [
+"--delim=,",
+"-S",
+" "
+],
+"stdin": "price,id,qty\ndate naïve,Beta,\"v1.9\"\ndate,x,\n東京,naïve,fig\nitem7,\"alpha, v1.9\",item2\n\"lemon\",v1.9,\"Zebra\"\n\"lemon, Banana\",lemon,grape 東京\n,date,zz\nkiwi,kiwi v1.10,grape\nitem7,lemon,fig\nitem2,cherry,\n\"item2\",apple,item10\n",
+"files": {},
+"exit": 0,
+"stdout": "price         id          qty\ndate naïve    Beta        v1.9\ndate          x\n東京          naïve       fig\nitem7         alpha, v1.9 item2\nlemon         v1.9        Zebra\nlemon, Banana lemon       grape 東京\n              date        zz\nkiwi          kiwi v1.10  grape\nitem7         lemon       fig\nitem2         cherry\nitem2         apple       item10\n",
+"stderr": ""
+},
+{
+"group": "random",
+"name": "r074",
+"args": [
+"-w",
+"5",
+"-r",
+"data.txt"
+],
+"stdin": "",
+"files": {
+"data.txt": "name qty\n247.547 grape\n872.09 item2\n739.96 lemon\n781.4 Elder\n31.3 東京\n414.774\n-95.011 zz\n760.39 ü\n129.0 item2\n356.715 grape\n697.96 zz\n"
+},
+"exit": 0,
+"stdout": " name  qty\n-----  -----\n247.…  grape\n872.…  item2\n739.…  lemon\n781.4  Elder\n 31.3  東京\n414.…\n-95.…  zz\n760.…  ü\n129.0  item2\n356.…  grape\n697.…  zz\n",
+"stderr": ""
+},
+{
+"group": "random",
+"name": "r075",
+"args": [
+"-c",
+"4-,city",
+"-s",
+"5:rn,1:rn",
+"-w",
+"2",
+"--sum",
+"--avg"
+],
+"stdin": "note id city qty code\n0 v44.txt -38 grape naïve\n",
+"files": {},
+"exit": 0,
+"stdout": "q…  c…  c…\ng…  n…  -…\n--  --  --\nS…      -…\nA…      -…\n",
+"stderr": ""
+},
+{
+"group": "random",
+"name": "r076",
+"args": [
+"-c",
+"rank,1,2",
+"-w",
+"4",
+"-r",
+"--sum",
+"--avg"
+],
+"stdin": "note code tag rank\nx-14 cherry v1.9 v0.txt\nfile25 cherry Zebra v11b\nv35 Elder Zebra v57.txt\nfile95 ü v1.10 file13.txt\nx-85 서울 서울 v96\n",
+"files": {},
+"exit": 0,
+"stdout": "rank  note  code\n----  ----  ----\nv0.…  x-14  che…\nv11b  fil…  che…\nv57…  v35   Eld…\nfil…  fil…  ü\nv96   x-85  서울\n----  ----  ----\nSUM\nAVG\n",
+"stderr": ""
+},
+{
+"group": "random",
+"name": "r077",
+"args": [
+"-d|",
+"-s",
+"1:vr",
+"-r",
+"--sum",
+"data.txt"
+],
+"stdin": "",
+"files": {
+"data.txt": "tag|city|rank|note|price|total\nv23.txt|632.1|908.8|東京|x-83|v63.txt\nv43|39.3|465.5|서울|\"f56\"|x-76\nv9|-59.50|693.05|cherry|file59b|x-4.txt\n"
+},
+"exit": 0,
+"stdout": "tag        city     rank  note    price    total\n-------  ------  -------  ------  -------  -------\nv43        39.3    465.5  서울    f56      x-76\nv23.txt   632.1    908.8  東京    x-83     v63.txt\nv9       -59.50   693.05  cherry  file59b  x-4.txt\n-------  ------  -------  ------  -------  -------\nSUM      611.90  2067.35\n",
+"stderr": ""
+},
+{
+"group": "random",
+"name": "r078",
+"args": [
+"-d",
+";",
+"-c",
+"2",
+"-s",
+"3:vr",
+"-w",
+"9",
+"data.txt"
+],
+"stdin": "",
+"files": {
+"data.txt": "tag;qty;name;total;price\nv99;x;item10\nf105.txt;서울;naïve;naïve;\nv94b;v1.9;naïve;grape;fig\nx-30b;;Beta;item10;date\nv69;apple;\"mango\";ü;\nfile96;date;cherry;item10;lemon\nfile3.txt;\"Beta Beta\";Banana;서울;v1.10\nv13b;;item2, lemon;fig;Beta\nx-72;item7;item10;ü;\"fig\"\nv41;\"Banana, Beta\";item10;;서울\nv12.txt;v1.9;\"fig\";서울;\"item7\"\n"
+},
+"exit": 0,
+"stdout": "qty\n서울\nv1.9\napple\nx\nitem7\nBanana, …\n\nv1.9\ndate\n\nBeta Beta\n",
+"stderr": ""
+},
+{
+"group": "random",
+"name": "r079",
+"args": [
+"-d,",
+"-s",
+"id"
+],
+"stdin": "name,qty,id,price,note\nv119,,\"x, zz\",104,\"東京, ü\"\nf73.txt,157.74,,,\nf115,328.52,date,33,fig\nx-74,240.3,,86,item2\n\"v38.txt\",697.327,cherry,90422,\"naïve, cherry\"\nfile13.txt,471.98,item2 x,190,item2\nfile73b,368.22,x,4,Zebra\nv81.txt,208.59,item10,23,item10\nx-96b,,Banana,5,zz\n",
+"files": {},
+"exit": 0,
+"stdout": "name            qty  id       price  note\nf73.txt      157.74\nx-74          240.3              86  item2\nx-96b                Banana       5  zz\nv38.txt     697.327  cherry   90422  naïve, cherry\nf115         328.52  date        33  fig\nv81.txt      208.59  item10      23  item10\nfile13.txt   471.98  item2 x    190  item2\nfile73b      368.22  x            4  Zebra\nv119                 x, zz      104  東京, ü\n",
+"stderr": ""
+},
+{
+"group": "random",
+"name": "r080",
+"args": [
+"-s",
+"1:nr,qty:vr",
+"-r",
+"--sum"
+],
+"stdin": "name tag qty\nElder 26396 mango\n",
+"files": {},
+"exit": 0,
+"stdout": "name     tag  qty\n-----  -----  -----\nElder  26396  mango\n-----  -----  -----\nSUM    26396\n",
+"stderr": ""
+},
+{
+"group": "random",
+"name": "r081",
+"args": [
+"-s",
+"2:v,code:n"
+],
+"stdin": "code id\nfile111b 6\nv47 0\nfile35b 2\nx-85 24654\nfile41.txt 26\n",
+"files": {},
+"exit": 0,
+"stdout": "code           id\nv47             0\nfile35b         2\nfile111b        6\nfile41.txt     26\nx-85        24654\n",
+"stderr": ""
+},
+{
+"group": "random",
+"name": "r082",
+"args": [
+"--delim=,",
+"-c",
+"1",
+"-w",
+"3",
+"--sum",
+"--avg"
+],
+"stdin": "price,code\n766.9,mango\n\"378.83\",\n586.71,\"grape\"\n849.33,item2\n621.706,item2\n\"313.190\",apple 서울\n534.473,Elder\n492.52,x\n658.77,grape\n983.895,ü\n883.01,date\n914.23,x\n",
+"files": {},
+"exit": 0,
+"stdout": "pr…\n76…\n37…\n58…\n84…\n62…\n31…\n53…\n49…\n65…\n98…\n88…\n91…\n---\n79…\n66…\n",
+"stderr": ""
+},
+{
+"group": "random",
+"name": "r083",
+"args": [
+"-s",
+"rank:vr",
+"-w",
+"6",
+"--sum"
+],
+"stdin": "price rank qty total tag\nf23 x 509.37 file5b 595.69\n",
+"files": {},
+"exit": 0,
+"stdout": "price  rank     qty  total      tag\nf23    x     509.37  file5b  595.69\n-----  ----  ------  ------  ------\nSUM          509.37          595.69\n",
+"stderr": ""
+},
+{
+"group": "random",
+"name": "r084",
+"args": [
+"-d",
+",",
+"-c",
+"city",
+"-s",
+"2",
+"-S",
+" | ",
+"--avg"
+],
+"stdin": "rank,city,qty\n\"173\",alpha,file14b\n0,Beta,\n79,alpha,file47b\n50,naïve,\n33811,cherry,file33.txt\n0,item10,\n",
+"files": {},
+"exit": 0,
+"stdout": "city\nBeta\nalpha\nalpha\ncherry\nitem10\nnaïve\n------\nAVG\n",
+"stderr": ""
+},
+{
+"group": "random",
+"name": "r085",
+"args": [
+"-c",
+"id,4-4",
+"-w",
+"6",
+"-S",
+" | ",
+"--avg"
+],
+"stdin": "total tag rank code id qty\n890.1 v1.9 v1.9 fig f60.txt file98b\n848.4 item2 v1.10 v1.9 file13b v54\n606.2\n",
+"files": {},
+"exit": 0,
+"stdout": "id     | code\nf60.t… | fig\nfile1… | v1.9\n       |\n------ | ----\nAVG    |\n",
+"stderr": ""
+},
+{
+"group": "random",
+"name": "r086",
+"args": [
+"-d,",
+"-w",
+"6",
+"--sum"
+],
+"stdin": "name,city,qty\n,x-105b,18669\n42.73,file83.txt,\"52497\"\n\"694.283\",x-50b,91297\n999.9,file92.txt,4\n",
+"files": {},
+"exit": 0,
+"stdout": "  name  city       qty\n        x-105b   18669\n 42.73  file8…   52497\n694.2…  x-50b    91297\n 999.9  file9…       4\n------  ------  ------\n1736.…          162467\n",
+"stderr": ""
+},
+{
+"group": "random",
+"name": "r087",
+"args": [
+"-c",
+"code,1-",
+"-s",
+"1:vr",
+"-r",
+"-s",
+"1:nv"
+],
+"stdin": "qty code tag note total\n896.49 zz ü item2 v80\n",
+"files": {},
+"exit": 2,
+"stdout": "",
+"stderr": "tabfmt: bad sort key '1:nv'\n"
+},
+{
+"group": "random",
+"name": "r088",
+"args": [
+"-d,",
+"-s",
+"tag:nr,total:vr",
+"--sum",
+"data.txt"
+],
+"stdin": "",
+"files": {
+"data.txt": "id,tag,city,rank,total,price\n"
+},
+"exit": 0,
+"stdout": "id   tag  city  rank  total  price\n---  ---  ----  ----  -----  -----\nSUM\n",
+"stderr": ""
+},
+{
+"group": "random",
+"name": "r089",
+"args": [
+"-s",
+"id:nr"
+],
+"stdin": "name id code price tag total\n",
+"files": {},
+"exit": 0,
+"stdout": "name  id  code  price  tag  total\n",
+"stderr": ""
+},
+{
+"group": "random",
+"name": "r090",
+"args": [
+"-s",
+"rank:v",
+"-w",
+"9",
+"-r",
+"--avg",
+"-s",
+"1:nv"
+],
+"stdin": "price name code city rank\nZebra file34.txt x-67b 327.343 749.48\nlemon x-104.txt f6.txt 60.154 861.340\n",
+"files": {},
+"exit": 2,
+"stdout": "",
+"stderr": "tabfmt: bad sort key '1:nv'\n"
+},
+{
+"group": "random",
+"name": "r091",
+"args": [
+"-s",
+"id:rn",
+"--sum",
+"--avg"
+],
+"stdin": "name note rank id city total\n977.2 v71 714.743 naïve v1.10 19\n891.22 f64 254.1 item10 lemon 19088\n758.48 file36.txt 434.680 naïve date 67298\n6.61 v4.txt 149.80 item2 cherry 5\n268.3 f31 909.705 kiwi naïve 122\n513.839 file64.txt 804.772 x Zebra 30326\n624.9 f101.txt 949.789 cherry x 10392\n",
+"files": {},
+"exit": 0,
+"stdout": "     name  note             rank  id      city       total\n    977.2  v71           714.743  naïve   v1.10         19\n   891.22  f64             254.1  item10  lemon      19088\n   758.48  file36.txt    434.680  naïve   date       67298\n     6.61  v4.txt         149.80  item2   cherry         5\n    268.3  f31           909.705  kiwi    naïve        122\n  513.839  file64.txt    804.772  x       Zebra      30326\n    624.9  f101.txt      949.789  cherry  x          10392\n---------  ----------  ---------  ------  ------  --------\n 4040.549               4217.589                    127250\n577.22129              602.51271                  18178.57\n",
+"stderr": ""
+},
+{
+"group": "random",
+"name": "r092",
+"args": [
+"--delim=,",
+"-r",
+"data.txt"
+],
+"stdin": "",
+"files": {
+"data.txt": "city,tag,qty,name\n547.594,ü,v10,\"item2\"\n,v1.9,v18.txt,東京 Zebra\n\"532.15\",,file64,alpha\n843.927,東京,\"file91\",v1.10\n16.71,date fig,x-116,\n125.06,v1.10,file8.txt,v1.10\n434.2,date,\"v39\",서울\n579.27,,v22.txt,\n\"-75.01\",\"v1.10\",file20b,lemon\n902.735,item2,x-41b,zz\n395.21,\"mango\",f114,\"apple, lemon\"\n,\"lemon\",x-90.txt,Beta\n"
+},
+"exit": 0,
+"stdout": "   city  tag       qty        name\n-------  --------  ---------  ------------\n547.594  ü         v10        item2\n         v1.9      v18.txt    東京 Zebra\n 532.15            file64     alpha\n843.927  東京      file91     v1.10\n  16.71  date fig  x-116\n 125.06  v1.10     file8.txt  v1.10\n  434.2  date      v39        서울\n 579.27            v22.txt\n -75.01  v1.10     file20b    lemon\n902.735  item2     x-41b      zz\n 395.21  mango     f114       apple, lemon\n         lemon     x-90.txt   Beta\n",
+"stderr": ""
+},
+{
+"group": "random",
+"name": "r093",
+"args": [
+"-d,",
+"--sum"
+],
+"stdin": "code,city,price,note\n7,ü,mango,file93\n3,v1.10,fig,v114\n76244,\"Zebra, kiwi\",grape,\"file69\"\n,item2,Elder,\"f79b\"\n8,grape,date,file10\n92695,서울,,file95.txt\n",
+"files": {},
+"exit": 0,
+"stdout": "  code  city         price  note\n     7  ü            mango  file93\n     3  v1.10        fig    v114\n 76244  Zebra, kiwi  grape  file69\n        item2        Elder  f79b\n     8  grape        date   file10\n 92695  서울                file95.txt\n------  -----------  -----  ----------\n168957\n",
+"stderr": ""
+},
+{
+"group": "random",
+"name": "r094",
+"args": [
+"-d",
+",",
+"-s",
+"tag:rn",
+"-r",
+"data.txt"
+],
+"stdin": "",
+"files": {
+"data.txt": "\"tag\",code\nfile45,alpha\nv59,kiwi\n\"f26\",naïve\nfile72,item7\nx-95,\"item2, kiwi\"\nx-65,kiwi\n"
+},
+"exit": 0,
+"stdout": "tag     code\n------  -----------\nfile45  alpha\nv59     kiwi\nf26     naïve\nfile72  item7\nx-95    item2, kiwi\nx-65    kiwi\n",
+"stderr": ""
+},
+{
+"group": "random",
+"name": "r095",
+"args": [
+"-c",
+"3",
+"-s",
+"id:rn",
+"data.txt"
+],
+"stdin": "",
+"files": {
+"data.txt": "code tag id\nfig 987.87 Elder\nnaïve 721.0 東京\nmango 901.144 Beta\n"
+},
+"exit": 0,
+"stdout": "id\nElder\n東京\nBeta\n",
+"stderr": ""
+},
+{
+"group": "random",
+"name": "r096",
+"args": [
+"-d",
+";",
+"-c",
+"3",
+"-s",
+"tag:rn",
+"data.txt"
+],
+"stdin": "",
+"files": {
+"data.txt": "tag;qty;total\n80.3;apple;\n180.796;;apple\n43.054;zz;v1.10\n290.5;item2, mango;apple, kiwi\n36.6;item2;\"Beta\"\n426.4\n-10.40;Zebra, zz;Beta\n877.99;Banana;Beta\n\"351.589\";grape;lemon\n118.68;v1.10;Elder\n114.46;item7, apple;서울 東京\n-18.6;alpha;item10\n"
+},
+"exit": 0,
+"stdout": "total\nBeta\n\nlemon\napple, kiwi\napple\nElder\n서울 東京\n\nv1.10\nBeta\nBeta\nitem10\n",
+"stderr": ""
+},
+{
+"group": "random",
+"name": "r097",
+"args": [
+"-d",
+",",
+"-c",
+"1-2,1-1",
+"-S",
+""
+],
+"stdin": "code,city\n7.6,\"file47b\"\n\"426.044\",\n925.2,v22b\n376.858,v60\n",
+"files": {},
+"exit": 0,
+"stdout": "   codecity      code\n    7.6file47b    7.6\n426.044       426.044\n  925.2v22b     925.2\n376.858v60    376.858\n",
+"stderr": ""
+},
+{
+"group": "random",
+"name": "r098",
+"args": [
+"-s",
+"qty:n,total:nr",
+"-w",
+"5",
+"-r",
+"data.txt"
+],
+"stdin": "",
+"files": {
+"data.txt": "price code qty total id name\nfig file58b 271.46 174.2 363.152 640.7\nzz f0.txt 889.56 -74.812 839.513 997.414\nx x-14 -86.1 479.83 559.3 586.04\nzz f70.txt 914.44 -43.629 915.0 961.41\nitem10 f16 66.32 131.5 775.448 468.733\n"
+},
+"exit": 0,
+"stdout": "price  code     qty  total     id   name\n-----  -----  -----  -----  -----  -----\nx      x-14   -86.1  479.…  559.3  586.…\nitem…  f16    66.32  131.5  775.…  468.…\nfig    file…  271.…  174.2  363.…  640.7\nzz     f0.t…  889.…  -74.…  839.…  997.…\nzz     f70.…  914.…  -43.…  915.0  961.…\n",
+"stderr": ""
+},
+{
+"group": "random",
+"name": "r099",
+"args": [
+"-d",
+"|",
+"--sum",
+"--avg",
+"data.txt"
+],
+"stdin": "",
+"files": {
+"data.txt": "total|qty\nx-14|ü\nf83.txt|lemon\nv65b|alpha\nx-68b|fig, mango\n\"x-83\"|fig\nx-8b|Elder\nv92.txt|zz item7\nv5b|ü, naïve\nfile12|cherry\nv82b|fig\nfile54b|\nv14.txt|mango\n"
+},
+"exit": 0,
+"stdout": "total    qty\nx-14     ü\nf83.txt  lemon\nv65b     alpha\nx-68b    fig, mango\nx-83     fig\nx-8b     Elder\nv92.txt  zz item7\nv5b      ü, naïve\nfile12   cherry\nv82b     fig\nfile54b\nv14.txt  mango\n-------  ----------\nSUM\nAVG\n",
+"stderr": ""
+},
+{
+"group": "random",
+"name": "r100",
+"args": [
+"-c",
+"code,price,4",
+"-w",
+"2",
+"--sum",
+"data.txt"
+],
+"stdin": "",
+"files": {
+"data.txt": "price city total code qty note\n1 73.7 37 89399 v60.txt date\n"
+},
+"exit": 0,
+"stdout": "c…  p…  c…\n8…   1  8…\n--  --  --\n8…   1  8…\n",
+"stderr": ""
+},
+{
+"group": "random",
+"name": "r101",
+"args": [
+"--delim=;",
+"-s",
+"1:v",
+"-S",
+" | ",
+"--sum"
+],
+"stdin": "id;price;qty;rank;city\nx-66;70015;680.451;f23\nv62;9;-73.361;v64b;ü\nx-69.txt;;;x-22;Zebra\nv94;0;;f81.txt;Zebra\nx-93;185;689.137;f102;grape\n",
+"files": {},
+"exit": 0,
+"stdout": "id       | price |      qty | rank    | city\nv62      |     9 |  -73.361 | v64b    | ü\nv94      |     0 |          | f81.txt | Zebra\nx-66     | 70015 |  680.451 | f23     |\nx-69.txt |       |          | x-22    | Zebra\nx-93     |   185 |  689.137 | f102    | grape\n-------- | ----- | -------- | ------- | -----\nSUM      | 70209 | 1296.227 |         |\n",
+"stderr": ""
+},
+{
+"group": "random",
+"name": "r102",
+"args": [
+"-d",
+";",
+"-c",
+"total",
+"-s",
+"2,tag:nr",
+"-w",
+"8",
+"-S",
+"\t",
+"-r",
+"data.txt"
+],
+"stdin": "",
+"files": {
+"data.txt": "total;tag\n"
+},
+"exit": 0,
+"stdout": "total\n-----\n",
+"stderr": ""
+},
+{
+"group": "random",
+"name": "r103",
+"args": [
+"-d,",
+"-c",
+"4,2-3,note",
+"-s",
+"6",
+"-S",
+" | "
+],
+"stdin": "id,tag,\"note\",city,\"name\",rank\ndate,v1.9,\"item7\",211.11,Banana,-87.1\nZebra,item10,,\"822.5\",\"Banana, item2\",-13.6\ngrape,zz,,946.24,\"date\",816.137\n\"東京, fig\",grape,v1.9,120.035,v1.9,853.836\nv1.9,ü,mango item7,-34.037,apple zz,\napple,zz,zz,-54.1,\"Beta, item10\",155.4\nkiwi,서울,Banana,,naïve,955.033\n,Zebra,item10,588.760,ü,48.34\n\"date\",Elder,date,141.568,\"v1.10\",-57.959\n,ü,x,\"432.584\",mango,850.7\n\"item10\",zz,\"naïve\",81.61,東京,\n\"cherry, alpha\",\"Beta\",서울,543.443,Elder,359.724\n",
+"files": {},
+"exit": 0,
+"stdout": "   city | tag    | note        | note\n-34.037 | ü      | mango item7 | mango item7\n  81.61 | zz     | naïve       | naïve\n  822.5 | item10 |             |\n141.568 | Elder  | date        | date\n 211.11 | v1.9   | item7       | item7\n  -54.1 | zz     | zz          | zz\n543.443 | Beta   | 서울        | 서울\n588.760 | Zebra  | item10      | item10\n 946.24 | zz     |             |\n432.584 | ü      | x           | x\n120.035 | grape  | v1.9        | v1.9\n        | 서울   | Banana      | Banana\n",
+"stderr": ""
+},
+{
+"group": "random",
+"name": "r104",
+"args": [
+"-d",
+",",
+"-c",
+"1,total,city",
+"-s",
+"city,total",
+"-S",
+" | ",
+"-r"
+],
+"stdin": "total,\"city\"\n419.5,ü\n-70.964,naïve\n262.20,v1.10\n842.551,\"lemon, item2\"\n7.723,\n310.62,item10\n341.9,서울\n931.23,\"Elder, ü\"\n\"335.3\"\n621.2,Banana\n-16.7,v1.9\n145.7,naïve alpha\n",
+"files": {},
+"exit": 0,
+"stdout": "  total |   total | city\n------- | ------- | ------------\n  335.3 |   335.3 |\n  7.723 |   7.723 |\n  621.2 |   621.2 | Banana\n 931.23 |  931.23 | Elder, ü\n 310.62 |  310.62 | item10\n842.551 | 842.551 | lemon, item2\n-70.964 | -70.964 | naïve\n  145.7 |   145.7 | naïve alpha\n 262.20 |  262.20 | v1.10\n  -16.7 |   -16.7 | v1.9\n  419.5 |   419.5 | ü\n  341.9 |   341.9 | 서울\n",
+"stderr": ""
+},
+{
+"group": "random",
+"name": "r105",
+"args": [
+"-d",
+"|",
+"-c",
+"qty,total",
+"-r",
+"--sum"
+],
+"stdin": "city|\"total\"|qty|code\nitem7|807.702||\"item10\"\n|\"750.2\"|東京|ü\nnaïve|243.9|apple|v1.10 Banana\n",
+"files": {},
+"exit": 0,
+"stdout": "qty       total\n-----  --------\n        807.702\n東京      750.2\napple     243.9\n-----  --------\nSUM    1801.802\n",
+"stderr": ""
+},
+{
+"group": "random",
+"name": "r106",
+"args": [
+"-d|",
+"-s",
+"name",
+"--avg"
+],
+"stdin": "qty|name|note|city|tag|rank\n993.982|서울||v11.txt|\"7\"|Banana\n\"950.073\"|v1.9, x|f35||4|v1.9, apple\n|mango|v3.txt|x-114|-37|item10\n142.63|naïve|file25b|f56b|4|item10\n606.8|v1.9 zz|f85|file69|\"6\"|alpha\n878.3||x-48|f91|90288|v1.9\n912.431|東京|v103.txt|v93|24666|\n250.58|서울||v49b|34015|Elder\n|Elder|v119|v6b|95|zz 東京\n491.5|\"Elder\"|\"x-115b\"|x-3.txt|187|x\n594.800|mango|file26b|\"v12\"|0|v1.10\n424.5|item10|x-16b|f17b|12159|서울\n",
+"files": {},
+"exit": 0,
+"stdout": "      qty  name     note      city          tag  rank\n    878.3           x-48      f91         90288  v1.9\n           Elder    v119      v6b            95  zz 東京\n    491.5  Elder    x-115b    x-3.txt       187  x\n    424.5  item10   x-16b     f17b        12159  서울\n           mango    v3.txt    x-114         -37  item10\n  594.800  mango    file26b   v12             0  v1.10\n   142.63  naïve    file25b   f56b            4  item10\n    606.8  v1.9 zz  f85       file69          6  alpha\n  950.073  v1.9, x  f35                       4  v1.9, apple\n  912.431  東京     v103.txt  v93         24666\n  993.982  서울               v11.txt         7  Banana\n   250.58  서울               v49b        34015  Elder\n---------  -------  --------  -------  --------  -----------\n624.55960                              13449.50\n",
+"stderr": ""
+},
+{
+"group": "random",
+"name": "r107",
+"args": [
+"-d",
+"|",
+"-c",
+"3-4,note,1",
+"-s",
+"total",
+"data.txt"
+],
+"stdin": "",
+"files": {
+"data.txt": "city|total|note|rank\ngrape date|apple||f98\ngrape|item7|6|x-114\n서울|naïve|31823|x-38b\napple|fig|2|file84b\n|item7|50030|f11.txt\ndate|fig|5|f22.txt\nfig|lemon|9|\n|date|99|x-10.txt\napple|item7 v1.10|39306|v117.txt\nkiwi, x|lemon|16704|\"f112.txt\"\nmango|Elder|129|v47\nitem7|kiwi|69|v30\n"
+},
+"exit": 0,
+"stdout": " note  rank       note  city\n  129  v47         129  mango\n       f98              grape date\n   99  x-10.txt     99\n    2  file84b       2  apple\n    5  f22.txt       5  date\n    6  x-114         6  grape\n50030  f11.txt   50030\n39306  v117.txt  39306  apple\n   69  v30          69  item7\n    9                9  fig\n16704  f112.txt  16704  kiwi, x\n31823  x-38b     31823  서울\n",
+"stderr": ""
+},
+{
+"group": "random",
+"name": "r108",
+"args": [
+"-s",
+"1:vr,price:nr",
+"-w",
+"9",
+"-S",
+" | ",
+"--avg"
+],
+"stdin": "total note price name city code\nBanana alpha 72 file104b f110.txt 184.7\ndate alpha 3 x-8.txt f39b 725.79\nv1.10 grape 1747 x-2 file119b 600.6\nzz naïve 4 v39b file3 192.4\nitem7 date 9 f11 x-57 351.5\nx\n",
+"files": {},
+"exit": 0,
+"stdout": "total  | note  |  price | name     | city     |     code\nzz     | naïve |      4 | v39b     | file3    |    192.4\nx      |       |        |          |          |\nv1.10  | grape |   1747 | x-2      | file119b |    600.6\nitem7  | date  |      9 | f11      | x-57     |    351.5\ndate   | alpha |      3 | x-8.txt  | f39b     |   725.79\nBanana | alpha |     72 | file104b | f110.txt |    184.7\n------ | ----- | ------ | -------- | -------- | --------\nAVG    |       | 367.00 |          |          | 410.9980\n",
+"stderr": ""
+},
+{
+"group": "random",
+"name": "r109",
+"args": [
+"--delim=,",
+"-s",
+"city:n,city:nr",
+"--sum",
+"--avg"
+],
+"stdin": "city,name,tag,id,price,qty\n894.6,v99,alpha,\"f20\",823.3,64867\n-50.602,f102,v1.9,file71.txt,100.75,30163\n116.10,f50b,Zebra,f88,457.7,5\n,v112.txt,lemon,file68b,608.767,7\n943.631,v44,\"alpha, v1.10\",file13,\"738.932\",8\n",
+"files": {},
+"exit": 0,
+"stdout": "     city  name      tag           id              price       qty\n           v112.txt  lemon         file68b       608.767         7\n  -50.602  f102      v1.9          file71.txt     100.75     30163\n   116.10  f50b      Zebra         f88             457.7         5\n    894.6  v99       alpha         f20             823.3     64867\n  943.631  v44       alpha, v1.10  file13        738.932         8\n---------  --------  ------------  ----------  ---------  --------\n 1903.729                                       2729.449     95050\n475.93225                                      545.88980  19010.00\n",
+"stderr": ""
+},
+{
+"group": "random",
+"name": "r110",
+"args": [
+"-d,",
+"-c",
+"4-3,id,rank"
+],
+"stdin": "rank,\"name\",\"id\",note,city\nBeta,Beta,item10 v1.9,\"96324\",212.5\nitem10,kiwi,lemon,\"38\",233.09\n,grape mango,item7,-15,548.24\n\"zz\",mango,lemon,0,93.661\nitem2,v1.9 Beta,item2,95089,352.92\n",
+"files": {},
+"exit": 0,
+"stdout": " note  id           id           rank\n96324  item10 v1.9  item10 v1.9  Beta\n   38  lemon        lemon        item10\n  -15  item7        item7\n    0  lemon        lemon        zz\n95089  item2        item2        item2\n",
+"stderr": ""
+},
+{
+"group": "random",
+"name": "r111",
+"args": [
+"--avg",
+"data.txt"
+],
+"stdin": "",
+"files": {
+"data.txt": "tag total\nv23 fig\nx-36b Beta\nfile81.txt mango\nv47 cherry\nv75 naïve\nx-21b 서울\nv53.txt v1.9\nf41 서울\nf95.txt 서울\nf12b 서울\n"
+},
+"exit": 0,
+"stdout": "tag         total\nv23         fig\nx-36b       Beta\nfile81.txt  mango\nv47         cherry\nv75         naïve\nx-21b       서울\nv53.txt     v1.9\nf41         서울\nf95.txt     서울\nf12b        서울\n----------  ------\nAVG\n",
+"stderr": ""
+},
+{
+"group": "random",
+"name": "r112",
+"args": [
+"-c",
+"2,id",
+"--sum"
+],
+"stdin": "id name total qty\nf71 item2 7 kiwi\nf3.txt ü 5 v1.9\nx-1.txt 東京 73923 fig\n",
+"files": {},
+"exit": 0,
+"stdout": "name   id\nitem2  f71\nü      f3.txt\n東京   x-1.txt\n-----  -------\nSUM\n",
+"stderr": ""
+},
+{
+"group": "random",
+"name": "r113",
+"args": [
+"-d",
+",",
+"-c",
+"tag,1",
+"-w",
+"5",
+"-r",
+"--sum"
+],
+"stdin": "tag,price\n4,269.818\n97,150.63\n21682,476.67\n,348.536\n5,894.00\n0,188.233\n,121.0\n74796,573.8\n50648,113.68\n",
+"files": {},
+"exit": 0,
+"stdout": "  tag    tag\n-----  -----\n    4      4\n   97     97\n21682  21682\n\n    5      5\n    0      0\n\n74796  74796\n50648  50648\n-----  -----\n1472…  1472…\n",
+"stderr": ""
+},
+{
+"group": "random",
+"name": "r114",
+"args": [
+"-d",
+";",
+"-c",
+"id",
+"-s",
+"total:r",
+"-w",
+"6",
+"--sum",
+"data.txt"
+],
+"stdin": "",
+"files": {
+"data.txt": "\"total\";name;qty;id\nv88.txt;;Zebra;94966\nfile93;127;mango, apple;15403\nx-25;1;grape;\"1\"\nf60;84020;lemon;154\nfile27;6;apple;42662\nv32;51;kiwi;9\n"
+},
+"exit": 0,
+"stdout": "    id\n     1\n 94966\n     9\n 15403\n 42662\n   154\n------\n153195\n",
+"stderr": ""
+},
+{
+"group": "random",
+"name": "r115",
+"args": [
+"-c",
+"2,2-",
+"-s",
+"1:rn,price:nr",
+"-r",
+"data.txt"
+],
+"stdin": "",
+"files": {
+"data.txt": "code price\n929.935 14.0\n496.38 596.4\n287.7 607.54\n734.058 -49.27\n"
+},
+"exit": 0,
+"stdout": " price   price\n------  ------\n  14.0    14.0\n-49.27  -49.27\n 596.4   596.4\n607.54  607.54\n",
+"stderr": ""
+},
+{
+"group": "random",
+"name": "r116",
+"args": [
+"-r",
+"--sum",
+"data.txt"
+],
+"stdin": "",
+"files": {
+"data.txt": "name code total city id\n123.64 grape x-74b 4 ü\n-77.732 item10 v40b 6302 fig\n422.891 Elder f52b\n787.93 item7 x-20 96746 x\n374.89 item2 x-74.txt -35 Zebra\n876.2 item7 f110 16 v1.9\n344.2 ü\n756.907 kiwi x-17 7 Beta\n188.6 grape f114 50290 lemon\n"
+},
+"exit": 0,
+"stdout": "    name  code    total       city  id\n--------  ------  --------  ------  -----\n  123.64  grape   x-74b          4  ü\n -77.732  item10  v40b        6302  fig\n 422.891  Elder   f52b\n  787.93  item7   x-20       96746  x\n  374.89  item2   x-74.txt     -35  Zebra\n   876.2  item7   f110          16  v1.9\n   344.2  ü\n 756.907  kiwi    x-17           7  Beta\n   188.6  grape   f114       50290  lemon\n--------  ------  --------  ------  -----\n3797.526                    153330\n",
+"stderr": ""
+},
+{
+"group": "random",
+"name": "r117",
+"args": [
+"-d",
+",",
+"-c",
+"5,city",
+"-r",
+"--avg"
+],
+"stdin": "tag,price,\"name\",qty,city\n11069,Zebra,990.373,196.461,cherry\n",
+"files": {},
+"exit": 0,
+"stdout": "city    city\n------  ------\ncherry  cherry\n------  ------\nAVG\n",
+"stderr": ""
+},
+{
+"group": "random",
+"name": "r118",
+"args": [
+"-d;",
+"-H",
+"-s",
+"2:n",
+"-w",
+"8",
+"--sum",
+"data.txt"
+],
+"stdin": "",
+"files": {
+"data.txt": "qty;note\n\"file117b\";\nv2b;ü\nv65b;item10\nf105;\nv95;mango\nfile22.txt;ü\nf94;mango\n"
+},
+"exit": 0,
+"stdout": "qty       note\nfile117b\nv2b       ü\nv65b      item10\nf105\nv95       mango\nfile22.…  ü\nf94       mango\n--------  ------\nSUM\n",
+"stderr": ""
+},
+{
+"group": "random",
+"name": "r119",
+"args": [
+"-d",
+"|",
+"-s",
+"3:vr,3:n"
+],
+"stdin": "note|tag|total\nx-114b|v1.10|\"f120\"\n|서울|x-106.txt\nf107|v1.10|x-111.txt\nf117b|apple|f114b\nfile96b|x|f16.txt\nf91b|item10|file48\n",
+"files": {},
+"exit": 0,
+"stdout": "note     tag     total\nf107     v1.10   x-111.txt\n         서울    x-106.txt\nf91b     item10  file48\nx-114b   v1.10   f120\nf117b    apple   f114b\nfile96b  x       f16.txt\n",
+"stderr": ""
+},
+{
+"group": "random",
+"name": "r120",
+"args": [
+"-c",
+"name,2-3",
+"-w",
+"8",
+"-S",
+"|",
+"-r"
+],
+"stdin": "name price qty tag\n서울 838.39 v1.9 file46b\n",
+"files": {},
+"exit": 0,
+"stdout": "name| price|qty\n----|------|----\n서울|838.39|v1.9\n",
+"stderr": ""
+},
+{
+"group": "random",
+"name": "r121",
+"args": [
+"-d",
+";",
+"-c",
+"rank,2-2,1",
+"-s",
+"3:rn,note:vr",
+"data.txt"
+],
+"stdin": "",
+"files": {
+"data.txt": "code;city;note;rank\nü;Beta fig;102.7;Banana\nfig;fig;864.7;Zebra\nfig;item10;401.50;date\ndate;Banana;492.092;Beta\nBeta;date;939.54;item2\n"
+},
+"exit": 0,
+"stdout": "rank    city      code\nitem2   date      Beta\nZebra   fig       fig\nBeta    Banana    date\ndate    item10    fig\nBanana  Beta fig  ü\n",
+"stderr": ""
+},
+{
+"group": "random",
+"name": "r122",
+"args": [
+"-d",
+"|",
+"-c",
+"total,3",
+"-w",
+"3"
+],
+"stdin": "price|id|qty|note|total|\"name\"\n68450|\"669.33\"|Banana||314.96|12610\n",
+"files": {},
+"exit": 0,
+"stdout": "to…  qty\n31…  Ba…\n",
+"stderr": ""
+},
+{
+"group": "random",
+"name": "r123",
+"args": [
+"-d",
+",",
+"-s",
+"4:n",
+"data.txt"
+],
+"stdin": "",
+"files": {
+"data.txt": "price,city,name,code,note\nnaïve,,,\"5358\",item10\n"
+},
+"exit": 0,
+"stdout": "price  city  name  code  note\nnaïve              5358  item10\n",
+"stderr": ""
+},
+{
+"group": "random",
+"name": "r124",
+"args": [
+"-H",
+"-s",
+"1"
+],
+"stdin": "qty id\nf103 v86\nv118 v14.txt\nx-72.txt x-58\nfile85\nfile114b file34\nv19.txt v10\n",
+"files": {},
+"exit": 0,
+"stdout": "f103      v86\nfile114b  file34\nfile85\nqty       id\nv118      v14.txt\nv19.txt   v10\nx-72.txt  x-58\n",
+"stderr": ""
+},
+{
+"group": "random",
+"name": "r125",
+"args": [
+"-d|",
+"-w",
+"4",
+"--sum",
+"--avg"
+],
+"stdin": "name|price|code|id|\"rank\"|city\n",
+"files": {},
+"exit": 0,
+"stdout": "name  pri…  code  id  rank  city\n----  ----  ----  --  ----  ----\nSUM\nAVG\n",
+"stderr": ""
+},
+{
+"group": "random",
+"name": "r126",
+"args": [
+"-d,",
+"-s",
+"2:v"
+],
+"stdin": "id,price,name,note\n",
+"files": {},
+"exit": 0,
+"stdout": "id  price  name  note\n",
+"stderr": ""
+},
+{
+"group": "random",
+"name": "r127",
+"args": [
+"-c",
+"4",
+"-w",
+"2",
+"-S",
+" ",
+"-r",
+"--sum",
+"data.txt"
+],
+"stdin": "",
+"files": {
+"data.txt": "id price rank city code note\n6.275 18.706 6 lemon file101 v84.txt\n128.8 736.4 8 grape v101.txt x-64\n-14.547 192.8 86223 Banana file69 x-15.txt\n852.43 -5.0 76 grape x-11b f80b\n139.1 779.609 1 grape f62.txt file59b\n215.80 953.5 38515 alpha\n177.122 529.74 89905 cherry x-90 f11.txt\n997.6 985.4 0 item2 f25 f118b\n46.7 169.09 34989 naïve f80.txt v70.txt\n892.5 194.56 14 Beta v114 file102\n-65.267 846.56 6 zz x-34.txt file65\n281.041 -85.9 12887 item2 f67 file56b\n"
+},
+"exit": 0,
+"stdout": "c…\n--\nl…\ng…\nB…\ng…\ng…\na…\nc…\ni…\nn…\nB…\nzz\ni…\n--\nS…\n",
+"stderr": ""
+},
+{
+"group": "random",
+"name": "r128",
+"args": [
+"-d;",
+"-c",
+"1-,code,city",
+"-s",
+"code:nr",
+"-r",
+"--sum",
+"--avg",
+"data.txt"
+],
+"stdin": "",
+"files": {
+"data.txt": "code;city\n;\"37257\"\n380.11;57953\n486.6;27\n911.4;\"7\"\n295.1;39534\n304.632;3\n855.840;198\n236.5;9\n;\n"
+},
+"exit": 0,
+"stdout": "     code      city       code      city\n---------  --------  ---------  --------\n    911.4         7      911.4         7\n  855.840       198    855.840       198\n    486.6        27      486.6        27\n   380.11     57953     380.11     57953\n  304.632         3    304.632         3\n    295.1     39534      295.1     39534\n    236.5         9      236.5         9\n              37257                37257\n\n---------  --------  ---------  --------\n 3470.182    134988   3470.182    134988\n495.74029  16873.50  495.74029  16873.50\n",
+"stderr": ""
+},
+{
+"group": "random",
+"name": "r129",
+"args": [
+"-s",
+"name:n,5:v",
+"--avg",
+"data.txt"
+],
+"stdin": "",
+"files": {
+"data.txt": "code name rank total city note\nü date naïve x-104 v1.10 232.5\nitem10 cherry date x-65b ü 746.824\nv1.9 kiwi apple f107b ü 898.07\nkiwi item7 ü x-66 v1.9 197.3\nitem2 mango lemon x-73.txt cherry 538.418\nx v1.10 lemon f61 naïve 24.28\napple naïve cherry v7 item2 986.73\n"
+},
+"exit": 0,
+"stdout": "code    name    rank    total     city         note\nitem2   mango   lemon   x-73.txt  cherry    538.418\napple   naïve   cherry  v7        item2      986.73\nx       v1.10   lemon   f61       naïve       24.28\nkiwi    item7   ü       x-66      v1.9        197.3\nü       date    naïve   x-104     v1.10       232.5\nitem10  cherry  date    x-65b     ü         746.824\nv1.9    kiwi    apple   f107b     ü          898.07\n------  ------  ------  --------  ------  ---------\nAVG                                       517.73171\n",
+"stderr": ""
+},
+{
+"group": "random",
+"name": "r130",
+"args": [
+"-d",
+",",
+"-r"
+],
+"stdin": "name,rank,total,id,price,note\nx-5b,68275,item7,서울,,22454\nx-90.txt,\"92\",서울,x,kiwi,148\nfile69,0,,alpha,v1.10,23\nf57,126,v1.10,\"Zebra\",Banana,-7\nx-36,3,ü,Beta,zz,133\n",
+"files": {},
+"exit": 0,
+"stdout": "name       rank  total  id     price    note\n--------  -----  -----  -----  ------  -----\nx-5b      68275  item7  서울           22454\nx-90.txt     92  서울   x      kiwi      148\nfile69        0         alpha  v1.10      23\nf57         126  v1.10  Zebra  Banana     -7\nx-36          3  ü      Beta   zz        133\n",
+"stderr": ""
+},
+{
+"group": "random",
+"name": "r131",
+"args": [
+"-H",
+"-c",
+"2,5",
+"-w",
+"6",
+"data.txt"
+],
+"stdin": "",
+"files": {
+"data.txt": "rank code tag price qty city\nf56 item7 8 6 file31b item7\nfile48b zz 6 23224 v89.txt grape\nf11 kiwi 7 -35 f28 Banana\nv37b item10 92930 174 x-23 kiwi\nf5b kiwi -30 0 f12.txt date\nfile88.txt\nf66.txt v1.9 150 10030 file86b v1.9\nfile50b Beta 84 173 f58 lemon\nx-107 grape 179 58 v32 東京\nv22.txt fig 37 9 x-83 apple\nv29 x 3254 3 file4 Elder\nfile1b v1.10 16 -17 v35.txt alpha\n"
+},
+"exit": 0,
+"stdout": "code    qty\nitem7   file3…\nzz      v89.t…\nkiwi    f28\nitem10  x-23\nkiwi    f12.t…\n\nv1.9    file8…\nBeta    f58\ngrape   v32\nfig     x-83\nx       file4\nv1.10   v35.t…\n",
+"stderr": ""
+},
+{
+"group": "random",
+"name": "r132",
+"args": [
+"--delim=;",
+"-c",
+"1,name,2",
+"-w",
+"2"
+],
+"stdin": "price;id;total;qty;name\n267.6;Zebra;391.86;file96;fig\n286.049;v1.9;-46.7;x-51;lemon, 東京\n363.983;fig;478.2;x-88.txt;alpha\n637.2;Banana mango;186.562;v14b;item7\n",
+"files": {},
+"exit": 0,
+"stdout": "p…  n…  id\n2…  f…  Z…\n2…  l…  v…\n3…  a…  f…\n6…  i…  B…\n",
+"stderr": ""
+},
+{
+"group": "random",
+"name": "r133",
+"args": [
+"-c",
+"tag,tag",
+"-w",
+"6",
+"-S",
+"",
+"--sum"
+],
+"stdin": "id qty city code tag name\nf56 143 265.23 ü x-17b naïve\nx-97b 57159 441.096 東京 f112b Banana\nv51 27726 333.54 alpha f107 item2\nx-66 11 417.6 ü x-54.txt cherry\nfile45b 66 306.64\nv103 96836 194.8 item7 file8 Banana\nfile31b 114 477.7 zz f7 ü\nfile2.txt 9 923.650 서울 x-11b grape\nx-41 -36 -84.874 date file94 item2\n",
+"files": {},
+"exit": 0,
+"stdout": "tag   tag\nx-17b x-17b\nf112b f112b\nf107  f107\nx-54.…x-54.…\n\nfile8 file8\nf7    f7\nx-11b x-11b\nfile94file94\n------------\nSUM\n",
+"stderr": ""
+},
+{
+"group": "random",
+"name": "r134",
+"args": [
+"-d,",
+"-H",
+"-c",
+"5-5,1,5",
+"-s",
+"1,5:nr",
+"-r",
+"--sum",
+"--avg",
+"-s",
+"1:q"
+],
+"stdin": "code,name,qty,city,\"price\"\nx,667.34\n東京,737.9,,date item2,66146\nitem10,18.837,file89.txt,mango,48568\nmango,140.587,\"x-35.txt\",kiwi Banana,7\napple,\"21.50\",x-12,apple,8\nZebra,,,item10,0\n\"Beta\",\"109.5\",f94,\"東京, fig\",4\nBeta,489.700,x-18.txt,naïve,95358\ndate,521.265,file84.txt,\"東京 grape\",8\n",
+"files": {},
+"exit": 2,
+"stdout": "",
+"stderr": "tabfmt: bad sort key '1:q'\n"
+},
+{
+"group": "random",
+"name": "r135",
+"args": [
+"--delim=,",
+"-H",
+"-c",
+"4-4",
+"-r"
+],
+"stdin": "id,code,note,rank,city\nfile113b,569.355,46,grape,4\nf103,734.15,87646,naïve,89736\nv70,263.4,50842,zz\n",
+"files": {},
+"exit": 0,
+"stdout": "rank\ngrape\nnaïve\nzz\n",
+"stderr": ""
+},
+{
+"group": "random",
+"name": "r136",
+"args": [
+"-c",
+"3-",
+"data.txt"
+],
+"stdin": "",
+"files": {
+"data.txt": "note id qty\n141 date 87891\n160 zz 8\n-37 Elder 185\n11382 naïve 4051\n1188 kiwi 0\n73498 item7 56808\n24130 item7 134\n0 x 63\n"
+},
+"exit": 0,
+"stdout": "  qty\n87891\n    8\n  185\n 4051\n    0\n56808\n  134\n   63\n",
+"stderr": ""
+},
+{
+"group": "random",
+"name": "r137",
+"args": [
+"--delim=;",
+"-s",
+"2:nr",
+"-S",
+" "
+],
+"stdin": "\"tag\";price\n535.47;49.2\n776.59;867.956\n688.230\n424.879;351.61\n732.032;478.295\n823.8;308.645\n;727.8\n213.1;658.711\n165.222;\"661.99\"\n",
+"files": {},
+"exit": 0,
+"stdout": "    tag   price\n 776.59 867.956\n          727.8\n165.222  661.99\n  213.1 658.711\n732.032 478.295\n424.879  351.61\n  823.8 308.645\n 535.47    49.2\n688.230\n",
+"stderr": ""
+},
+{
+"group": "random",
+"name": "r138",
+"args": [
+"-c",
+"1-",
+"--sum",
+"data.txt"
+],
+"stdin": "",
+"files": {
+"data.txt": "price rank name\n7 Banana Banana\n-47 zz zz\n103 item7 Zebra\n8 Zebra fig\n0 서울 ü\n56 Zebra Elder\n87990 item2 item7\n9 lemon ü\n171 item2 Beta\n29082 apple x\n8419 kiwi grape\n-20 cherry kiwi\n"
+},
+"exit": 0,
+"stdout": " price  rank    name\n     7  Banana  Banana\n   -47  zz      zz\n   103  item7   Zebra\n     8  Zebra   fig\n     0  서울    ü\n    56  Zebra   Elder\n 87990  item2   item7\n     9  lemon   ü\n   171  item2   Beta\n 29082  apple   x\n  8419  kiwi    grape\n   -20  cherry  kiwi\n------  ------  ------\n125778\n",
+"stderr": ""
+},
+{
+"group": "random",
+"name": "r139",
+"args": [
+"--delim=;",
+"-c",
+"name,name,rank",
+"-s",
+"3:vr,2:v",
+"--avg",
+"data.txt"
+],
+"stdin": "",
+"files": {
+"data.txt": "qty;rank;code;\"name\";price\nf95b;;x-26b;7;Banana\nx-55;v43b;x-21.txt;;Zebra naïve\nv86.txt;f23.txt;file57.txt;75141;kiwi\n"
+},
+"exit": 0,
+"stdout": "    name      name  rank\n       7         7\n                    v43b\n   75141     75141  f23.txt\n--------  --------  -------\n37574.00  37574.00\n",
+"stderr": ""
+},
+{
+"group": "random",
+"name": "r140",
+"args": [
+"-d",
+";",
+"-c",
+"1-1,qty",
+"-s",
+"1",
+"-w",
+"4",
+"-r",
+"--sum"
+],
+"stdin": "qty;note;rank\nBeta;Zebra;0\nx;mango;7\nalpha;apple;127\n東京;v1.9;\"50808\"\nv1.9, Banana;Elder;67356\nv1.9, x;;129\n",
+"files": {},
+"exit": 0,
+"stdout": "qty   qty\n----  ----\nBeta  Beta\nalp…  alp…\nv1.…  v1.…\nv1.…  v1.…\nx     x\n東京  東京\n----  ----\nSUM\n",
+"stderr": ""
+},
+{
+"group": "random",
+"name": "r141",
+"args": [
+"-d",
+"|",
+"--sum",
+"data.txt"
+],
+"stdin": "",
+"files": {
+"data.txt": "note|rank|tag|\"name\"|code|qty\nitem7|49655|x-77b|f105|x-24|x-80.txt\n|87|f87|f2|v38.txt|\"x-96\"\nBeta|\"5\"|x-92|x-107|file107b|\"x-91\"\nfig|\"6\"|f98b|f86.txt||\"file75.txt\"\ncherry|1227|f95|v88|x-26|f95b\ngrape|13|f66.txt|x-9|\"v107\"|x-105b\n\"zz\"|38|x-103|x-83b|file87.txt|\"v0.txt\"\n\"cherry\"|-4|file87.txt|v101|v23|\"f23\"\nmango|1|x-29|f11b|f116|v7\n|-16|||f104|\nitem7|4985|\"f5b\"|x-24b|v34|v17\ngrape|8|x-98|file63|x-58.txt|\"f40\"\n"
+},
+"exit": 0,
+"stdout": "note     rank  tag         name     code        qty\nitem7   49655  x-77b       f105     x-24        x-80.txt\n           87  f87         f2       v38.txt     x-96\nBeta        5  x-92        x-107    file107b    x-91\nfig         6  f98b        f86.txt              file75.txt\ncherry   1227  f95         v88      x-26        f95b\ngrape      13  f66.txt     x-9      v107        x-105b\nzz         38  x-103       x-83b    file87.txt  v0.txt\ncherry     -4  file87.txt  v101     v23         f23\nmango       1  x-29        f11b     f116        v7\n          -16                       f104\nitem7    4985  f5b         x-24b    v34         v17\ngrape       8  x-98        file63   x-58.txt    f40\n------  -----  ----------  -------  ----------  ----------\nSUM     56005\n",
+"stderr": ""
+},
+{
+"group": "random",
+"name": "r142",
+"args": [
+"--delim=;",
+"-S",
+""
+],
+"stdin": "tag;price;rank;code;total\n",
+"files": {},
+"exit": 0,
+"stdout": "tagpricerankcodetotal\n",
+"stderr": ""
+},
+{
+"group": "random",
+"name": "r143",
+"args": [
+"-c",
+"2-,1",
+"-s",
+"price:n",
+"-w",
+"2"
+],
+"stdin": "price tag total name\n44935 x Elder v102b\n7 item2 Zebra v13.txt\n0 Banana naïve v21.txt\n8 apple 서울 x-116b\n0 naïve fig x-9b\n1 apple naïve f98\n178 Banana x v97\n-44 item2 kiwi file84b\n-10 x alpha f19.txt\n-40 mango Zebra f3.txt\n",
+"files": {},
+"exit": 0,
+"stdout": "t…  t…  n…  p…\ni…  k…  f…  -…\nm…  Z…  f…  -…\nx   a…  f…  -…\nB…  n…  v…   0\nn…  f…  x…   0\na…  n…  f…   1\ni…  Z…  v…   7\na…  …   x…   8\nB…  x   v…  1…\nx   E…  v…  4…\n",
+"stderr": ""
+},
+{
+"group": "random",
+"name": "r144",
+"args": [
+"-H",
+"-s",
+"2:r,2:rn"
+],
+"stdin": "city total\n7 東京\n2 mango\n1 naïve\n-34 cherry\n162 東京\n0 grape\n",
+"files": {},
+"exit": 0,
+"stdout": "7     東京\n162   東京\ncity  total\n1     naïve\n2     mango\n0     grape\n-34   cherry\n",
+"stderr": ""
+},
+{
+"group": "random",
+"name": "r145",
+"args": [
+"-s",
+"1:nr",
+"-w",
+"8",
+"-S",
+"\t",
+"data.txt"
+],
+"stdin": "",
+"files": {
+"data.txt": "price code\n293.571 v1.9\n882.85 ü\n-21.03 zz\n181.53 cherry\n435.117 grape\n677.0 grape\n890.1 Banana\n663.637 item10\n1.56 cherry\n829.13 item10\n845.709 Elder\n883.8 Banana\n"
+},
+"exit": 0,
+"stdout": "  price\tcode\n  890.1\tBanana\n  883.8\tBanana\n 882.85\tü\n845.709\tElder\n 829.13\titem10\n  677.0\tgrape\n663.637\titem10\n435.117\tgrape\n293.571\tv1.9\n 181.53\tcherry\n   1.56\tcherry\n -21.03\tzz\n",
+"stderr": ""
+},
+{
+"group": "random",
+"name": "r146",
+"args": [
+"-S",
+" | ",
+"-r"
+],
+"stdin": "rank total price qty id\nfig 985.37 x-56 883.00 8\nitem2 30.8 f92b 4.37 56828\nZebra 646.409 v93 315.62 -9\nkiwi 538.75 f57.txt 313.5 8\n서울 650.686 x-113b 597.325 3010\nitem7 700.2 x-36 419.21 35\nkiwi 768.2 f19 -62.9 5\n서울 -37.90 file15b -4.5 5\nx -61.755 f96 179.30 4992\nitem7 820.87 v61b 344.032 8\n",
+"files": {},
+"exit": 0,
+"stdout": "rank  |   total | price   |     qty |    id\n----- | ------- | ------- | ------- | -----\nfig   |  985.37 | x-56    |  883.00 |     8\nitem2 |    30.8 | f92b    |    4.37 | 56828\nZebra | 646.409 | v93     |  315.62 |    -9\nkiwi  |  538.75 | f57.txt |   313.5 |     8\n서울  | 650.686 | x-113b  | 597.325 |  3010\nitem7 |   700.2 | x-36    |  419.21 |    35\nkiwi  |   768.2 | f19     |   -62.9 |     5\n서울  |  -37.90 | file15b |    -4.5 |     5\nx     | -61.755 | f96     |  179.30 |  4992\nitem7 |  820.87 | v61b    | 344.032 |     8\n",
+"stderr": ""
+},
+{
+"group": "random",
+"name": "r147",
+"args": [
+"-r",
+"--sum"
+],
+"stdin": "name tag id rank code\n서울 907.50 apple 125 Beta\n서울 308.63 alpha 2 cherry\nzz 6.940 서울 1 date\nx 821.083 item10 3 naïve\nitem10 601.0 fig 194 apple\nkiwi 97.3 alpha 88988 東京\nv1.9 314.9 naïve 72694 cherry\nalpha 980.0 x 184 zz\n",
+"files": {},
+"exit": 0,
+"stdout": "name         tag  id        rank  code\n------  --------  ------  ------  ------\n서울      907.50  apple      125  Beta\n서울      308.63  alpha        2  cherry\nzz         6.940  서울         1  date\nx        821.083  item10       3  naïve\nitem10     601.0  fig        194  apple\nkiwi        97.3  alpha    88988  東京\nv1.9       314.9  naïve    72694  cherry\nalpha      980.0  x          184  zz\n------  --------  ------  ------  ------\nSUM     4037.353          162191\n",
+"stderr": ""
+},
+{
+"group": "random",
+"name": "r148",
+"args": [
+"-d,",
+"-c",
+"1,code,total",
+"-w",
+"2",
+"-r",
+"--sum",
+"data.txt"
+],
+"stdin": "",
+"files": {
+"data.txt": "total,code\n7,x-39b\n5,v31\n\"23974\",x-56b\n4,f53\n68910,x-56b\n135,\n12977,x-82.txt\n"
+},
+"exit": 0,
+"stdout": "t…  c…  t…\n--  --  --\n 7  x…   7\n 5  v…   5\n2…  x…  2…\n 4  f…   4\n6…  x…  6…\n1…      1…\n1…  x…  1…\n--  --  --\n1…      1…\n",
+"stderr": ""
+},
+{
+"group": "random",
+"name": "r149",
+"args": [
+"-d,",
+"-c",
+"1",
+"--avg",
+"data.txt"
+],
+"stdin": "",
+"files": {
+"data.txt": "note,\"qty\",id,code,total,tag\nü,Beta,,v1.9,761.25,서울\nv1.10,mango,ü,lemon fig,\"338.225\",\"date, cherry\"\nZebra,alpha,Banana mango,item10,-59.0,cherry\nnaïve,Beta,Beta,grape,609.35,item2\nlemon,kiwi,alpha,alpha\n\"x\",mango,mango,item10,6.99,item10\n"
+},
+"exit": 0,
+"stdout": "note\nü\nv1.10\nZebra\nnaïve\nlemon\nx\n-----\nAVG\n",
+"stderr": ""
+}
+]

@@ -1,0 +1,138 @@
+{
+ "edge1": "192.168.1.10 - - [31/Dec/2025:23:59:59 +0100] \"GET /a HTTP/1.1\" 200 10\n192.168.1.11 - frank [01/Jan/2026:00:00:00 -0500] \"GET /b?x=1&y=2 HTTP/1.0\" 200 -\n192.168.1.10 - - [01/Jan/2026:00:00:01 +0000] \"DELETE /b HTTP/1.1\" 204 0\n192.168.1.12 - - [02/Foo/2026:00:00:01 +0000] \"GET /c HTTP/1.1\" 200 1\n192.168.1.12 - - [02/Jan/2026:00:00:01 +0000] \"GET /c HTTP/1.1\" 2x0 1\n192.168.1.12 - - [02/Jan/2026:00:00:01 +0000] \"GET /c HTTP/1.1\" 200\n192.168.1.13 - - [15/Feb/2026:12:00:00 +0000] \"GET /c HTTP/1.1\" 503 1\n\n192.168.1.14 - - [15/Feb/2026:12:00:00 +0000] \"GET /a HTTP/1.1\" 302 1\n",
+ "edge2": "10.1.1.1 - - [01/Mar/2026:00:00:00 +0000] \"GET /z HTTP/1.1\" 200 1\n10.1.1.1 - - [01/Mar/2026:00:00:00 +0000] \"GET /a HTTP/1.1\" 200 1\n10.1.1.2 - - [01/Mar/2026:00:00:00 +0000] \"GET /m HTTP/1.1\" 404 1\n",
+ "gold": {
+  "sample": {
+   "args": [
+    "access.log"
+   ],
+   "stdin": null,
+   "rc": 0,
+   "out": "requests 9\nunique_ips 5\nstatus_2xx 4\nstatus_3xx 2\nstatus_4xx 2\nstatus_5xx 1\nmalformed 1\ntop_paths\n4 /index.html\n3 /api/items\n1 /missing\n1 /old\n"
+  },
+  "n1": {
+   "args": [
+    "-n",
+    "1",
+    "access.log"
+   ],
+   "stdin": null,
+   "rc": 0,
+   "out": "requests 9\nunique_ips 5\nstatus_2xx 4\nstatus_3xx 2\nstatus_4xx 2\nstatus_5xx 1\nmalformed 1\ntop_paths\n4 /index.html\n"
+  },
+  "since": {
+   "args": [
+    "--since",
+    "2026-11-10",
+    "access.log"
+   ],
+   "stdin": null,
+   "rc": 0,
+   "out": "requests 8\nunique_ips 5\nstatus_2xx 3\nstatus_3xx 2\nstatus_4xx 2\nstatus_5xx 1\nmalformed 1\ntop_paths\n3 /api/items\n3 /index.html\n1 /missing\n1 /old\n"
+  },
+  "since_dec": {
+   "args": [
+    "--since",
+    "2026-12-01",
+    "-n",
+    "2",
+    "access.log"
+   ],
+   "stdin": null,
+   "rc": 0,
+   "out": "requests 2\nunique_ips 2\nstatus_2xx 0\nstatus_3xx 1\nstatus_4xx 1\nstatus_5xx 0\nmalformed 1\ntop_paths\n1 /api/items\n1 /index.html\n"
+  },
+  "stdin": {
+   "args": [],
+   "stdin": "access.log",
+   "rc": 0,
+   "out": "requests 9\nunique_ips 5\nstatus_2xx 4\nstatus_3xx 2\nstatus_4xx 2\nstatus_5xx 1\nmalformed 1\ntop_paths\n4 /index.html\n3 /api/items\n1 /missing\n1 /old\n"
+  },
+  "edge": {
+   "args": [
+    "edge1.log"
+   ],
+   "stdin": null,
+   "rc": 0,
+   "out": "requests 5\nunique_ips 4\nstatus_2xx 3\nstatus_3xx 1\nstatus_4xx 0\nstatus_5xx 1\nmalformed 4\ntop_paths\n2 /a\n2 /b\n1 /c\n"
+  },
+  "edge_since_year": {
+   "args": [
+    "--since",
+    "2026-01-01",
+    "edge1.log"
+   ],
+   "stdin": null,
+   "rc": 0,
+   "out": "requests 4\nunique_ips 4\nstatus_2xx 2\nstatus_3xx 1\nstatus_4xx 0\nstatus_5xx 1\nmalformed 4\ntop_paths\n2 /b\n1 /a\n1 /c\n"
+  },
+  "gz_multi": {
+   "args": [
+    "-n",
+    "3",
+    "edge1.log",
+    "edge2.log.gz"
+   ],
+   "stdin": null,
+   "rc": 0,
+   "out": "requests 8\nunique_ips 6\nstatus_2xx 5\nstatus_3xx 1\nstatus_4xx 1\nstatus_5xx 1\nmalformed 4\ntop_paths\n3 /a\n2 /b\n1 /c\n"
+  },
+  "ties": {
+   "args": [
+    "-n",
+    "2",
+    "edge2.log.gz"
+   ],
+   "stdin": null,
+   "rc": 0,
+   "out": "requests 3\nunique_ips 2\nstatus_2xx 2\nstatus_3xx 0\nstatus_4xx 1\nstatus_5xx 0\nmalformed 0\ntop_paths\n1 /a\n1 /m\n"
+  },
+  "err_n": {
+   "args": [
+    "-n",
+    "abc",
+    "access.log"
+   ],
+   "stdin": null,
+   "rc": 2,
+   "out": ""
+  },
+  "err_opt": {
+   "args": [
+    "--bogus",
+    "access.log"
+   ],
+   "stdin": null,
+   "rc": 2,
+   "out": ""
+  },
+  "err_since": {
+   "args": [
+    "--since",
+    "11/10/2026",
+    "access.log"
+   ],
+   "stdin": null,
+   "rc": 2,
+   "out": ""
+  },
+  "err_missing_val": {
+   "args": [
+    "access.log",
+    "-n"
+   ],
+   "stdin": null,
+   "rc": 2,
+   "out": ""
+  },
+  "err_nofile": {
+   "args": [
+    "access.log",
+    "nope.log"
+   ],
+   "stdin": null,
+   "rc": 1,
+   "out": ""
+  }
+ }
+}

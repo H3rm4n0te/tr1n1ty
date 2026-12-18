@@ -1,62 +1,96 @@
 # tr1n1ty
 
-A benchmark for **local coding agents**. It gives an AI agent five realistic programming jobs, lets it work
-on its own, grades the result with hidden tests, and shows everything in a small web dashboard.
+A benchmark for **local coding agents**. It gives an AI agent realistic programming jobs from a growing
+**task library**, lets it work on its own, grades the result with hidden tests, and shows everything in a
+small web dashboard.
 
 It answers two questions for any model + settings combination you run locally:
 
-- **Did it do the job right?** (score out of 100)
+- **Did it do the job right?** (points out of 20 per task)
 - **How long did it take?** (minutes)
 
 It was built to tune a llama.cpp + [OpenCode](https://opencode.ai) setup, but any model OpenCode can talk to works.
 
-## The five tasks (20 points each)
+## The task library (19 tasks, 20 points each)
 
-| Task | What the agent must do | How it is graded |
+Tasks were added in three waves as models got better (`origin` v1, v2, v3) plus four spares. Instead of
+separate suites, every task lives in one library and is tagged in `library/catalog.json` by language and skill,
+so you can run a profile, a tag or any list of tasks.
+
+| Task | Lang | What the agent must do |
 |---|---|---|
-| `bigfix` | Fix 4 user-reported bugs in a ~30k-token room-booking library (each a different root cause) | Hidden tests, original tests untouched, regression tests added |
-| `feature2` | Add a query language, a `find` command and saved queries to an issue tracker | Hidden API + CLI tests, frozen tests unchanged, docs |
-| `perf` | Make a slow report script 10-30x faster with byte-identical output | Golden outputs on hidden edge cases + timing on a large input |
-| `jsapp` | Extend a Node.js key-value store (optimistic versions, history, compaction, stats) | Hidden tests; `node --test` passes, starter tests unchanged |
-| `interp` | Write an interpreter for a small language from a written spec | Golden outputs on hidden programs, including error cases |
+| `bugfix` | Python | Find and fix a billing bug in a small invoicing library, add a regression test |
+| `feature` | Python | Add warehouse locations across a ~10-file stock-keeping app |
+| `refactor` | Python | Remove copy-paste from a report script without changing any output (hidden golden tests) |
+| `bash` | Bash | Write a log-summary script: exact output, validity rules and exit codes |
+| `csvq` | Python | Build a CSV query CLI from scratch, with tests and stretch features |
+| `bigfix` | Python | Fix 4 user-reported bugs in a ~30k-token room-booking library |
+| `feature2` | Python | Add a query language, a `find` command and saved queries to an issue tracker |
+| `perf` | Python | Make a slow report script 10-30x faster with byte-identical output |
+| `jsapp` | JavaScript | Extend a Node.js key-value store (optimistic versions, history, compaction, stats) |
+| `interp` | Python | Write an interpreter for a small language from a written spec |
+| `migrate` | Elixir + SQL | Ecto/PostgreSQL billing app: schema v1 to v3 data migrations plus bug fixes |
+| `otp` | Elixir | Fix an OTP job queue (supervision, crashes, idempotency) and add a graceful drain |
+| `android` | Kotlin | Fix an offline-first notes module (coroutines, Flow) and add a feature |
+| `swift` | Swift | Fix a Swift 6 feed package (concurrency, caching, decoding, retry) and add a feature |
+| `blackbox` | Python | Re-create a stripped C binary's exact behaviour from the outside |
+| `merge` | Python | Write a 3-way merge tool that matches `git merge-file` (spare) |
+| `migrate-sqlite` | Python + SQL | SQLite schema migrations v1 to v3 (spare) |
+| `sched-asyncio` | Python | Fix concurrency bugs in an asyncio DAG job scheduler (spare) |
+| `cache-c` | C | Fix a thread-safe LRU cache library and add TTL expiry; ASan/TSan checked (spare) |
 
-Each task lives in `suite/tasks/<task>/`: `TASK.md` (the prompt the agent gets), `starter/` (the code it
-starts from), `hidden/` (tests the agent never sees) and `grade.py`. `suite/reference/<task>/` holds a
-solution that scores 20/20, so you can check the graders yourself.
+Profiles: `quick` = bigfix, bash, otp; `core` = migrate, otp, android, swift, blackbox, perf, interp, bash;
+`full` = all 19. Tags: any language, skill or origin, e.g. `tag:elixir`, `tag:concurrency`, `tag:v3`.
+
+Each task lives in `library/tasks/<task>/`: `TASK.md` (the prompt the agent gets), `starter/` (the code it
+starts from), `hidden/` (tests the agent never sees), `grade.py`, and sometimes `setup.sh`.
+`library/reference/<task>/` holds a solution that scores 20/20. Check the graders on your machine with:
+
+```sh
+library/check-refs.py             # every reference should score 20/20
+library/check-refs.py --starter   # and every untouched starter 4/20 or less
+```
 
 Agents vary from run to run. Run each setup at least twice before drawing conclusions.
 
 ## Requirements
 
-- Linux, `bash`, `git`, Python 3.10+
+- Linux, `bash`, `git`, `gawk`, `gcc`, Python 3.10+
 - [OpenCode](https://opencode.ai) 2.x on your PATH (or set `OPENCODE_BIN`), configured with the model you want to test
-- Node.js 20+ (for the `jsapp` task)
 - A model server (for example llama.cpp's `llama-server`)
+- Per task, only if you run it: Node.js 20+ (`jsapp`), Elixir with Hex (tested with Elixir 1.20 / OTP 28) and PostgreSQL
+  server binaries (`initdb`, `pg_ctl`) on PATH (`migrate`, `otp`; the grader starts a throwaway database, offline),
+  JDK 21 + `kotlinc` (`android`; libraries are vendored), Swift 6 (`swift`), `setarch` (`cache-c`).
+  Graders also look in `~/.local/bin`, so user-local toolchains work without root.
 
-## Run the coding suite
+## Run tasks
 
 ```sh
-suite/run-suite.sh "<label>" <opencode-model> ["notes"]
+library/run.sh "<label>" <opencode-model> ["notes"]
 
-# example: two runs of the same setup
-suite/run-suite.sh "q8 tuned r1" local/my-model "ctx 128k, flash attention"
-suite/run-suite.sh "q8 tuned r2" local/my-model "ctx 128k, flash attention"
+# example: two runs of the core profile for the same setup
+SELECT=core MODEL_NAME="My model Q8" library/run.sh "q8 tuned r1" local/my-model "ctx 128k"
+SELECT=core MODEL_NAME="My model Q8" library/run.sh "q8 tuned r2" local/my-model "ctx 128k"
+SELECT="tag:elixir perf" library/run.sh "q8 tuned r3" local/my-model
 ```
 
-Runs with the same label apart from a trailing ` rN` are averaged together on the dashboard.
+Runs with the same model and the same label apart from a trailing ` rN` form one setup on the dashboard,
+which averages each task over every attempt, so runs with different task selections still add up.
 
 | Variable | Default | Meaning |
 |---|---|---|
-| `SUITE_TASKS` | all five | Subset to run, e.g. `"bigfix perf"` |
-| `SUITE_TIMEOUT` | `2400` | Seconds per task |
+| `SELECT` | `core` | Profile, `tag:<x>` or task names (several allowed) |
+| `TIMEOUT_SCALE` | `1.0` | Multiplies each task's timeout from the catalog (40-60 min) |
+| `MODEL_NAME` | model id | Display name of the model on the dashboard |
 | `TR1N1TY_WORK` | `./runs` | Where agent work folders go |
 | `TR1N1TY_LLAMA_UNIT` | unset | systemd unit of your llama-server; its log is used for token counts |
 | `TR1N1TY_LLAMA_USER` | `0` | Set to `1` if that unit is a user unit |
+| `TR1N1TY_AGENT_MEM` | unset | e.g. `16G`: run each agent in a memory-capped transient `systemd --user` service. Recommended: a runaway test script can otherwise push the model server out of memory, and anything the agent left running is killed when the task ends |
 | `OPENCODE_BIN` | unset | Directory containing the `opencode` binary |
 
 Results are appended to `results/suite-results.jsonl`. Agent logs go to `results/logs/`.
 
-The agent runs with `opencode run --auto`, which lets it run commands without asking. Run the suite on a
+The agent runs with `opencode run --auto`, which lets it run commands without asking. Run the tasks on a
 machine or account where that is acceptable.
 
 ## Speed benchmark
@@ -75,8 +109,8 @@ For llama-server router mode, set `MODEL_ID` to the model id to load.
 python3 dashboard/server.py          # http://127.0.0.1:8099
 ```
 
-- **/**: live llama-server status (prompt and generation speed while busy), GPU memory/load, suite summary
-  per setup, every suite run, benchmark history, recent requests.
+- **/**: live llama-server status (prompt and generation speed while busy), GPU memory/load, a task matrix
+  per model + setup, every run, benchmark history, recent requests.
 - **/runs**: browse every agent run, including the one in progress. Pick a task to see the grader's checks,
   a step-by-step timeline of what the agent did, its final report, and the files it left behind.
 

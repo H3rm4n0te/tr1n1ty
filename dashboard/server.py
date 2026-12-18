@@ -181,33 +181,51 @@ def setup_of(label):
 
 
 def suite_running():
-    return subprocess.run(["pgrep", "-c", "-x", "run-suite.sh"], capture_output=True, text=True).stdout.strip() not in ("", "0")
+    return subprocess.run(["pgrep", "-c", "-x", "run.sh"], capture_output=True, text=True).stdout.strip() not in ("", "0")
+
+
+def catalog_order():
+    try:
+        return list(json.load(open(os.path.join(REPO, "library", "catalog.json")))["tasks"])
+    except Exception:
+        return []
 
 
 def suite_runs():
+    """Runs may cover different task selections, so setups are compared per task (average of every graded attempt)."""
     runs = []
     for r in jsonl(SUITE):
         lab = r.get("label", "")
-        runs.append({"time": r.get("time"), "label": lab, "model": r.get("model"), "setup": setup_of(lab),
+        runs.append({"time": r.get("time"), "label": lab, "model": r.get("model_name") or r.get("model"), "setup": setup_of(lab),
                      "points": r.get("points"), "max": r.get("max"), "minutes": r.get("minutes"), "notes": r.get("notes"),
                      "tasks": {k: v.get("points") for k, v in (r.get("tasks") or {}).items()}})
-    summary = {}
+    order = catalog_order()
+    seen = {t for r in runs for t in r["tasks"]}
+    tasks = [t for t in order if t in seen] + sorted(seen - set(order))
+    groups = {}
     for r in runs:
-        if r["max"] != 100 or r["points"] is None:
-            continue  # partial runs (subset of tasks) are listed but not averaged
         k = (r["model"], r["setup"])
-        g = summary.setdefault(k, {"model": k[0], "setup": k[1], "runs": 0, "pts": [], "mins": [], "last": ""})
-        g["runs"] += 1; g["pts"].append(r["points"]); g["mins"].append(r["minutes"]); g["last"] = max(g["last"], r["time"] or "")
-    summ = [{"model": g["model"], "setup": g["setup"], "runs": g["runs"], "avg": sum(g["pts"]) / len(g["pts"]),
-             "best": max(g["pts"]), "avg_min": sum(g["mins"]) / len(g["mins"]), "last": g["last"]} for g in summary.values()]
-    summ.sort(key=lambda g: (-g["avg"], g["avg_min"]))
-    return {"summary": summ, "runs": runs[::-1], "running": suite_running()}
+        g = groups.setdefault(k, {"model": k[0], "setup": k[1], "runs": 0, "cells": {}, "mins": [], "last": ""})
+        g["runs"] += 1; g["last"] = max(g["last"], r["time"] or "")
+        if r["minutes"] is not None:
+            g["mins"].append(r["minutes"])
+        for t, p in r["tasks"].items():
+            if p is not None:
+                g["cells"].setdefault(t, []).append(p)
+    summ = []
+    for g in groups.values():
+        cells = {t: {"avg": sum(v) / len(v), "n": len(v), "worst": min(v)} for t, v in g["cells"].items()}
+        pct = 100 * sum(c["avg"] for c in cells.values()) / (20 * len(cells)) if cells else 0
+        summ.append({"model": g["model"], "setup": g["setup"], "runs": g["runs"], "pct": pct, "tasks_covered": len(cells),
+                     "cells": cells, "avg_min": sum(g["mins"]) / len(g["mins"]) if g["mins"] else None, "last": g["last"]})
+    summ.sort(key=lambda g: (-g["tasks_covered"], -g["pct"]))
+    return {"summary": summ, "tasks": tasks, "runs": runs[::-1], "running": suite_running()}
 
 
 # ---------- agent runs browser (/runs) ----------
 SKIP_DIRS = {".git", "__pycache__", "node_modules", ".pytest_cache", ".venv", "venv", ".mypy_cache"}
 ID_RE = re.compile(r"^\d{8}-\d{6}-[A-Za-z0-9._-]+$")
-TASK_RE = re.compile(r"^[a-z0-9_]+$")
+TASK_RE = re.compile(r"^[a-z0-9_-]+$")
 
 
 def task_grade(work, task):
@@ -238,7 +256,7 @@ def agent_runs():
                     tasks[t] = {"points": g.get("points"), "max": g.get("max"), "min": round((g.get("wall_s") or 0) / 60, 1)} if g else {"points": None, "max": 20, "min": None}
             age = time.time() - os.path.getmtime(os.path.join(WORK, d))
             status = "running" if running_now and (d == dirs[-1] or age < 3600) else "unfinished"
-        out.append({"suite": "main", "id": d, "label": lab, "model": (r or {}).get("model", ""), "setup": setup_of(lab),
+        out.append({"suite": "main", "id": d, "label": lab, "model": (r or {}).get("model_name") or (r or {}).get("model", ""), "setup": setup_of(lab),
                     "status": status, "time": (r or {}).get("time") or f"{d[:4]}-{d[4:6]}-{d[6:8]}T{d[9:11]}:{d[11:13]}",
                     "points": (r or {}).get("points"), "max": (r or {}).get("max"), "minutes": (r or {}).get("minutes"),
                     "notes": (r or {}).get("notes", ""), "tasks": tasks})

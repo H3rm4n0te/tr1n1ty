@@ -1,0 +1,4 @@
+/_build/
+/cover/
+/tmp/
+erl_crash.dump

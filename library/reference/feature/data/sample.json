@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "items": [
+    {"sku": "SKU-1", "name": "Bolt M6", "qty": 120, "price_cents": 15},
+    {"sku": "SKU-2", "name": "Nut M6", "qty": 8, "price_cents": 5},
+    {"sku": "SKU-3", "name": "Washer", "qty": 300, "price_cents": 2},
+    {"sku": "SKU-4", "name": "Drill bit 5mm", "qty": 4, "price_cents": 450}
+  ]
+}

@@ -1,0 +1,9 @@
+a
+b
+<<<<<<< current.txt
+mine
+=======
+theirs
+>>>>>>> other.txt
+d
+e

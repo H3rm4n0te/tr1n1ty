@@ -1,0 +1,4 @@
+{"region": "ca", "lines": [
+  {"description": "Widget", "quantity": 3, "unit_price": "19.99"},
+  {"description": "Gadget", "quantity": 1, "unit_price": "250.00", "discount_pct": 10}
+]}
