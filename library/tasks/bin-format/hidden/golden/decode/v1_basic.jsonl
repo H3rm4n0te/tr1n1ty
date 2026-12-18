@@ -1,0 +1,13 @@
+{"chunk":"legacy"}
+{"t":"nil"}
+{"t":"bool","v":true}
+{"t":"int","v":-300}
+{"t":"float","v":3.25}
+{"t":"str","v":"über"}
+{"t":"bytes","v":"deadbeef"}
+{"chunk":"empty"}
+{"chunk":"long"}
+{"t":"str","v":"LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL"}
+{"t":"bytes","v":"abababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababab"}
+{"t":"int","v":9223372036854775807}
+{"t":"int","v":-9223372036854775808}

@@ -1,0 +1,124 @@
+{"chunk":"r0"}
+{"t":"nil"}
+{"t":"str","v":"a☕\n\nc☕ \n é\"ac☕☕c☕ ☕\n\\𝄞éc\"\\ca \\\\ 𝄞𝄞\\é a𝄞c\"b\\ac\n\\a☕\"\\\\bc\\☕\nb☕ac𝄞\\\\a\n𝄞☕\n𝄞é"}
+{"t":"list","v":[]}
+{"t":"list","v":[{"t":"list","v":[]},{"t":"list","v":[{"t":"list","v":[]}]}]}
+{"t":"nil"}
+{"t":"point","ts":389359027,"sensor":953,"v":5694943691672436366}
+{"t":"bool","v":true}
+{"t":"point","ts":3922457073,"sensor":52887,"v":5508682057005921030}
+{"t":"float","v":458.800560432569}
+{"t":"int","v":3691641365440892707}
+{"t":"point","ts":973536700,"sensor":14644,"v":-7397469120750313397}
+{"t":"bytes","v":"cc4ab5773dab89daee9cb0ea2e098ca996f20cbde4af09d3507d3b765f9c826f592ceb2be5ac791e5203e44eaea8042759f4d40ddafd31048cd00bce15e3131884b94376cd161b11a64396a855042574a6ca46f93e42839fda875fccfbbf15e475f33c746b37d1dc1adc8a37bdcf72819eb8c3735cbc10bfbd60aa48b261c993765f2efd236fdd1f5d6d898bcd2b3eeea21dd8c9469c37"}
+{"t":"float","v":5.0103001172596607e+101}
+{"t":"bool","v":true}
+{"t":"int","v":1910709383573142313}
+{"t":"bytes","v":"0255028e06dca7a7d396ed60ee4649922e5debeef5bf6a46c074400a1fbeaaf0ea95ec707e630de5155cbb4a0e91c78d7d6045e6ca4197"}
+{"t":"bool","v":false}
+{"t":"nil"}
+{"t":"list","v":[{"t":"list","v":[{"t":"point","ts":4208029842,"sensor":57950,"v":1023791692244062543}]},{"t":"bytes","v":"9d66314551588c7d3b195aad40ca52dff0d087dbe3f3cd0251c6e656f2c607786c082a55a6d5a9d4b965e1ce578f92650f1b262c004e9f3269d1a6516d91b27ecd80f782bc8ec1c66010697cfaf527dc48f233d5123a3d074d928711cea210ad52957f4a7f133ec83b7e2a4c34fc136662a64ac6713a230781d815e9f7f44df932cf"}]}
+{"t":"point","ts":170732063,"sensor":38674,"v":6442567679606280778}
+{"t":"list","v":[{"t":"bool","v":false},{"t":"bytes","v":"25a78a5c7cc959b1bc7afdeba13cacee9251892a00d88ec5a74f2ccc394ccc347db09650f4f8316018abc6cbf83096b95f469bfb9fec5a47e379ec208000bb6be6d7f57cf53cc52b4e7cf42fa5524a4aae3adee0ea78bcc75527aec78e9eb49b6bedd5bbda11079ff8ade2165dafb77c5c562da105b5cd4df5f81069a0b8c124b35ac35271e34f281477b02b780211ce8f7adda0800060434cebeb75bddf1b8017044e29729cf57337522943bfc840e54c"},{"t":"int","v":5606273509151289202},{"t":"int","v":3625197290707456113},{"t":"point","ts":3040903417,"sensor":21365,"v":-5658510395761458264}]}
+{"t":"float","v":8.375557008339775e-186}
+{"t":"list","v":[{"t":"list","v":[{"t":"float","v":4.838304365404273e+231}]}]}
+{"t":"point","ts":4138933578,"sensor":41384,"v":-4111114444615886552}
+{"chunk":"r1"}
+{"t":"list","v":[]}
+{"t":"list","v":[]}
+{"t":"int","v":-4}
+{"t":"float","v":446.18883521315}
+{"t":"list","v":[]}
+{"t":"nil"}
+{"t":"point","ts":1663557574,"sensor":24527,"v":-1079606077349444426}
+{"t":"str","v":"𝄞\n\n ☕ \\\\éé\"a \"ba\"𝄞☕ b☕\\ 𝄞é\\éé\"\n éé\\☕b \n\n\n aa\n \nc☕baé𝄞 c\"b☕𝄞cb ☕é  𝄞 \"bbbbaé☕\\\\ca𝄞cc\\b b\na\"ccé\\é\\ 𝄞é \"b\nc\\a\\\ncbc a☕\\ a\"\\☕éb\n\"\nbééa\\\n \nb\\aa  c b\\\"aa𝄞é\"bb☕b ☕☕c\"a☕b☕ b\\a☕ \"\"é\"b𝄞𝄞\\\\ \"aébcc𝄞\n b𝄞ca "}
+{"t":"point","ts":3461520905,"sensor":21791,"v":-474890497356185245}
+{"t":"str","v":"bbé\n\\éc\n\\b\"\\é\"\"𝄞\"b\"\n☕ccéb\"éé𝄞\"c\na𝄞c\\\\a\"\\\\b𝄞cb \"\"bca\n𝄞ca\"c\nc\nab\\ b☕ \n☕☕\n\n\" \\bé☕𝄞a\\☕b\\\\b☕𝄞éé é\\  \"\"\n\"b\nc𝄞𝄞 𝄞𝄞\"☕𝄞c\né \"\"a☕c𝄞\\ \\𝄞\nac𝄞ccaa𝄞"}
+{"t":"list","v":[{"t":"bool","v":false},{"t":"list","v":[{"t":"float","v":585741225.9465413},{"t":"bytes","v":"5932fea9850a16fdb68dfe7bf346fac1c6fda1684a0a09ca9abcfe40f933d272622db941d74db0ba40681f27ea5eef8d6e7aebf7b2d04da48d4f4c1f0f23119dc473187eac6b15588ea01bd0b6380029d6cf27a6e32c0ecec97a11147bf6c7cb1fb6e8b545d93512464fc3f62d5cf44e562092005a63ee4b47a8bb9696bc576ce1c4e8d3b6f685dca99a581c0824174b2f7aa87193be574d88edd026ada34f96fa84f13add2b5bd1b103eec1a7bfa964fa5a3e01ce3483e97b7ce2725022909d29b31f1298d6fb4792d70f8dae933850284d931ebeb266052b8677ca9d5e88b9678fe9d43300f40f1ab1a2aabe67666ecbf4496c0ee6492441f9d681f48674b9466d380ab04562a081e65604623293c1b904"},{"t":"bool","v":false},{"t":"bytes","v":"4944456692befbda85031a4b8b58dc708e490d7d00ea1ac0f32eed5702fea615df22dd5a22631b0ab5fdcf9f5bc5cd37474d09d77e455bc82ec8741d2e39950e21b631018419ac228b3aa24ffb0173cf96f8adbce3145e74d7a25323a9050e9d0691777f43c87b09ec27c02ec90c953a97"},{"t":"bytes","v":"6d5351f3235901002c0ddf273b45d56c0bcb577f8611bf79a8349c2983f30ee6972440085909e588992d802accd106807335f37e71f6eb6921fb810d696ab0625962c8704e73d81396b288d8d4a8ecd2b576296d165c3e274f62f699ce40679b6981c416297284386956dfd72d4bffb5965d9f1a94d1489b56c5ef05a670a64e360321dba8c2d2a63230dce4a6f05366541d62d087ecec84d9012bd5fc7d051dfe32dcc267bc028807304a983750792a325739764ac5da008baec4418da147d727aa6fe9e1c1a36d88861067c319488a6b6bfa4f66e7afad9027b53f58d2bf30ed86c20ee12b395172c7c7460359e8ace7a07f44cbada89c876fe22381b37ad486322b196050"}]},{"t":"list","v":[{"t":"str","v":" 𝄞\na  \nbé\n☕b\\\n  baéb\n\n☕𝄞\"cbé\n\\\\\n\"\nbc  ca\\\n\\ca☕\"aa𝄞\n\\\"☕𝄞𝄞é\"b\\b\n☕cc☕\\é \\\n☕a☕bé\naé 𝄞cb\n☕\\☕é\\aa☕  é\\\"é\"a𝄞  𝄞𝄞\\ bb☕\na☕𝄞\\\"𝄞 b a\\☕bé ☕\"\n \n 𝄞a\\ c𝄞\\ébc\"b𝄞\nc☕☕ cbc \\𝄞𝄞\\ \\b\"\"𝄞é\"𝄞☕b\"𝄞a\n ☕ \" béb\\é\"\" a\\a\nba𝄞c"},{"t":"str","v":"\\\né\n𝄞\n\"☕☕☕\\ééc☕é \nbba 𝄞éb𝄞\"𝄞 a\n☕bécc\\b\"𝄞\n céca𝄞\\☕ \\b\"b\\☕\na \"\\é𝄞𝄞"},{"t":"bytes","v":"07f6406115e269559fa1b2ec28647fab4c2936c003739835d17bc704e2fa872ce2831a13ce0b3e352e2529e71f46e91901428d9cdf4b21b26e452ee751e2129ba953eaa735554d9ef544ff94f6e3c4a061f0365203416cece618bd1ff2fb8f0d6fe1a3612b87899ef255f8379a2b2ca2202a9fb573aeb2d5334f6d5208c61febdc48bc2c9c828abc42b51fb014a847d13a6f51639f01e4133fa8f44e3b347df9af5c31f2e6fabca0575dde2e457823c889961d810bf776d71beeed6160df372fd20abe816609ea72cf6614965284b5356018d19e57149979d70510e20530d905d2a95b7fc9cad2a085a31615ffe1ac4a72c4deeaf18d4fe35cd449d23457f354ee5a8fd72750ba795761e14332093b55305ebea6a0fa713c72246c9244cfbf9517579b4e"},{"t":"list","v":[{"t":"nil"},{"t":"bytes","v":"93c4289084425a630137997953b1b7cd0c1fafc956a28cae230e80731802fe3bee98a4f6de68966090e2a5a4aee9f64bda04773d09"},{"t":"list","v":[{"t":"bytes","v":"a44b4fcb5eac02cc0b5eb569e5ccf9c87484264ea13703bb7d9eba28f152ff30dd211ebf50745a798bc6b114a3438f5274f084b747624d0838349c9ae12d4222b8baa9b4cd5ac72efdf972b9d7c5d624529d8b8ed7d49eb381"},{"t":"bytes","v":"043aa0f840bda88a8a62cfba98ae47263a14019d248d226983aa2211b56b17bab9e91a02c260ff0b649828c1912a1a5a379beeca0a030716870a085f88c4082687de790088326768be42eb3604033ff42ddc3f8d62b8aa57141925956fade14f44277fa54f9af8782cc08361ee2bbdcb2732abad0cbb9ec14c2eec7a9016a49091c119881c228b51918b61a783407fa7069c6608f2111fa8501a64057d1b30a4f7d9918bbe5483ec8103f6e1bc05039c38f622b7f186373a371daebbbc77fef319472899e565a02e0bdb82ef3c649650c8a6532abdb22d9fbf55c211ee41700b74c6223a18712cf18fef5f13dbb49fcc8e70a7df2bcfae99ec77a99acea31b51655b807cc72ff61c717929bb51"},{"t":"bool","v":true}]}]}]}]}
+{"t":"list","v":[{"t":"list","v":[{"t":"list","v":[{"t":"bool","v":false},{"t":"float","v":144.35544538428462},{"t":"float","v":42.673081872139164},{"t":"float","v":6.4574251426687e-98}]},{"t":"float","v":7.009095640702557e+123}]},{"t":"int","v":-7301373123009021271},{"t":"list","v":[{"t":"bytes","v":"396c95f86cea273c9bf08fab05d9"},{"t":"int","v":-2086291298200902302}]}]}
+{"t":"nil"}
+{"t":"nil"}
+{"t":"list","v":[{"t":"int","v":3650406193455826845},{"t":"nil"},{"t":"bytes","v":"23c4907db08f7069231e709ea50e345df170cd03dd7f6a74ed0d76f65e21cd70531485c67c6887ab186ef90a3ee8addfd55da23e071ff4635072cc059b056bdad4d7689480abd0c32d5428a333dea3f4f518565ac0d9741774a2740381f70ede3fd9418e81580a9dfb375b1808da9dd990077e2e44ce55d7e8c0693b816d114fc1e2dc8cd7e7117bf3d80dc3658f765b64ea6fa022b02978e23a274f3a744b6570d518cd7678887e362a8b311616bb51a0c9e476d51a39390d5fd97d8534d1ce9b89abb3033df5ef82fd1cecdf64e04dc781fef23fead2829e2f06b98bd36d06c90ba70d57"}]}
+{"t":"str","v":"béé\"\\aaéc a"}
+{"t":"float","v":9.62331728688141e+215}
+{"chunk":"r2"}
+{"t":"list","v":[{"t":"str","v":"\"☕\nb\\\"a\"é☕☕☕\n\"☕☕☕\\\\ab\na𝄞\ncab\\\"\"b☕\\𝄞𝄞𝄞☕c \"\n\\ \\bbb\nb\n\\\\a\"\\\\ a 𝄞☕\\\né𝄞☕ba\\𝄞\néb\"bb\"é\"é𝄞\"𝄞ébabb\na𝄞\"\"☕\\\nccéab\n\\c\na \\\\\\c𝄞\"c☕a bc☕a"},{"t":"bytes","v":"30c3a2a4fd8f0ad36fb2bd308623f737c8b3b9139441d04c6defc09ddbe09e3c80236146a632150f292669367676f1b9fd4449f2808a534ba7e71a4e22d11ffe58888abf1f076cb09e80e5738f254453780b5bb14c4ae63506fb0ea8e973212fd237d027dd8d5cbbc27218264918edaf5c78a0c543a1c89c502f"},{"t":"bytes","v":"5445a543425dba395619b3f974c36c720ac0ef4c0f398e3cb3fe58bea6f8fcc47cf26315d538dd456fe1ba62c0c5eee59bf4f82dae5beec255e7e7a495db514550fbb9ebc7160b8451bc932b1d6e9f8edde75bcd5a5a8b19ff4c104b62845c2a558c6f0f94e0dced92c10255b9c820e27b5c01bd6e31852cc8cd7bfc1253c30f0927836ec655f26893d517c926a6620d35bb107254daa31d0ef2cc962e5270610efe9cce6e58938923b8a0689a233757188ce334b1ef9f351ce93904fc"},{"t":"point","ts":1892922083,"sensor":22834,"v":8501208686341869614}]}
+{"t":"nil"}
+{"t":"str","v":"\né\\aé\\☕é𝄞c\\bé☕ \\\né\nc \"cé𝄞☕ \\a\"☕ \n☕\"☕☕ a\n\"☕\n𝄞\\é☕\\accbé\\b☕\\☕\"𝄞\\b\"a ☕𝄞\\ \\  \n aa☕\"\"𝄞bc☕é\nc☕a\n é\n\n\"\"𝄞cca☕☕\\ \n\"\"𝄞𝄞é"}
+{"t":"bytes","v":"cc1df72170df841472a6520756c721b14f1770ba0bc8baa8eaecd72018061e8db69dc3bee39d026504c4149c3b5575943779ba2fd5aa3959141ce4d74b46211dcfbb8ad7504f68f8c770d26043a0403521a0a51f08179b39f31dab014be449cfcf1920a05d61a0b824dd3037945e"}
+{"t":"list","v":[]}
+{"t":"bytes","v":"2e5970714f5cf4b57ca8e985e24b96976e90dd9d3866cd82c85f13ba8fd9fb28f02cdd841e74adda6b6ae673be1f7460720a93"}
+{"t":"float","v":7.011858087844102e-222}
+{"chunk":"r3"}
+{"t":"list","v":[{"t":"list","v":[]},{"t":"str","v":"𝄞☕éa\\b\"bb\"☕c ☕\néaa☕b\n \n 𝄞 \n☕éa☕☕écbc\"\n\"\\c\n ☕aé\n☕☕babc\\b é𝄞☕\\ \\☕☕cc\"c\" 𝄞\\ ébé☕\\𝄞bbba\"c\"\" ac\nb☕\n𝄞𝄞 ☕b\"\"\\  \"𝄞𝄞𝄞\"é\\☕a\n\"☕ \"\n"}]}
+{"t":"point","ts":2974616090,"sensor":25202,"v":-8125215885603288142}
+{"t":"list","v":[{"t":"bytes","v":"cba4a7b13332b0f39dc6a2f0d0cb8495bda8dae3b982e5b10fe2d92dd5dbbedb4a2dc81a6b41c4c18ac930650ced4a00f6a2c26cb7b9d13c32e66b864f27a69c5c63c47e2860c180c8a300d40720094b53811442781c7539778620cc6f97d2e6105ea4157d3e7500d57b91290da9281cf4eabc350401df5ef82b3daedfbdb7c287fbcfae4d6975a2919106858b8ace457d646059c01a6758c131c36ba000b71fc3a9c01c5a14771bf1988480fbf5d9d8270c"}]}
+{"t":"bool","v":false}
+{"t":"bytes","v":"2f3ff8a058ff005213377b9c6bed2fa6752d5aaf24a283245ef6d692a5416594a08e94e5d745ff3669484b025ee631cf8dfd5a7a8dd7bab1c0e5c784b6aaf59be6ff27abbe336f286d48a651999a04c2ade795b2ad3e5022f67e90bb8c6f1c9eef4684bd9763fa91963e1e123afc66295810236c2745dbc4ac30b1e4b17add2ea12bfb399be27bd0b46789953b040b779052e7763c7c9aca5e2f57427c3b1c1b28a4222532dfce74dce0a62e114ab220009dc33118527de00de528a3d28e793a96084705bc8e7ee2a2f8bd593ff673aa0d99d02f95ccf2387991bf22fc8ab5fa9d5e51b54c96a5e8f19eccb319ce7c4936972574747c901a2e955ae558dcfab9d5548405e99fe1b4fa6d389e3ea6209fe7eb89912ea12d87ac8f587ec39709417b798a498b994fd3"}
+{"t":"bool","v":false}
+{"t":"float","v":3.725733663478532e+147}
+{"t":"point","ts":4265099673,"sensor":11510,"v":-1919985168176703976}
+{"t":"nil"}
+{"t":"bytes","v":"5ab79e14e7dab07eb52dc38291290fd63558b0a76568e55ce66b3f0dec6c62351ebd4d943672a02bbf71ff37f3d9b2d30c8351bbc2477ef3d525db468f2cbba50deb0b21140742410a383724e0b784099e520befc5448b793c31de7d440c1371fe6ec6c741317fe71b651b6ad76625d6ba2f1f7ebcd1c1707c7863e41249456753a6fce548b119bac2b4eef553f477bc04b6f9c673cf3f440abd3ccb7fc9"}
+{"t":"nil"}
+{"t":"bool","v":false}
+{"t":"bool","v":false}
+{"t":"point","ts":682710538,"sensor":15883,"v":-3858259198565369924}
+{"t":"bytes","v":"9715a7042c06b083f6e0b6c0570e39326f46012b8dbb8375feca49ecfb3ea22ae5285452b36646"}
+{"t":"list","v":[{"t":"list","v":[{"t":"float","v":512.5255925043268}]},{"t":"int","v":-7343953887243303064},{"t":"int","v":-96},{"t":"str","v":"☕𝄞accc\n\\☕\n\"𝄞\"\\abbcc☕  \\a\"\"b\"𝄞bb\nc☕☕\\éac 𝄞ccba éaé\n☕bcécbc\"c bbé\"\"\\\\\n aa☕b𝄞\\\\b☕cc éb\"\nc\na☕é\n☕𝄞\"éb\\\\ééc\\a\"  é\n\"b a cb𝄞\\☕\n\\c\\𝄞\\\"a\"é\n\"☕☕\"𝄞b \n\" b\n\n \nb\\\nb "},{"t":"str","v":"éé\"é\"\n☕b𝄞é𝄞 \\\nb𝄞é𝄞\nab☕céb\"éac☕ 𝄞\néc\\b𝄞𝄞\ncbaa𝄞\né𝄞\\c\\☕c\"éc☕c☕é\n\\\\\né\\𝄞𝄞𝄞\"\\é\n\n 𝄞\nca\n\nbé é  \nb\nbcc"}]}
+{"t":"nil"}
+{"t":"float","v":2.8762315083051817e+240}
+{"t":"bool","v":false}
+{"t":"int","v":-166}
+{"t":"int","v":-38}
+{"t":"point","ts":2255762663,"sensor":44131,"v":-3516294260795665730}
+{"t":"bytes","v":"3aa976f049b97c00d48cc1ac02e260b3915986c2140b4bb55761f08622ad6cc60cbeb1f142ff3d5f209a7808f7100969dea1b2c1ce64e8653eb89ae65442dd040de9db07ffba64fe1d487472723453e4b7efacdd2712b12c66fcaf2e59c8395b3cb498ba4e3d0c6a84286e9204d169c8e22323a1ca2f307e1ddfe78da43d60323cf78502d7aa38cc4945e9a402999fff033a1045340873ca802528ab9b551ab92c8b12c288a17717e939a435ce95efaa68039880a3517db516ce7b96ad83f37de8d9ad4dc5c193b8fc5d54f8eb4fbf1406c1f32181f67b45ee96039b83471505c2807dac69a852099f00193ebbe54abfb5aaa7a9bdc25df6c6315956"}
+{"t":"str","v":"\"\\\"a  \nca\n ☕𝄞c é𝄞écb c\n☕c \\é\"☕écccbé☕b☕b\"𝄞☕𝄞c𝄞é☕é𝄞\n☕bé \n𝄞a\n𝄞\n𝄞𝄞aa\naaé\\ab\\c\\ c  ☕é\n\\c𝄞𝄞abacc𝄞c éb𝄞é \\\"\\écb\\\na \nbb\\ba"}
+{"t":"list","v":[{"t":"float","v":930.722440218027},{"t":"list","v":[{"t":"point","ts":2834739567,"sensor":59284,"v":4024025745371498088},{"t":"int","v":-4109322246151378840},{"t":"str","v":" 𝄞 éa\\\\𝄞a é 𝄞 a☕cééb\"a\n𝄞c𝄞a☕\"bc𝄞𝄞c\\bé b\\☕a𝄞\"☕b☕\"a𝄞b☕☕b☕\\𝄞 a☕éb éaaa \"a\\é\"\n𝄞☕\\☕ 𝄞☕\"𝄞b\"é\"𝄞\\𝄞 "},{"t":"list","v":[]},{"t":"int","v":-182}]},{"t":"list","v":[{"t":"int","v":-6724830676278959147}]},{"t":"list","v":[]}]}
+{"t":"list","v":[{"t":"list","v":[{"t":"bool","v":true}]},{"t":"str","v":"bbabc é☕𝄞\né\"\\𝄞\\ca𝄞\"\"é𝄞 ☕é\"c \n☕b𝄞 a\né𝄞c\n\\☕c☕    𝄞\"ac\n☕\nabc\nbb\"\"\\𝄞cbéb𝄞\\ \\\"c\\b\\ aé\\ ☕𝄞𝄞bébé𝄞\"b caaaé☕☕a\\ \ncéc𝄞\\ éc\n☕a𝄞a☕ c☕ \\é\" \\éabéc\\\"b 𝄞aéaéa𝄞\\☕\\𝄞 \n é ab☕éb\\☕"},{"t":"bool","v":false},{"t":"point","ts":662825550,"sensor":59455,"v":5788700682982291689}]}
+{"t":"list","v":[{"t":"float","v":89.16641991299662},{"t":"bool","v":true},{"t":"bytes","v":"2921e73d0f421e3156d7ef33cbfc12a263395bb8e9a7b70a2535bb8630745d2d5ebaffea33bd5057b754893de5f9e800103eab068341cf395c009e15b77d4a38a22e415b94ecc6fc4ec3ede2d04b69ec6454d258b2995d37ed64df6805a5c6a708fd1f2801dc37bc93b5c0abdc4feb4281b5e7b39524e76c5a64e5c31688a258f2260d84d1cad15a5b3c2e1025fb7169e5f1f3300cdaeaadebb13d02f631a03b8251646fd290276ccd23b91d2a8c2f57b7bca9b0410704c16a11d071fdaa066e633542f9ad88eaf91d3adaa6a3437f11ce6ba6095b81f6668fc64a74cdacd2e3059f78823e35df3e4465e63e8aafca5d129b27a3d7214a3a4c555efec161c5a5b1b26c3b1af0f05ace16"}]}
+{"t":"float","v":-639.3974631488237}
+{"chunk":"r4"}
+{"t":"int","v":-1365815529875822124}
+{"t":"bytes","v":"44f84af39958c65236f73016ba8677e680a2b312631495a9820a75c8455e0c1e148214883d5088c436b03a43b9204a15118f97f17f83e90f0ffb650d40fd9dcd"}
+{"t":"list","v":[{"t":"float","v":1.2597080179950126e-292},{"t":"bytes","v":"9c73905ad279f5d7231f6b7b506c1942bd00d0aa687ad0ee0be2099f7184b99b8279c182c7ba3034be951560bc2cc30288b2b05b822633135628d410715d09c6c7c444ee841d9a037894ddbc10f25edf623286"},{"t":"float","v":-503.0785125933046},{"t":"float","v":9.05104549528425e+134},{"t":"bool","v":true}]}
+{"t":"list","v":[{"t":"nil"},{"t":"str","v":"a\" \n☕\\☕ba\n☕𝄞☕☕☕\nb𝄞 cé\n☕𝄞a\\caba \né \n𝄞b☕\"bc\"ab\"\"𝄞\n𝄞éc☕\"b\"\\𝄞\n\ncbb☕ébc\"\n\"\nc c𝄞\nécc☕\\aébé\\\na\n𝄞☕ \" \""},{"t":"int","v":-1},{"t":"point","ts":1031256263,"sensor":28413,"v":-5155541401635964221},{"t":"point","ts":4137430094,"sensor":54514,"v":6821584674537889120}]}
+{"t":"list","v":[{"t":"int","v":1013693010598955326},{"t":"bool","v":false}]}
+{"t":"list","v":[]}
+{"t":"nil"}
+{"t":"list","v":[{"t":"str","v":"\"☕𝄞a𝄞c𝄞 b☕b \n\"\"𝄞cé𝄞a☕ 𝄞cb☕é\"b𝄞𝄞b\n\"b\né\" a\"b☕ \\\n𝄞☕  bc𝄞\\\\\"𝄞a\nc ☕\"\\c\\\\ 𝄞\\☕☕\nb\\☕\\\\\\\\éaa\\\naaé\\bca𝄞ab𝄞a\"\"aéc☕\\\nba\n𝄞 \"b b b☕☕ \"b é\n\n☕"},{"t":"int","v":-227},{"t":"bool","v":false},{"t":"nil"}]}
+{"t":"bool","v":false}
+{"t":"bytes","v":"6b0fd8d35a339b3342e07a24dc3a4173d1891c3571325cec62b6d267f6389b53d3f51ff857c43ee4d52339b33b375d6be01b7d18e35b5e91f4c8d35da732d751f4abde285e15909f0838160c22a2db7ad498e501a9a82e5185ae4f34b1f40a8f4eb4668b7abf8ea24cf15cb64f946669a5cecb364e50af26016764360b1191493b68f42bc10a43cc6632c4a9f93acf3f6f78f83e7d842c53b62dd5c62d96994d5436222067fb271903bf064238612e482380a2e8db68f78f80e5e40e4e3b7b70e216c1056d57aa5878dfb0ff617a91d00f93bfc91b4e0ae0783337def21ca7d524483172e3ba59010d67de276631bafdfcff71d9271b786d76846b37d1ee110835fbfea0b8438d0a4904f3ddd935e3920ae8754b3d56d008f431825c66ffd2fdb2a00aa502fa0415a5fb06"}
+{"t":"list","v":[{"t":"float","v":17.417310145132138}]}
+{"t":"list","v":[]}
+{"t":"point","ts":2334321100,"sensor":28666,"v":7544776733881635402}
+{"t":"int","v":-7521963194242637291}
+{"t":"bool","v":false}
+{"t":"float","v":-552.1881297158523}
+{"t":"list","v":[{"t":"list","v":[{"t":"float","v":4.5147703799039347e+36},{"t":"list","v":[]},{"t":"str","v":" ab\n\\\"é\"\n☕  a éac\n\\☕𝄞écééb𝄞éb☕ba\nc☕ a\\\"𝄞é𝄞\nc \\b \"\"cé  \\éc\\"}]},{"t":"bool","v":true}]}
+{"t":"str","v":" ☕\\☕☕ a\" é\né𝄞☕cb\"aébcéa \\\\bcc☕ "}
+{"t":"float","v":5.220265656846529e+245}
+{"t":"nil"}
+{"t":"list","v":[{"t":"float","v":153.3559991459224}]}
+{"t":"str","v":"a𝄞\n\n\"☕é☕cba☕\\c𝄞\n \\é\n𝄞\ncc☕\né\"é a\"é\\éc\\c \\cb\"\nb☕b\nbcéé\\𝄞☕b\"\n𝄞☕\"\n\n𝄞c\n  \nc \"c\nb\nbab\"\né\\\"\n\n\né\"é"}
+{"t":"list","v":[{"t":"point","ts":1929155734,"sensor":52260,"v":-467365764003206082},{"t":"int","v":281},{"t":"list","v":[{"t":"bytes","v":"5236ac82ae452424a6b1a3afc7a795aaef1331b35530112e485b47c5a7c6ded2a992d58a694a8b66fff46780065d9b7a9a6927f29cdfbdeaacfa938daff9f856f810905fed6d28dcc5cf446b922607c87737dc5f73d5ec76f2c9b4d36d7be68ca5644be894fc0576354a40973e0b370e2c4e9f0ff3c684bab86d03e4959722158dde5983cfa10eaddb5f8b7f73df0805cd7f424c563460b45bfbb09bfbf350e3e2dde7e49f50659629f80a3be72a97b038b9c811c5c5c75c7879f580f55fb2ebbe3fa123c3177394c7753dcbf1b2219ba45edd5455923dfe37bd2addf41884a44bdf6b6bc0bfba3040013ec7541a"}]}]}
+{"t":"str","v":"\n\na𝄞\"𝄞☕\"\nc𝄞\\é \"\\𝄞\"b\"c\\a\n\"𝄞éb  \\ab \n☕\\éa\n☕\\\n\"é☕\"\\  \\bbac\\\"\\𝄞c𝄞☕☕ ☕\\\n☕\"☕é c☕ b𝄞bbc☕☕a é\\𝄞bb aaa\\𝄞 \\b\n \"\n𝄞ba\" b\"\\aaba\nca\"é\\é\né\\𝄞"}
+{"t":"nil"}
+{"t":"point","ts":3779535067,"sensor":45956,"v":-2713667574519310825}
+{"t":"nil"}
+{"t":"bool","v":true}
+{"t":"list","v":[{"t":"list","v":[{"t":"bool","v":false},{"t":"bytes","v":"ea5516abf1de7d7e215543f94ec21bc6f59d3b67a3be296eedf20011a518e38d869fa34c6488ea9d6e9ccac3a8c17becaf1d2bd1251ce8b744487e0b603c5d7ec2ee116a171e1a0e388d9dbea863313283f4052180c0e2b10f632aabb40a5a7dc3050dabafa254669af887bbdf2bd7d277f34169befaf2a58286990ae328d096e44d5dd3996e77098905c15f958b4121820201309d7ae010fc0b90fdcaa2e4ce1c18ac8dd6436854778e7e"},{"t":"list","v":[]}]},{"t":"nil"},{"t":"bytes","v":"62745d8afd334893b371d67a6f57ea842de8b29a702688f208c48f282e4a31359cf0914449cb1a9a6572f999c8b9465274b051d084a4a53cdf32324447f4ddd233248350f8444efceffbe69a2f0d317b28dc98971aa7caec75212ce0aa2313a61a343ef85b09"},{"t":"point","ts":3068546,"sensor":44578,"v":7770376848370460259}]}
+{"t":"float","v":-729.6713440254694}
+{"t":"nil"}
+{"t":"bytes","v":"37bec2a171f5d29d28d9452c16a9d78f882bde523db6424e9e889524c4a6c930a36467f83f7fd547aa1e0d9ab474f512dbfc7435ae145d17c63a34d89a649602f6c122b6660ce57fbc4450a6b549b8d1c806431faf2ad340"}
+{"t":"nil"}
+{"t":"str","v":"𝄞\"c𝄞\na☕b\\𝄞\na\n\n☕\"𝄞\"\né\" \n\\\\\\éa\\𝄞é☕\"𝄞b☕c\" é\n☕ééc é\n 𝄞\\\\bé\\\\\\é𝄞𝄞☕☕ccabéc𝄞𝄞☕☕☕baébbbbaa𝄞c 𝄞ba☕𝄞c\\a\\ca\"\n\"☕☕\"𝄞 ☕a\\"}
+{"t":"int","v":-8473308288561657555}
+{"t":"float","v":348.05792731443216}
+{"t":"float","v":-249.33118324572433}
+{"t":"point","ts":4102511851,"sensor":5898,"v":6261274227794623651}
+{"t":"bytes","v":"636d73165937e7006d6560d37232769587486caacdcb6b9d7b9238eee2e6fb29d15c589c44223243986e844cfcef2377a1bd5050061c31df55b046b1a9bd0160eaf7693583646468453db0123ac90bfe4280c91f95aeac31a9eb0979d4ac26c296e6612f5821364a53be5534a870f607b147165ac0ababf35be8e91010a327abaece8d69d38fc4f8852860b64f440ad7c96d4da59f09fe34"}
+{"t":"int","v":8487715258680265461}
+{"t":"list","v":[{"t":"bool","v":true},{"t":"float","v":-716.7938208788551},{"t":"point","ts":2600373030,"sensor":39945,"v":-9110043768542267903},{"t":"float","v":258.4108710043247}]}
+{"t":"list","v":[{"t":"int","v":112},{"t":"nil"},{"t":"int","v":72},{"t":"nil"},{"t":"list","v":[{"t":"str","v":"céab☕a\"𝄞c a𝄞𝄞𝄞ccc aé☕a\"\nbb\\é  éc\\\\\nc ☕\nb \\b☕\\c𝄞𝄞\nc☕béa\"\néé\n𝄞é\n𝄞\"\n\n bccéa\"☕é\"\\\"𝄞𝄞𝄞☕bb  \\\"\"\"\"c  b\"𝄞\\céb☕\\\n𝄞bcc𝄞\"\\ccb ☕☕é\n\"éb \\\n𝄞 \\\\c𝄞b𝄞\"a☕☕𝄞☕ éé☕☕\n☕\"ba"},{"t":"int","v":-183},{"t":"bool","v":true},{"t":"float","v":9.069921116327229e-40},{"t":"list","v":[{"t":"int","v":257},{"t":"float","v":2.449891640086851e-48},{"t":"point","ts":1052344063,"sensor":16318,"v":422185856680463463},{"t":"str","v":"\n𝄞a\n\n\"bc𝄞\n☕b\" \"☕c\\\n \\bcc☕ 𝄞 𝄞\n a\nbé☕\\c\n☕\"\\b\\ ébéc☕a\"\n\\ac☕aéc𝄞é"},{"t":"float","v":144.6130995043552}]}]}]}
+{"t":"list","v":[]}

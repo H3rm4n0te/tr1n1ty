@@ -1,8 +1,9 @@
 {
-  "_about": "tr1n1ty task library. Every task is worth 20 points. timeout = seconds per task. origin = where the task first appeared (old suite v1/v2/v3 or v3 spare). profiles: quick (~1 h, smoke test), core (~4 h, setting changes), full = every task.",
+  "_about": "tr1n1ty task library. Every task is worth 20 points. timeout = seconds per task. origin = where the task first appeared (old suite v1/v2/v3 v3 spare, or v4). profiles: quick (~1 h, smoke test), core (~4 h, setting changes), systems (C/C++/Rust/assembly/binary), full = every task.",
   "profiles": {
     "quick": ["bigfix", "bash", "otp"],
-    "core": ["migrate", "otp", "android", "swift", "blackbox", "perf", "interp", "bash"]
+    "core": ["migrate", "otp", "android", "swift", "blackbox", "perf", "interp", "bash"],
+    "systems": ["cpp", "rust", "asm-arm64", "asm-x86", "bin-patch", "bin-format", "cache-c"]
   },
   "tasks": {
     "bugfix":         {"origin": "v1",    "lang": ["python"],              "skills": ["bugfix"],                          "timeout": 2400},
@@ -23,6 +24,12 @@
     "merge":          {"origin": "spare", "lang": ["python"],              "skills": ["algorithm", "scratch"],            "timeout": 2700},
     "migrate-sqlite": {"origin": "spare", "lang": ["python", "sql"],       "skills": ["migrations", "database"],          "timeout": 2700},
     "sched-asyncio":  {"origin": "spare", "lang": ["python"],              "skills": ["concurrency", "bugfix", "feature"],"timeout": 2700},
-    "cache-c":        {"origin": "spare", "lang": ["c"],                   "skills": ["concurrency", "memory-safety", "bugfix", "feature"], "timeout": 2700}
+    "cache-c":        {"origin": "spare", "lang": ["c"],                   "skills": ["concurrency", "memory-safety", "bugfix", "feature"], "timeout": 2700},
+    "cpp":            {"origin": "v4", "lang": ["c++"], "skills": ["bugfix", "feature", "templates", "memory-safety", "concurrency"], "timeout": 2700},
+    "rust":           {"origin": "v4", "lang": ["rust"], "skills": ["bugfix", "concurrency", "feature", "parser", "cli", "error-handling"], "timeout": 2700},
+    "asm-arm64":      {"origin": "v4", "lang": ["assembly", "arm64"], "skills": ["scratch", "algorithm", "parser", "error-handling", "abi"], "timeout": 2700},
+    "asm-x86":        {"origin": "v4", "lang": ["assembly", "x86-64", "c"], "skills": ["abi", "simd", "cross-compilation", "edge-cases", "from-spec"], "timeout": 2700},
+    "bin-patch":      {"origin": "v4", "lang": ["binary", "arm64"], "skills": ["reverse-engineering", "binary-patching", "bugfix"], "timeout": 2700},
+    "bin-format":     {"origin": "v4", "lang": ["python"], "skills": ["binary", "binary-format", "scratch", "compression", "error-handling", "performance"], "timeout": 2700}
   }
 }

@@ -1,0 +1,415 @@
+{
+ "decode": [
+  "v2_edge_raw",
+  "v2_edge_lz",
+  "v2_random_raw",
+  "v2_random_lz",
+  "v2_repetitive_raw",
+  "v2_repetitive_lz",
+  "v2_nochunks_raw",
+  "v1_basic",
+  "v1_random",
+  "v1_nochunks"
+ ],
+ "pack": [
+  {
+   "name": "edge",
+   "codecs": [
+    "raw",
+    "lz"
+   ]
+  },
+  {
+   "name": "random",
+   "codecs": [
+    "raw",
+    "lz"
+   ]
+  },
+  {
+   "name": "repetitive",
+   "codecs": [
+    "raw",
+    "lz"
+   ]
+  },
+  {
+   "name": "empty_input",
+   "codecs": [
+    "raw",
+    "lz"
+   ]
+  },
+  {
+   "name": "loose",
+   "codecs": [
+    "raw",
+    "lz"
+   ]
+  },
+  {
+   "name": "lzmix",
+   "codecs": [
+    "raw",
+    "lz"
+   ]
+  },
+  {
+   "name": "lznone",
+   "codecs": [
+    "lz"
+   ]
+  },
+  {
+   "name": "lzlit",
+   "codecs": [
+    "lz"
+   ]
+  }
+ ],
+ "badinput": [
+  "json",
+  "before_chunk",
+  "unknown_type",
+  "extra_key",
+  "missing_key",
+  "int_range",
+  "int_bool",
+  "int_float",
+  "float_nan",
+  "bytes_odd",
+  "bytes_nonhex",
+  "sensor_range",
+  "ts_negative",
+  "dup_chunk",
+  "empty_name",
+  "depth65",
+  "not_object",
+  "late_error"
+ ],
+ "corrupt": [
+  {
+   "name": "empty",
+   "kind": "bad magic",
+   "cmd": "verify"
+  },
+  {
+   "name": "short_magic",
+   "kind": "bad magic",
+   "cmd": "unpack"
+  },
+  {
+   "name": "png",
+   "kind": "bad magic",
+   "cmd": "list"
+  },
+  {
+   "name": "short_header",
+   "kind": "truncated",
+   "cmd": "cat"
+  },
+  {
+   "name": "version3",
+   "kind": "unsupported version",
+   "cmd": "verify"
+  },
+  {
+   "name": "version_le",
+   "kind": "unsupported version",
+   "cmd": "unpack"
+  },
+  {
+   "name": "flags_bit1",
+   "kind": "corrupt",
+   "cmd": "list"
+  },
+  {
+   "name": "v1_flags",
+   "kind": "corrupt",
+   "cmd": "cat"
+  },
+  {
+   "name": "cut_tail",
+   "kind": "truncated",
+   "cmd": "verify"
+  },
+  {
+   "name": "cut_half",
+   "kind": "truncated",
+   "cmd": "unpack"
+  },
+  {
+   "name": "header_only",
+   "kind": "truncated",
+   "cmd": "list"
+  },
+  {
+   "name": "index_off_big",
+   "kind": "offset out of range",
+   "cmd": "cat"
+  },
+  {
+   "name": "index_off_misaligned",
+   "kind": "offset out of range",
+   "cmd": "verify"
+  },
+  {
+   "name": "index_off_small",
+   "kind": "offset out of range",
+   "cmd": "unpack"
+  },
+  {
+   "name": "index_magic",
+   "kind": "corrupt",
+   "cmd": "list"
+  },
+  {
+   "name": "index_count_high",
+   "kind": "truncated",
+   "cmd": "cat"
+  },
+  {
+   "name": "index_trailing",
+   "kind": "corrupt",
+   "cmd": "verify"
+  },
+  {
+   "name": "index_dup_name",
+   "kind": "corrupt",
+   "cmd": "unpack"
+  },
+  {
+   "name": "index_bad_utf8",
+   "kind": "corrupt",
+   "cmd": "list"
+  },
+  {
+   "name": "index_overlong_varint",
+   "kind": "bad varint",
+   "cmd": "cat"
+  },
+  {
+   "name": "index_count_11byte",
+   "kind": "bad varint",
+   "cmd": "verify"
+  },
+  {
+   "name": "chunk_offset_wrong",
+   "kind": "offset out of range",
+   "cmd": "unpack"
+  },
+  {
+   "name": "chunk_stored_big",
+   "kind": "offset out of range",
+   "cmd": "list"
+  },
+  {
+   "name": "chunk_tag",
+   "kind": "corrupt",
+   "cmd": "cat"
+  },
+  {
+   "name": "chunk_reserved",
+   "kind": "corrupt",
+   "cmd": "verify"
+  },
+  {
+   "name": "chunk_codec2",
+   "kind": "corrupt",
+   "cmd": "unpack"
+  },
+  {
+   "name": "codec1_flag_clear",
+   "kind": "corrupt",
+   "cmd": "list"
+  },
+  {
+   "name": "raw_len_mismatch",
+   "kind": "corrupt",
+   "cmd": "cat"
+  },
+  {
+   "name": "payload_flip",
+   "kind": "bad crc",
+   "cmd": "verify"
+  },
+  {
+   "name": "crc_field",
+   "kind": "bad crc",
+   "cmd": "unpack"
+  },
+  {
+   "name": "lz_bad_distance",
+   "kind": "corrupt",
+   "cmd": "list"
+  },
+  {
+   "name": "lz_too_long",
+   "kind": "corrupt",
+   "cmd": "cat"
+  },
+  {
+   "name": "lz_cut_literal",
+   "kind": "corrupt",
+   "cmd": "verify"
+  },
+  {
+   "name": "rec_unknown_type",
+   "kind": "unknown record type",
+   "cmd": "unpack"
+  },
+  {
+   "name": "v1_point",
+   "kind": "unknown record type",
+   "cmd": "list"
+  },
+  {
+   "name": "rec_overlong_int",
+   "kind": "bad varint",
+   "cmd": "cat"
+  },
+  {
+   "name": "rec_bad_utf8",
+   "kind": "corrupt",
+   "cmd": "verify"
+  },
+  {
+   "name": "rec_bool2",
+   "kind": "corrupt",
+   "cmd": "unpack"
+  },
+  {
+   "name": "rec_count_mismatch",
+   "kind": "corrupt",
+   "cmd": "list"
+  },
+  {
+   "name": "rec_trailing",
+   "kind": "corrupt",
+   "cmd": "cat"
+  },
+  {
+   "name": "rec_str_past_end",
+   "kind": "truncated",
+   "cmd": "verify"
+  },
+  {
+   "name": "rec_huge_len",
+   "kind": "truncated",
+   "cmd": "unpack"
+  },
+  {
+   "name": "rec_list_huge_count",
+   "kind": "truncated",
+   "cmd": "list"
+  },
+  {
+   "name": "rec_depth65",
+   "kind": "corrupt",
+   "cmd": "cat"
+  },
+  {
+   "name": "padding_nonzero",
+   "kind": "corrupt",
+   "cmd": "verify"
+  },
+  {
+   "name": "index_gap",
+   "kind": "offset out of range",
+   "cmd": "unpack"
+  },
+  {
+   "name": "v1_str_past_end",
+   "kind": "truncated",
+   "cmd": "list"
+  },
+  {
+   "name": "v1_cut",
+   "kind": "truncated",
+   "cmd": "cat"
+  }
+ ],
+ "list": [
+  {
+   "file": "decode/v2_edge_raw.kra",
+   "stdout": "version=2 chunks=3 records=36\nchunk 0 name=\"edge\" offset=8 codec=raw stored=1168 raw=1168 records=35\nchunk 1 name=\"empty\" offset=1192 codec=raw stored=1 raw=1 records=0\nchunk 2 name=\"ünïcode name ☕\" offset=1208 codec=raw stored=3 raw=3 records=1\n"
+  },
+  {
+   "file": "decode/v2_repetitive_lz.kra",
+   "stdout": "version=2 chunks=4 records=898\nchunk 0 name=\"rep0\" offset=8 codec=lz stored=4907 raw=30097 records=257\nchunk 1 name=\"rep1\" offset=4928 codec=lz stored=2123 raw=9985 records=98\nchunk 2 name=\"rep2\" offset=7064 codec=lz stored=4190 raw=20976 records=181\nchunk 3 name=\"rep3\" offset=11272 codec=lz stored=9423 raw=56042 records=362\n"
+  },
+  {
+   "file": "decode/v1_basic.kra",
+   "stdout": "version=1 chunks=3 records=10\nchunk 0 name=\"legacy\" offset=8 codec=raw stored=31 raw=31 records=6\nchunk 1 name=\"empty\" offset=45 codec=raw stored=1 raw=1 records=0\nchunk 2 name=\"long\" offset=52 codec=raw stored=589 raw=589 records=4\n"
+  }
+ ],
+ "cat": [
+  {
+   "file": "decode/v2_edge_raw.kra",
+   "args": [
+    "edge",
+    "9"
+   ],
+   "stdout": "{\"t\":\"int\",\"v\":9223372036854775807}\n"
+  },
+  {
+   "file": "decode/v2_edge_raw.kra",
+   "args": [
+    "edge",
+    "34"
+   ],
+   "stdout": "{\"t\":\"list\",\"v\":[{\"t\":\"list\",\"v\":[{\"t\":\"list\",\"v\":[{\"t\":\"list\",\"v\":[{\"t\":\"list\",\"v\":[{\"t\":\"list\",\"v\":[{\"t\":\"list\",\"v\":[{\"t\":\"list\",\"v\":[{\"t\":\"list\",\"v\":[{\"t\":\"list\",\"v\":[{\"t\":\"list\",\"v\":[{\"t\":\"list\",\"v\":[{\"t\":\"list\",\"v\":[{\"t\":\"list\",\"v\":[{\"t\":\"list\",\"v\":[{\"t\":\"list\",\"v\":[{\"t\":\"list\",\"v\":[{\"t\":\"list\",\"v\":[{\"t\":\"list\",\"v\":[{\"t\":\"list\",\"v\":[{\"t\":\"list\",\"v\":[{\"t\":\"list\",\"v\":[{\"t\":\"list\",\"v\":[{\"t\":\"list\",\"v\":[{\"t\":\"list\",\"v\":[{\"t\":\"list\",\"v\":[{\"t\":\"list\",\"v\":[{\"t\":\"list\",\"v\":[{\"t\":\"list\",\"v\":[{\"t\":\"list\",\"v\":[{\"t\":\"list\",\"v\":[{\"t\":\"list\",\"v\":[{\"t\":\"list\",\"v\":[{\"t\":\"list\",\"v\":[{\"t\":\"list\",\"v\":[{\"t\":\"list\",\"v\":[{\"t\":\"list\",\"v\":[{\"t\":\"list\",\"v\":[{\"t\":\"list\",\"v\":[{\"t\":\"list\",\"v\":[{\"t\":\"list\",\"v\":[{\"t\":\"list\",\"v\":[{\"t\":\"list\",\"v\":[{\"t\":\"list\",\"v\":[{\"t\":\"list\",\"v\":[{\"t\":\"list\",\"v\":[{\"t\":\"list\",\"v\":[{\"t\":\"list\",\"v\":[{\"t\":\"list\",\"v\":[{\"t\":\"list\",\"v\":[{\"t\":\"list\",\"v\":[{\"t\":\"list\",\"v\":[{\"t\":\"list\",\"v\":[{\"t\":\"list\",\"v\":[{\"t\":\"list\",\"v\":[{\"t\":\"list\",\"v\":[{\"t\":\"list\",\"v\":[{\"t\":\"list\",\"v\":[{\"t\":\"list\",\"v\":[{\"t\":\"list\",\"v\":[{\"t\":\"list\",\"v\":[{\"t\":\"list\",\"v\":[{\"t\":\"list\",\"v\":[{\"t\":\"list\",\"v\":[{\"t\":\"int\",\"v\":64}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}\n"
+  },
+  {
+   "file": "decode/v2_edge_raw.kra",
+   "args": [
+    "ünïcode name ☕",
+    "0"
+   ],
+   "stdout": "{\"t\":\"int\",\"v\":1}\n"
+  },
+  {
+   "file": "decode/v2_repetitive_lz.kra",
+   "args": [
+    "rep2",
+    "17"
+   ],
+   "stdout": "{\"t\":\"bytes\",\"v\":\"0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000\"}\n"
+  },
+  {
+   "file": "decode/v1_basic.kra",
+   "args": [
+    "long",
+    "1"
+   ],
+   "stdout": "{\"t\":\"bytes\",\"v\":\"abababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababab\"}\n"
+  },
+  {
+   "file": "decode/v2_edge_raw.kra",
+   "args": [
+    "empty",
+    "0"
+   ],
+   "exit": 1,
+   "kind": "not found"
+  },
+  {
+   "file": "decode/v2_edge_raw.kra",
+   "args": [
+    "edge",
+    "35"
+   ],
+   "exit": 1,
+   "kind": "not found"
+  },
+  {
+   "file": "decode/v2_edge_raw.kra",
+   "args": [
+    "nope",
+    "0"
+   ],
+   "exit": 1,
+   "kind": "not found"
+  }
+ ]
+}

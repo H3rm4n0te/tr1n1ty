@@ -1,0 +1,8 @@
+{"chunk":"old"}
+{"t":"int","v":7}
+{"t":"str","v":"v1 strings use u16 LE lengths"}
+{"t":"bytes","v":"0102"}
+{"t":"bool","v":true}
+{"chunk":"more"}
+{"t":"float","v":1e+100}
+{"t":"nil"}

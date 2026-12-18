@@ -1,0 +1,15 @@
+{
+ "big_seed": 424242,
+ "lz_seed": 9090,
+ "lz_records": 200000,
+ "cat_args": [
+  "part-00321",
+  "4321"
+ ],
+ "big_jsonl_sha": "a3f22f0073689c457a8c6d160140f293b122682e322e92087a57414d33bc2f73",
+ "big_kra_sha": "748aab0033cc2920c8954b18506cdf57c954cc913b0566f85595d3d5e418347e",
+ "lz_kra_sha": "10ba60f8c86d0d5f8b95da766d2f06d382825f58301175a3c8f11e37151ca864",
+ "list_stdout_sha": "5c7629992f833e5e58d1aec35ad76a22277b242e187ab4d4d84bfad9bd860163",
+ "verify_stdout": "OK version=2 chunks=600 records=3000000\n",
+ "cat_stdout": "{\"t\":\"float\",\"v\":-667803.0}\n"
+}

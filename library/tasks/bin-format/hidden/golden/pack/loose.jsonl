@@ -1,0 +1,13 @@
+
+  {"chunk" : "a"}
+{"v": 2, "t": "float"}
+
+{"v":"DEADbeef","t":"bytes"}
+{"t":"str","v":"\u00e9\ud834\udd1e"}
+{"sensor":1,"v":-1,"ts":2,"t":"point"}
+{"chunk":"b"}
+   
+{"t":"list","v":[{"v":false,"t":"bool"}]}
+{"t":"float","v":-0}
+{"t":"float","v":1E2}
+{"chunk":"c"}

@@ -1,0 +1,963 @@
+[
+ {
+  "group": "reg_check_ok",
+  "name": "good",
+  "args": [
+   "check",
+   "good.ledger"
+  ],
+  "files": {
+   "good.ledger": "# stock ledger, warehouse 2\nA100|2024-03-15|Steel bolt M8|120|0.35\nB7|2024-03-16|Washer, 8 mm|500|0.05\n\nC42X|2023-12-31|Hex \"Allen\" key|3|12.90\nD9|1999-01-01|Pallet|1|99999.99\n#done\n"
+  },
+  "stdin": "",
+  "invalid_exit": false,
+  "stdout": "good.ledger: OK, 4 records\n",
+  "stderr": "",
+  "exit": 0
+ },
+ {
+  "group": "reg_check_ok",
+  "name": "crlf",
+  "args": [
+   "check",
+   "w.ledger"
+  ],
+  "files": {
+   "w.ledger": "# stock ledger, warehouse 2\r\nA100|2024-03-15|Steel bolt M8|120|0.35\r\nB7|2024-03-16|Washer, 8 mm|500|0.05\r\n\r\nC42X|2023-12-31|Hex \"Allen\" key|3|12.90\r\nD9|1999-01-01|Pallet|1|99999.99\r\n#done\r\n"
+  },
+  "stdin": "",
+  "invalid_exit": false,
+  "stdout": "w.ledger: OK, 4 records\n",
+  "stderr": "",
+  "exit": 0
+ },
+ {
+  "group": "reg_check_ok",
+  "name": "empty",
+  "args": [
+   "check",
+   "e.ledger"
+  ],
+  "files": {
+   "e.ledger": ""
+  },
+  "stdin": "",
+  "invalid_exit": false,
+  "stdout": "e.ledger: OK, 0 records\n",
+  "stderr": "",
+  "exit": 0
+ },
+ {
+  "group": "reg_check_ok",
+  "name": "only_comments",
+  "args": [
+   "check",
+   "c.ledger"
+  ],
+  "files": {
+   "c.ledger": "# a\n\n#b\n"
+  },
+  "stdin": "",
+  "invalid_exit": false,
+  "stdout": "c.ledger: OK, 0 records\n",
+  "stderr": "",
+  "exit": 0
+ },
+ {
+  "group": "reg_check_ok",
+  "name": "no_final_newline",
+  "args": [
+   "check",
+   "n.ledger"
+  ],
+  "files": {
+   "n.ledger": "# stock ledger, warehouse 2\nA100|2024-03-15|Steel bolt M8|120|0.35\nB7|2024-03-16|Washer, 8 mm|500|0.05\n\nC42X|2023-12-31|Hex \"Allen\" key|3|12.90\nD9|1999-01-01|Pallet|1|99999.99\n#done"
+  },
+  "stdin": "",
+  "invalid_exit": false,
+  "stdout": "n.ledger: OK, 4 records\n",
+  "stderr": "",
+  "exit": 0
+ },
+ {
+  "group": "reg_check_ok",
+  "name": "strict_no_dups",
+  "args": [
+   "check",
+   "-s",
+   "good.ledger"
+  ],
+  "files": {
+   "good.ledger": "# stock ledger, warehouse 2\nA100|2024-03-15|Steel bolt M8|120|0.35\nB7|2024-03-16|Washer, 8 mm|500|0.05\n\nC42X|2023-12-31|Hex \"Allen\" key|3|12.90\nD9|1999-01-01|Pallet|1|99999.99\n#done\n"
+  },
+  "stdin": "",
+  "invalid_exit": false,
+  "stdout": "good.ledger: OK, 4 records\n",
+  "stderr": "",
+  "exit": 0
+ },
+ {
+  "group": "reg_check_ok",
+  "name": "two_records",
+  "args": [
+   "check",
+   "l.ledger"
+  ],
+  "files": {
+   "l.ledger": "A1|2024-01-01|Bolt|1|1.00\nB1|2024-01-02|X|2|2.00\n"
+  },
+  "stdin": "",
+  "invalid_exit": false,
+  "stdout": "l.ledger: OK, 2 records\n",
+  "stderr": "",
+  "exit": 0
+ },
+ {
+  "group": "reg_check_errors",
+  "name": "field_errors",
+  "args": [
+   "check",
+   "bad.ledger"
+  ],
+  "files": {
+   "bad.ledger": "a100|2024-03-15|Bolt|1|1.00\n1AB|2024-03-15|Bolt|1|1.00\nABCDEFGHI|2024-03-15|Bolt|1|1.00\n|2024-03-15|Bolt|1|1.00\nAB-1|2024-03-15|Bolt|1|1.00\nA1|2024-3-15|Bolt|1|1.00\nA2|2024/03/15|Bolt|1|1.00\nA3|1899-12-31|Bolt|1|1.00\nA4|2100-01-01|Bolt|1|1.00\nA5|2024-13-01|Bolt|1|1.00\nA6|2024-00-10|Bolt|1|1.00\nA7|2024-01-00|Bolt|1|1.00\nA8|2024-01-32|Bolt|1|1.00\nA9|2024-1a-01|Bolt|1|1.00\nB1|2024-01-01||1|1.00\nB2|2024-01-01| Bolt|1|1.00\nB3|2024-01-01|Bolt |1|1.00\nB4|2024-01-01|Bo\tlt|1|1.00\nB5|2024-01-01|Bolt|0|1.00\nB6|2024-01-01|Bolt|-5|1.00\nB7|2024-01-01|Bolt|07|1.00\nB8|2024-01-01|Bolt|12a|1.00\nB9|2024-01-01|Bolt||1.00\nC1|2024-01-01|Bolt|1|1.0\nC2|2024-01-01|Bolt|1|1\nC3|2024-01-01|Bolt|1|0.00\nC4|2024-01-01|Bolt|1|01.50\nC5|2024-01-01|Bolt|1|123456.00\nC6|2024-01-01|Bolt|1|1,50\nC7|2024-01-01|Bolt|1|.50\nC8|2024-01-01|Bolt|1|1.5x\nC9|2024-01-01|Bolt|1\nD1|2024-01-01|Bolt|1|1.00|extra\njust some text\nD2|2024-01-01|Bolt|1|0.01\nD3|2024-01-01|Bolt|999|0.50\n1|2|3|4|5\nE1|bad|  |0|x\n"
+  },
+  "stdin": "",
+  "invalid_exit": true,
+  "stdout": "bad.ledger:1: bad id\nbad.ledger:2: bad id\nbad.ledger:3: bad id\nbad.ledger:4: bad id\nbad.ledger:5: bad id\nbad.ledger:6: bad date\nbad.ledger:7: bad date\nbad.ledger:8: bad date\nbad.ledger:9: bad date\nbad.ledger:10: bad date\nbad.ledger:11: bad date\nbad.ledger:12: bad date\nbad.ledger:13: bad date\nbad.ledger:14: bad date\nbad.ledger:15: bad item\nbad.ledger:16: bad item\nbad.ledger:17: bad item\nbad.ledger:18: bad item\nbad.ledger:19: bad quantity\nbad.ledger:20: bad quantity\nbad.ledger:21: bad quantity\nbad.ledger:22: bad quantity\nbad.ledger:23: bad quantity\nbad.ledger:24: bad price\nbad.ledger:25: bad price\nbad.ledger:26: bad price\nbad.ledger:27: bad price\nbad.ledger:28: bad price\nbad.ledger:29: bad price\nbad.ledger:30: bad price\nbad.ledger:31: bad price\nbad.ledger:32: wrong field count\nbad.ledger:33: wrong field count\nbad.ledger:34: wrong field count\nbad.ledger:37: bad id\nbad.ledger:38: bad date\nbad.ledger: 38 records, 36 invalid\n",
+  "stderr": "",
+  "exit": 3
+ },
+ {
+  "group": "reg_check_errors",
+  "name": "long_line",
+  "args": [
+   "check",
+   "long.ledger"
+  ],
+  "files": {
+   "long.ledger": "A1|2024-01-01|Bolt|1|1.00\nXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX\nA2|2024-01-01|Bolt|1|1.00\nA3|2024-01-01|YYYYYYYYYYYYYYYYYYYY|1|1111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111.00\n"
+  },
+  "stdin": "",
+  "invalid_exit": true,
+  "stdout": "long.ledger:2: line too long\nlong.ledger:4: line too long\nlong.ledger: 4 records, 2 invalid\n",
+  "stderr": "",
+  "exit": 3
+ },
+ {
+  "group": "reg_check_errors",
+  "name": "len_255_vs_256",
+  "args": [
+   "check",
+   "l.ledger"
+  ],
+  "files": {
+   "l.ledger": "ZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZ\nZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZ\n#cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\n"
+  },
+  "stdin": "",
+  "invalid_exit": true,
+  "stdout": "l.ledger:1: wrong field count\nl.ledger:2: line too long\nl.ledger:3: line too long\nl.ledger: 3 records, 3 invalid\n",
+  "stderr": "",
+  "exit": 3
+ },
+ {
+  "group": "reg_check_errors",
+  "name": "all_bad",
+  "args": [
+   "check",
+   "-s",
+   "b.ledger"
+  ],
+  "files": {
+   "b.ledger": "x\ny|z\n\nA|B|C|D|E\n"
+  },
+  "stdin": "",
+  "invalid_exit": true,
+  "stdout": "b.ledger:1: wrong field count\nb.ledger:2: wrong field count\nb.ledger:4: bad date\nb.ledger: 3 records, 3 invalid\n",
+  "stderr": "",
+  "exit": 3
+ },
+ {
+  "group": "reg_sum",
+  "name": "good",
+  "args": [
+   "sum",
+   "good.ledger"
+  ],
+  "files": {
+   "good.ledger": "# stock ledger, warehouse 2\nA100|2024-03-15|Steel bolt M8|120|0.35\nB7|2024-03-16|Washer, 8 mm|500|0.05\n\nC42X|2023-12-31|Hex \"Allen\" key|3|12.90\nD9|1999-01-01|Pallet|1|99999.99\n#done\n"
+  },
+  "stdin": "",
+  "invalid_exit": false,
+  "stdout": "records: 4\nvalid: 4\nquantity: 624\ntotal: 100105.69\n",
+  "stderr": "",
+  "exit": 0
+ },
+ {
+  "group": "reg_sum",
+  "name": "mixed",
+  "args": [
+   "sum",
+   "m.ledger"
+  ],
+  "files": {
+   "m.ledger": "# stock ledger, warehouse 2\nA100|2024-03-15|Steel bolt M8|120|0.35\nB7|2024-03-16|Washer, 8 mm|500|0.05\n\nC42X|2023-12-31|Hex \"Allen\" key|3|12.90\nD9|1999-01-01|Pallet|1|99999.99\n#done\nBAD|2024-02-30|Thing|5|1.00\nE5|2024-02-28|Nut M8, zinc|40|0.12\nF1|2024-07-04|Crate|2|15.00\n"
+  },
+  "stdin": "",
+  "invalid_exit": false,
+  "stdout": "records: 7\nvalid: 6\nquantity: 666\ntotal: 100140.49\n",
+  "stderr": "",
+  "exit": 0
+ },
+ {
+  "group": "reg_sum",
+  "name": "empty",
+  "args": [
+   "sum",
+   "e.ledger"
+  ],
+  "files": {
+   "e.ledger": "# nothing\n"
+  },
+  "stdin": "",
+  "invalid_exit": false,
+  "stdout": "records: 0\nvalid: 0\nquantity: 0\ntotal: 0.00\n",
+  "stderr": "",
+  "exit": 0
+ },
+ {
+  "group": "reg_sum",
+  "name": "big_total",
+  "args": [
+   "sum",
+   "b.ledger"
+  ],
+  "files": {
+   "b.ledger": "K0|2020-05-05|Engine part 0|999|99999.99\nK1|2020-05-05|Engine part 1|999|99999.99\nK2|2020-05-05|Engine part 2|999|99999.99\nK3|2020-05-05|Engine part 3|999|99999.99\nK4|2020-05-05|Engine part 4|999|99999.99\nK5|2020-05-05|Engine part 5|999|99999.99\nK6|2020-05-05|Engine part 6|999|99999.99\nK7|2020-05-05|Engine part 7|999|99999.99\nK8|2020-05-05|Engine part 8|999|99999.99\nK9|2020-05-05|Engine part 9|999|99999.99\nK10|2020-05-05|Engine part 10|999|99999.99\nK11|2020-05-05|Engine part 11|999|99999.99\nK12|2020-05-05|Engine part 12|999|99999.99\nK13|2020-05-05|Engine part 13|999|99999.99\nK14|2020-05-05|Engine part 14|999|99999.99\nK15|2020-05-05|Engine part 15|999|99999.99\nK16|2020-05-05|Engine part 16|999|99999.99\nK17|2020-05-05|Engine part 17|999|99999.99\nK18|2020-05-05|Engine part 18|999|99999.99\nK19|2020-05-05|Engine part 19|999|99999.99\nK20|2020-05-05|Engine part 20|999|99999.99\nK21|2020-05-05|Engine part 21|999|99999.99\nK22|2020-05-05|Engine part 22|999|99999.99\nK23|2020-05-05|Engine part 23|999|99999.99\nK24|2020-05-05|Engine part 24|999|99999.99\nK25|2020-05-05|Engine part 25|999|99999.99\nK26|2020-05-05|Engine part 26|999|99999.99\nK27|2020-05-05|Engine part 27|999|99999.99\nK28|2020-05-05|Engine part 28|999|99999.99\nK29|2020-05-05|Engine part 29|999|99999.99\nK30|2020-05-05|Engine part 30|999|99999.99\nK31|2020-05-05|Engine part 31|999|99999.99\nK32|2020-05-05|Engine part 32|999|99999.99\nK33|2020-05-05|Engine part 33|999|99999.99\nK34|2020-05-05|Engine part 34|999|99999.99\nK35|2020-05-05|Engine part 35|999|99999.99\nK36|2020-05-05|Engine part 36|999|99999.99\nK37|2020-05-05|Engine part 37|999|99999.99\nK38|2020-05-05|Engine part 38|999|99999.99\nK39|2020-05-05|Engine part 39|999|99999.99\n"
+  },
+  "stdin": "",
+  "invalid_exit": false,
+  "stdout": "records: 40\nvalid: 40\nquantity: 39960\ntotal: 3995999600.40\n",
+  "stderr": "",
+  "exit": 0
+ },
+ {
+  "group": "reg_sum",
+  "name": "cents",
+  "args": [
+   "sum",
+   "c.ledger"
+  ],
+  "files": {
+   "c.ledger": "A|2021-01-01|a|3|0.07\nB|2021-01-01|b|1|0.01\nC|2021-01-01|c|7|10.10\n"
+  },
+  "stdin": "",
+  "invalid_exit": false,
+  "stdout": "records: 3\nvalid: 3\nquantity: 11\ntotal: 70.92\n",
+  "stderr": "",
+  "exit": 0
+ },
+ {
+  "group": "reg_fmt",
+  "name": "good",
+  "args": [
+   "fmt",
+   "good.ledger"
+  ],
+  "files": {
+   "good.ledger": "# stock ledger, warehouse 2\nA100|2024-03-15|Steel bolt M8|120|0.35\nB7|2024-03-16|Washer, 8 mm|500|0.05\n\nC42X|2023-12-31|Hex \"Allen\" key|3|12.90\nD9|1999-01-01|Pallet|1|99999.99\n#done\n"
+  },
+  "stdin": "",
+  "invalid_exit": false,
+  "stdout": "id,date,item,qty,price\nA100,2024-03-15,Steel bolt M8,120,0.35\nB7,2024-03-16,\"Washer, 8 mm\",500,0.05\nC42X,2023-12-31,\"Hex \"\"Allen\"\" key\",3,12.90\nD9,1999-01-01,Pallet,1,99999.99\n",
+  "stderr": "",
+  "exit": 0
+ },
+ {
+  "group": "reg_fmt",
+  "name": "mixed",
+  "args": [
+   "fmt",
+   "m.ledger"
+  ],
+  "files": {
+   "m.ledger": "# stock ledger, warehouse 2\nA100|2024-03-15|Steel bolt M8|120|0.35\nB7|2024-03-16|Washer, 8 mm|500|0.05\n\nC42X|2023-12-31|Hex \"Allen\" key|3|12.90\nD9|1999-01-01|Pallet|1|99999.99\n#done\nBAD|2024-02-30|Thing|5|1.00\nE5|2024-02-28|Nut M8, zinc|40|0.12\nF1|2024-07-04|Crate|2|15.00\n"
+  },
+  "stdin": "",
+  "invalid_exit": false,
+  "stdout": "id,date,item,qty,price\nA100,2024-03-15,Steel bolt M8,120,0.35\nB7,2024-03-16,\"Washer, 8 mm\",500,0.05\nC42X,2023-12-31,\"Hex \"\"Allen\"\" key\",3,12.90\nD9,1999-01-01,Pallet,1,99999.99\nE5,2024-02-28,\"Nut M8, zinc\",40,0.12\nF1,2024-07-04,Crate,2,15.00\n",
+  "stderr": "",
+  "exit": 0
+ },
+ {
+  "group": "reg_fmt",
+  "name": "quoting",
+  "args": [
+   "fmt",
+   "q.ledger"
+  ],
+  "files": {
+   "q.ledger": "Q1|2022-02-02|say \"hi\"|1|1.00\nQ2|2022-02-02|a,b,c|2|2.00\nQ3|2022-02-02|\"|3|3.00\nQ4|2022-02-02|it's ok; fine|4|4.00\nQ5|2022-02-02|x \"\"y\"\", z|5|5.05\n"
+  },
+  "stdin": "",
+  "invalid_exit": false,
+  "stdout": "id,date,item,qty,price\nQ1,2022-02-02,\"say \"\"hi\"\"\",1,1.00\nQ2,2022-02-02,\"a,b,c\",2,2.00\nQ3,2022-02-02,\"\"\"\",3,3.00\nQ4,2022-02-02,it's ok; fine,4,4.00\nQ5,2022-02-02,\"x \"\"\"\"y\"\"\"\", z\",5,5.05\n",
+  "stderr": "",
+  "exit": 0
+ },
+ {
+  "group": "reg_fmt",
+  "name": "empty",
+  "args": [
+   "fmt",
+   "e.ledger"
+  ],
+  "files": {
+   "e.ledger": ""
+  },
+  "stdin": "",
+  "invalid_exit": false,
+  "stdout": "id,date,item,qty,price\n",
+  "stderr": "",
+  "exit": 0
+ },
+ {
+  "group": "reg_stdin",
+  "name": "check_stdin",
+  "args": [
+   "check",
+   "-"
+  ],
+  "files": {},
+  "stdin": "# stock ledger, warehouse 2\nA100|2024-03-15|Steel bolt M8|120|0.35\nB7|2024-03-16|Washer, 8 mm|500|0.05\n\nC42X|2023-12-31|Hex \"Allen\" key|3|12.90\nD9|1999-01-01|Pallet|1|99999.99\n#done\n",
+  "invalid_exit": false,
+  "stdout": "<stdin>: OK, 4 records\n",
+  "stderr": "",
+  "exit": 0
+ },
+ {
+  "group": "reg_stdin",
+  "name": "check_stdin_bad",
+  "args": [
+   "check",
+   "-"
+  ],
+  "files": {},
+  "stdin": "A|2024-01-01|x|1|1.00\noops\n",
+  "invalid_exit": true,
+  "stdout": "<stdin>:2: wrong field count\n<stdin>: 2 records, 1 invalid\n",
+  "stderr": "",
+  "exit": 3
+ },
+ {
+  "group": "reg_stdin",
+  "name": "sum_stdin",
+  "args": [
+   "sum",
+   "-"
+  ],
+  "files": {},
+  "stdin": "# stock ledger, warehouse 2\nA100|2024-03-15|Steel bolt M8|120|0.35\nB7|2024-03-16|Washer, 8 mm|500|0.05\n\nC42X|2023-12-31|Hex \"Allen\" key|3|12.90\nD9|1999-01-01|Pallet|1|99999.99\n#done\nBAD|2024-02-30|Thing|5|1.00\nE5|2024-02-28|Nut M8, zinc|40|0.12\nF1|2024-07-04|Crate|2|15.00\n",
+  "invalid_exit": false,
+  "stdout": "records: 7\nvalid: 6\nquantity: 666\ntotal: 100140.49\n",
+  "stderr": "",
+  "exit": 0
+ },
+ {
+  "group": "reg_stdin",
+  "name": "fmt_stdin",
+  "args": [
+   "fmt",
+   "-"
+  ],
+  "files": {},
+  "stdin": "# stock ledger, warehouse 2\nA100|2024-03-15|Steel bolt M8|120|0.35\nB7|2024-03-16|Washer, 8 mm|500|0.05\n\nC42X|2023-12-31|Hex \"Allen\" key|3|12.90\nD9|1999-01-01|Pallet|1|99999.99\n#done\nBAD|2024-02-30|Thing|5|1.00\nE5|2024-02-28|Nut M8, zinc|40|0.12\nF1|2024-07-04|Crate|2|15.00\n",
+  "invalid_exit": false,
+  "stdout": "id,date,item,qty,price\nA100,2024-03-15,Steel bolt M8,120,0.35\nB7,2024-03-16,\"Washer, 8 mm\",500,0.05\nC42X,2023-12-31,\"Hex \"\"Allen\"\" key\",3,12.90\nD9,1999-01-01,Pallet,1,99999.99\nE5,2024-02-28,\"Nut M8, zinc\",40,0.12\nF1,2024-07-04,Crate,2,15.00\n",
+  "stderr": "",
+  "exit": 0
+ },
+ {
+  "group": "reg_stdin",
+  "name": "subdir_name",
+  "args": [
+   "check",
+   "data/in.ledger"
+  ],
+  "files": {
+   "data/in.ledger": "A|2024-01-01|x|1|1.00\nq\n"
+  },
+  "stdin": "",
+  "invalid_exit": true,
+  "stdout": "data/in.ledger:2: wrong field count\ndata/in.ledger: 2 records, 1 invalid\n",
+  "stderr": "",
+  "exit": 3
+ },
+ {
+  "group": "reg_cli",
+  "name": "version",
+  "args": [
+   "--version"
+  ],
+  "files": {},
+  "stdin": "",
+  "invalid_exit": false,
+  "stdout": "ledgerchk 1.4.2\n",
+  "stderr": "",
+  "exit": 0
+ },
+ {
+  "group": "reg_cli",
+  "name": "help",
+  "args": [
+   "--help"
+  ],
+  "files": {},
+  "stdin": "",
+  "invalid_exit": false,
+  "stdout": "usage: ledgerchk check [-s] FILE\n       ledgerchk sum FILE\n       ledgerchk fmt FILE\n       ledgerchk --version | --help\nFILE may be - for standard input.\n",
+  "stderr": "",
+  "exit": 0
+ },
+ {
+  "group": "reg_cli",
+  "name": "no_args",
+  "args": [],
+  "files": {},
+  "stdin": "",
+  "invalid_exit": false,
+  "stdout": "",
+  "stderr": "usage: ledgerchk check [-s] FILE\n       ledgerchk sum FILE\n       ledgerchk fmt FILE\n       ledgerchk --version | --help\nFILE may be - for standard input.\n",
+  "exit": 2
+ },
+ {
+  "group": "reg_cli",
+  "name": "unknown_cmd",
+  "args": [
+   "list",
+   "x"
+  ],
+  "files": {},
+  "stdin": "",
+  "invalid_exit": false,
+  "stdout": "",
+  "stderr": "ledgerchk: unknown command 'list'\nusage: ledgerchk check [-s] FILE\n       ledgerchk sum FILE\n       ledgerchk fmt FILE\n       ledgerchk --version | --help\nFILE may be - for standard input.\n",
+  "exit": 2
+ },
+ {
+  "group": "reg_cli",
+  "name": "missing_file_arg",
+  "args": [
+   "check"
+  ],
+  "files": {},
+  "stdin": "",
+  "invalid_exit": false,
+  "stdout": "",
+  "stderr": "usage: ledgerchk check [-s] FILE\n       ledgerchk sum FILE\n       ledgerchk fmt FILE\n       ledgerchk --version | --help\nFILE may be - for standard input.\n",
+  "exit": 2
+ },
+ {
+  "group": "reg_cli",
+  "name": "too_many",
+  "args": [
+   "sum",
+   "a",
+   "b"
+  ],
+  "files": {
+   "a": "# stock ledger, warehouse 2\nA100|2024-03-15|Steel bolt M8|120|0.35\nB7|2024-03-16|Washer, 8 mm|500|0.05\n\nC42X|2023-12-31|Hex \"Allen\" key|3|12.90\nD9|1999-01-01|Pallet|1|99999.99\n#done\n",
+   "b": "# stock ledger, warehouse 2\nA100|2024-03-15|Steel bolt M8|120|0.35\nB7|2024-03-16|Washer, 8 mm|500|0.05\n\nC42X|2023-12-31|Hex \"Allen\" key|3|12.90\nD9|1999-01-01|Pallet|1|99999.99\n#done\n"
+  },
+  "stdin": "",
+  "invalid_exit": false,
+  "stdout": "",
+  "stderr": "usage: ledgerchk check [-s] FILE\n       ledgerchk sum FILE\n       ledgerchk fmt FILE\n       ledgerchk --version | --help\nFILE may be - for standard input.\n",
+  "exit": 2
+ },
+ {
+  "group": "reg_cli",
+  "name": "strict_on_sum",
+  "args": [
+   "sum",
+   "-s",
+   "a"
+  ],
+  "files": {
+   "a": "# stock ledger, warehouse 2\nA100|2024-03-15|Steel bolt M8|120|0.35\nB7|2024-03-16|Washer, 8 mm|500|0.05\n\nC42X|2023-12-31|Hex \"Allen\" key|3|12.90\nD9|1999-01-01|Pallet|1|99999.99\n#done\n"
+  },
+  "stdin": "",
+  "invalid_exit": false,
+  "stdout": "",
+  "stderr": "usage: ledgerchk check [-s] FILE\n       ledgerchk sum FILE\n       ledgerchk fmt FILE\n       ledgerchk --version | --help\nFILE may be - for standard input.\n",
+  "exit": 2
+ },
+ {
+  "group": "reg_cli",
+  "name": "cannot_open",
+  "args": [
+   "check",
+   "nope.ledger"
+  ],
+  "files": {},
+  "stdin": "",
+  "invalid_exit": false,
+  "stdout": "",
+  "stderr": "ledgerchk: cannot open nope.ledger\n",
+  "exit": 2
+ },
+ {
+  "group": "reg_cli",
+  "name": "cannot_open_fmt",
+  "args": [
+   "fmt",
+   "missing/x"
+  ],
+  "files": {},
+  "stdin": "",
+  "invalid_exit": false,
+  "stdout": "",
+  "stderr": "ledgerchk: cannot open missing/x\n",
+  "exit": 2
+ },
+ {
+  "group": "reg_cli",
+  "name": "strict_only",
+  "args": [
+   "check",
+   "-s"
+  ],
+  "files": {},
+  "stdin": "",
+  "invalid_exit": false,
+  "stdout": "",
+  "stderr": "usage: ledgerchk check [-s] FILE\n       ledgerchk sum FILE\n       ledgerchk fmt FILE\n       ledgerchk --version | --help\nFILE may be - for standard input.\n",
+  "exit": 2
+ },
+ {
+  "group": "reg_cli",
+  "name": "version_extra",
+  "args": [
+   "--version",
+   "x"
+  ],
+  "files": {},
+  "stdin": "",
+  "invalid_exit": false,
+  "stdout": "",
+  "stderr": "ledgerchk: unknown command '--version'\nusage: ledgerchk check [-s] FILE\n       ledgerchk sum FILE\n       ledgerchk fmt FILE\n       ledgerchk --version | --help\nFILE may be - for standard input.\n",
+  "exit": 2
+ },
+ {
+  "group": "bug_qty",
+  "name": "check",
+  "args": [
+   "check",
+   "q.ledger"
+  ],
+  "files": {
+   "q.ledger": "Q1|2024-01-01|Box|1000|2.50\nQ2|2024-01-01|Box|999|1.00\nQ3|2024-01-01|Box|1001|1.00\nQ4|2024-01-01|Box|1|1.00\nQ5|2024-01-01|Box|9999|1.00\nQ6|2024-01-01|Box|01000|1.00\n"
+  },
+  "stdin": "",
+  "invalid_exit": true,
+  "stdout": "q.ledger:3: bad quantity\nq.ledger:5: bad quantity\nq.ledger:6: bad quantity\nq.ledger: 6 records, 3 invalid\n",
+  "stderr": "",
+  "exit": 3
+ },
+ {
+  "group": "bug_qty",
+  "name": "sum",
+  "args": [
+   "sum",
+   "q.ledger"
+  ],
+  "files": {
+   "q.ledger": "Q1|2024-01-01|Box|1000|2.50\nQ2|2024-01-01|Box|999|1.00\nQ3|2024-01-01|Box|1001|1.00\nQ4|2024-01-01|Box|1|1.00\nQ5|2024-01-01|Box|9999|1.00\nQ6|2024-01-01|Box|01000|1.00\n"
+  },
+  "stdin": "",
+  "invalid_exit": false,
+  "stdout": "records: 6\nvalid: 3\nquantity: 2000\ntotal: 3500.00\n",
+  "stderr": "",
+  "exit": 0
+ },
+ {
+  "group": "bug_qty",
+  "name": "fmt",
+  "args": [
+   "fmt",
+   "q.ledger"
+  ],
+  "files": {
+   "q.ledger": "Q1|2024-01-01|Box|1000|2.50\nQ2|2024-01-01|Box|999|1.00\nQ3|2024-01-01|Box|1001|1.00\nQ4|2024-01-01|Box|1|1.00\nQ5|2024-01-01|Box|9999|1.00\nQ6|2024-01-01|Box|01000|1.00\n"
+  },
+  "stdin": "",
+  "invalid_exit": false,
+  "stdout": "id,date,item,qty,price\nQ1,2024-01-01,Box,1000,2.50\nQ2,2024-01-01,Box,999,1.00\nQ4,2024-01-01,Box,1,1.00\n",
+  "stderr": "",
+  "exit": 0
+ },
+ {
+  "group": "bug_qty",
+  "name": "only_1000",
+  "args": [
+   "check",
+   "-"
+  ],
+  "files": {},
+  "stdin": "Z9|2010-10-10|Sheet|1000|0.10\n",
+  "invalid_exit": false,
+  "stdout": "<stdin>: OK, 1 records\n",
+  "stderr": "",
+  "exit": 0
+ },
+ {
+  "group": "bug_dates",
+  "name": "check",
+  "args": [
+   "check",
+   "d.ledger"
+  ],
+  "files": {
+   "d.ledger": "D1|2024-04-31|x|1|1.00\nD2|2024-04-30|x|1|1.00\nD3|2024-02-29|x|1|1.00\nD4|2023-02-29|x|1|1.00\nD5|1900-02-29|x|1|1.00\nD6|2000-02-29|x|1|1.00\nD7|2024-06-31|x|1|1.00\nD8|2024-05-31|x|1|1.00\nD9|2024-09-31|x|1|1.00\nE1|2024-11-31|x|1|1.00\nE2|2024-12-31|x|1|1.00\nE3|2024-08-31|x|1|1.00\n"
+  },
+  "stdin": "",
+  "invalid_exit": true,
+  "stdout": "d.ledger:1: bad date\nd.ledger:4: bad date\nd.ledger:5: bad date\nd.ledger:7: bad date\nd.ledger:9: bad date\nd.ledger:10: bad date\nd.ledger: 12 records, 6 invalid\n",
+  "stderr": "",
+  "exit": 3
+ },
+ {
+  "group": "bug_dates",
+  "name": "fmt",
+  "args": [
+   "fmt",
+   "d.ledger"
+  ],
+  "files": {
+   "d.ledger": "D1|2024-04-31|x|1|1.00\nD2|2024-04-30|x|1|1.00\nD3|2024-02-29|x|1|1.00\nD4|2023-02-29|x|1|1.00\nD5|1900-02-29|x|1|1.00\nD6|2000-02-29|x|1|1.00\nD7|2024-06-31|x|1|1.00\nD8|2024-05-31|x|1|1.00\nD9|2024-09-31|x|1|1.00\nE1|2024-11-31|x|1|1.00\nE2|2024-12-31|x|1|1.00\nE3|2024-08-31|x|1|1.00\n"
+  },
+  "stdin": "",
+  "invalid_exit": false,
+  "stdout": "id,date,item,qty,price\nD2,2024-04-30,x,1,1.00\nD3,2024-02-29,x,1,1.00\nD6,2000-02-29,x,1,1.00\nD8,2024-05-31,x,1,1.00\nE2,2024-12-31,x,1,1.00\nE3,2024-08-31,x,1,1.00\n",
+  "stderr": "",
+  "exit": 0
+ },
+ {
+  "group": "bug_dates",
+  "name": "april_only",
+  "args": [
+   "check",
+   "-"
+  ],
+  "files": {},
+  "stdin": "AP|2099-04-31|x|1|1.00\nAQ|1900-04-30|x|1|1.00\n",
+  "invalid_exit": true,
+  "stdout": "<stdin>:1: bad date\n<stdin>: 2 records, 1 invalid\n",
+  "stderr": "",
+  "exit": 3
+ },
+ {
+  "group": "bug_dates",
+  "name": "sum",
+  "args": [
+   "sum",
+   "-"
+  ],
+  "files": {},
+  "stdin": "D1|2024-04-31|x|1|1.00\nD2|2024-04-30|x|1|1.00\nD3|2024-02-29|x|1|1.00\nD4|2023-02-29|x|1|1.00\nD5|1900-02-29|x|1|1.00\nD6|2000-02-29|x|1|1.00\nD7|2024-06-31|x|1|1.00\nD8|2024-05-31|x|1|1.00\nD9|2024-09-31|x|1|1.00\nE1|2024-11-31|x|1|1.00\nE2|2024-12-31|x|1|1.00\nE3|2024-08-31|x|1|1.00\n",
+  "invalid_exit": false,
+  "stdout": "records: 12\nvalid: 6\nquantity: 6\ntotal: 6.00\n",
+  "stderr": "",
+  "exit": 0
+ },
+ {
+  "group": "bug_strict",
+  "name": "nonstrict_check",
+  "args": [
+   "check",
+   "dup.ledger"
+  ],
+  "files": {
+   "dup.ledger": "A1|2024-01-01|x|1|1.00\nB2|2024-01-01|y|2|1.00\nA1|2024-01-02|z|3|1.00\nbad line\nB2|2024-01-03|w|4|1.00\nA1|2024-01-04|v|5|1.00\nA10|2024-01-04|u|6|1.00\n"
+  },
+  "stdin": "",
+  "invalid_exit": true,
+  "stdout": "dup.ledger:4: wrong field count\ndup.ledger: 7 records, 1 invalid\n",
+  "stderr": "",
+  "exit": 3
+ },
+ {
+  "group": "bug_strict",
+  "name": "strict_check",
+  "args": [
+   "check",
+   "-s",
+   "dup.ledger"
+  ],
+  "files": {
+   "dup.ledger": "A1|2024-01-01|x|1|1.00\nB2|2024-01-01|y|2|1.00\nA1|2024-01-02|z|3|1.00\nbad line\nB2|2024-01-03|w|4|1.00\nA1|2024-01-04|v|5|1.00\nA10|2024-01-04|u|6|1.00\n"
+  },
+  "stdin": "",
+  "invalid_exit": true,
+  "stdout": "dup.ledger:3: duplicate id A1 (first on line 1)\ndup.ledger:4: wrong field count\ndup.ledger:5: duplicate id B2 (first on line 2)\ndup.ledger:6: duplicate id A1 (first on line 1)\ndup.ledger: 7 records, 4 invalid\n",
+  "stderr": "",
+  "exit": 3
+ },
+ {
+  "group": "bug_strict",
+  "name": "nonstrict_ok",
+  "args": [
+   "check",
+   "-"
+  ],
+  "files": {},
+  "stdin": "A|2024-01-01|x|1|1.00\nA|2024-01-01|x|1|1.00\n",
+  "invalid_exit": false,
+  "stdout": "<stdin>: OK, 2 records\n",
+  "stderr": "",
+  "exit": 0
+ },
+ {
+  "group": "bug_strict",
+  "name": "sum_counts_dups",
+  "args": [
+   "sum",
+   "dup.ledger"
+  ],
+  "files": {
+   "dup.ledger": "A1|2024-01-01|x|1|1.00\nB2|2024-01-01|y|2|1.00\nA1|2024-01-02|z|3|1.00\nbad line\nB2|2024-01-03|w|4|1.00\nA1|2024-01-04|v|5|1.00\nA10|2024-01-04|u|6|1.00\n"
+  },
+  "stdin": "",
+  "invalid_exit": false,
+  "stdout": "records: 7\nvalid: 6\nquantity: 21\ntotal: 21.00\n",
+  "stderr": "",
+  "exit": 0
+ },
+ {
+  "group": "bug_strict",
+  "name": "fmt_keeps_dups",
+  "args": [
+   "fmt",
+   "dup.ledger"
+  ],
+  "files": {
+   "dup.ledger": "A1|2024-01-01|x|1|1.00\nB2|2024-01-01|y|2|1.00\nA1|2024-01-02|z|3|1.00\nbad line\nB2|2024-01-03|w|4|1.00\nA1|2024-01-04|v|5|1.00\nA10|2024-01-04|u|6|1.00\n"
+  },
+  "stdin": "",
+  "invalid_exit": false,
+  "stdout": "id,date,item,qty,price\nA1,2024-01-01,x,1,1.00\nB2,2024-01-01,y,2,1.00\nA1,2024-01-02,z,3,1.00\nB2,2024-01-03,w,4,1.00\nA1,2024-01-04,v,5,1.00\nA10,2024-01-04,u,6,1.00\n",
+  "stderr": "",
+  "exit": 0
+ },
+ {
+  "group": "bug_strict",
+  "name": "strict_invalid_first",
+  "args": [
+   "check",
+   "-s",
+   "-"
+  ],
+  "files": {},
+  "stdin": "A|2024-13-01|x|1|1.00\nA|2024-01-01|x|1|1.00\nA|2024-01-01|x|1|1.00\n",
+  "invalid_exit": true,
+  "stdout": "<stdin>:1: bad date\n<stdin>:3: duplicate id A (first on line 2)\n<stdin>: 3 records, 2 invalid\n",
+  "stderr": "",
+  "exit": 3
+ },
+ {
+  "group": "bug_item",
+  "name": "check",
+  "args": [
+   "check",
+   "l.ledger"
+  ],
+  "files": {
+   "l.ledger": "L1|2024-01-01|wwwwwwwwwwwwwwwwwwwwwwwwwwwwwww|1|1.00\nL2|2024-01-01|wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww|1|1.00\nL3|2024-01-01|wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww|1|1.00\nL4|2024-01-01|wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww|1|1.00\nL5|2024-01-01|QQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQ|1|1.00\nL6|2024-01-01|ok|1|1.00\n"
+  },
+  "stdin": "",
+  "invalid_exit": true,
+  "stdout": "l.ledger:2: item too long\nl.ledger:3: item too long\nl.ledger:4: item too long\nl.ledger:5: item too long\nl.ledger: 6 records, 4 invalid\n",
+  "stderr": "",
+  "exit": 3
+ },
+ {
+  "group": "bug_item",
+  "name": "fmt",
+  "args": [
+   "fmt",
+   "l.ledger"
+  ],
+  "files": {
+   "l.ledger": "L1|2024-01-01|wwwwwwwwwwwwwwwwwwwwwwwwwwwwwww|1|1.00\nL2|2024-01-01|wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww|1|1.00\nL3|2024-01-01|wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww|1|1.00\nL4|2024-01-01|wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww|1|1.00\nL5|2024-01-01|QQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQ|1|1.00\nL6|2024-01-01|ok|1|1.00\n"
+  },
+  "stdin": "",
+  "invalid_exit": false,
+  "stdout": "id,date,item,qty,price\nL1,2024-01-01,wwwwwwwwwwwwwwwwwwwwwwwwwwwwwww,1,1.00\nL6,2024-01-01,ok,1,1.00\n",
+  "stderr": "",
+  "exit": 0
+ },
+ {
+  "group": "bug_item",
+  "name": "sum",
+  "args": [
+   "sum",
+   "-"
+  ],
+  "files": {},
+  "stdin": "L1|2024-01-01|wwwwwwwwwwwwwwwwwwwwwwwwwwwwwww|1|1.00\nL2|2024-01-01|wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww|1|1.00\nL3|2024-01-01|wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww|1|1.00\nL4|2024-01-01|wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww|1|1.00\nL5|2024-01-01|QQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQ|1|1.00\nL6|2024-01-01|ok|1|1.00\n",
+  "invalid_exit": false,
+  "stdout": "records: 6\nvalid: 2\nquantity: 2\ntotal: 2.00\n",
+  "stderr": "",
+  "exit": 0
+ },
+ {
+  "group": "bug_item",
+  "name": "len_48",
+  "args": [
+   "check",
+   "-"
+  ],
+  "files": {},
+  "stdin": "L7|2024-01-01|aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa|1|1.00\n",
+  "invalid_exit": true,
+  "stdout": "<stdin>:1: item too long\n<stdin>: 1 records, 1 invalid\n",
+  "stderr": "",
+  "exit": 3
+ },
+ {
+  "group": "bug_item",
+  "name": "len_200",
+  "args": [
+   "check",
+   "-s",
+   "-"
+  ],
+  "files": {},
+  "stdin": "L8|2024-01-01|Long name Long name Long name Long name Long name Long name Long name Long name Long name Long name Long name Long name Long name Long name Long name Long name Long name Long name Long name Long name |1|1.00\nL9|2024-01-01|after|1|1.00\n",
+  "invalid_exit": true,
+  "stdout": "<stdin>:1: item too long\n<stdin>: 2 records, 1 invalid\n",
+  "stderr": "",
+  "exit": 3
+ },
+ {
+  "group": "change_exit",
+  "name": "invalid_is_3",
+  "args": [
+   "check",
+   "x.ledger"
+  ],
+  "files": {
+   "x.ledger": "nope\n"
+  },
+  "stdin": "",
+  "invalid_exit": false,
+  "stdout": "x.ledger:1: wrong field count\nx.ledger: 1 records, 1 invalid\n",
+  "stderr": "",
+  "exit": 3
+ },
+ {
+  "group": "change_exit",
+  "name": "valid_is_0",
+  "args": [
+   "check",
+   "x.ledger"
+  ],
+  "files": {
+   "x.ledger": "# stock ledger, warehouse 2\nA100|2024-03-15|Steel bolt M8|120|0.35\nB7|2024-03-16|Washer, 8 mm|500|0.05\n\nC42X|2023-12-31|Hex \"Allen\" key|3|12.90\nD9|1999-01-01|Pallet|1|99999.99\n#done\n"
+  },
+  "stdin": "",
+  "invalid_exit": false,
+  "stdout": "x.ledger: OK, 4 records\n",
+  "stderr": "",
+  "exit": 0
+ },
+ {
+  "group": "change_exit",
+  "name": "strict_dup_is_3",
+  "args": [
+   "check",
+   "-s",
+   "-"
+  ],
+  "files": {},
+  "stdin": "A|2024-01-01|x|1|1.00\nA|2024-01-01|x|1|1.00\n",
+  "invalid_exit": false,
+  "stdout": "<stdin>:2: duplicate id A (first on line 1)\n<stdin>: 2 records, 1 invalid\n",
+  "stderr": "",
+  "exit": 3
+ },
+ {
+  "group": "change_exit",
+  "name": "sum_invalid_is_0",
+  "args": [
+   "sum",
+   "x.ledger"
+  ],
+  "files": {
+   "x.ledger": "nope\n"
+  },
+  "stdin": "",
+  "invalid_exit": false,
+  "stdout": "records: 1\nvalid: 0\nquantity: 0\ntotal: 0.00\n",
+  "stderr": "",
+  "exit": 0
+ },
+ {
+  "group": "change_exit",
+  "name": "fmt_invalid_is_0",
+  "args": [
+   "fmt",
+   "-"
+  ],
+  "files": {},
+  "stdin": "nope\n",
+  "invalid_exit": false,
+  "stdout": "id,date,item,qty,price\n",
+  "stderr": "",
+  "exit": 0
+ },
+ {
+  "group": "change_exit",
+  "name": "usage_still_2",
+  "args": [
+   "check",
+   "a",
+   "b"
+  ],
+  "files": {},
+  "stdin": "",
+  "invalid_exit": false,
+  "stdout": "",
+  "stderr": "usage: ledgerchk check [-s] FILE\n       ledgerchk sum FILE\n       ledgerchk fmt FILE\n       ledgerchk --version | --help\nFILE may be - for standard input.\n",
+  "exit": 2
+ },
+ {
+  "group": "change_exit",
+  "name": "open_still_2",
+  "args": [
+   "check",
+   "-s",
+   "none"
+  ],
+  "files": {},
+  "stdin": "",
+  "invalid_exit": false,
+  "stdout": "",
+  "stderr": "ledgerchk: cannot open none\n",
+  "exit": 2
+ },
+ {
+  "group": "change_exit",
+  "name": "many_invalid",
+  "args": [
+   "check",
+   "-"
+  ],
+  "files": {},
+  "stdin": "bad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\nbad\n",
+  "invalid_exit": false,
+  "stdout": "<stdin>:1: wrong field count\n<stdin>:2: wrong field count\n<stdin>:3: wrong field count\n<stdin>:4: wrong field count\n<stdin>:5: wrong field count\n<stdin>:6: wrong field count\n<stdin>:7: wrong field count\n<stdin>:8: wrong field count\n<stdin>:9: wrong field count\n<stdin>:10: wrong field count\n<stdin>:11: wrong field count\n<stdin>:12: wrong field count\n<stdin>:13: wrong field count\n<stdin>:14: wrong field count\n<stdin>:15: wrong field count\n<stdin>:16: wrong field count\n<stdin>:17: wrong field count\n<stdin>:18: wrong field count\n<stdin>:19: wrong field count\n<stdin>:20: wrong field count\n<stdin>:21: wrong field count\n<stdin>:22: wrong field count\n<stdin>:23: wrong field count\n<stdin>:24: wrong field count\n<stdin>:25: wrong field count\n<stdin>:26: wrong field count\n<stdin>:27: wrong field count\n<stdin>:28: wrong field count\n<stdin>:29: wrong field count\n<stdin>:30: wrong field count\n<stdin>:31: wrong field count\n<stdin>:32: wrong field count\n<stdin>:33: wrong field count\n<stdin>:34: wrong field count\n<stdin>:35: wrong field count\n<stdin>:36: wrong field count\n<stdin>:37: wrong field count\n<stdin>:38: wrong field count\n<stdin>:39: wrong field count\n<stdin>:40: wrong field count\n<stdin>:41: wrong field count\n<stdin>:42: wrong field count\n<stdin>:43: wrong field count\n<stdin>:44: wrong field count\n<stdin>:45: wrong field count\n<stdin>:46: wrong field count\n<stdin>:47: wrong field count\n<stdin>:48: wrong field count\n<stdin>:49: wrong field count\n<stdin>:50: wrong field count\n<stdin>:51: wrong field count\n<stdin>:52: wrong field count\n<stdin>:53: wrong field count\n<stdin>:54: wrong field count\n<stdin>:55: wrong field count\n<stdin>:56: wrong field count\n<stdin>:57: wrong field count\n<stdin>:58: wrong field count\n<stdin>:59: wrong field count\n<stdin>:60: wrong field count\n<stdin>:61: wrong field count\n<stdin>:62: wrong field count\n<stdin>:63: wrong field count\n<stdin>:64: wrong field count\n<stdin>:65: wrong field count\n<stdin>:66: wrong field count\n<stdin>:67: wrong field count\n<stdin>:68: wrong field count\n<stdin>:69: wrong field count\n<stdin>:70: wrong field count\n<stdin>:71: wrong field count\n<stdin>:72: wrong field count\n<stdin>:73: wrong field count\n<stdin>:74: wrong field count\n<stdin>:75: wrong field count\n<stdin>:76: wrong field count\n<stdin>:77: wrong field count\n<stdin>:78: wrong field count\n<stdin>:79: wrong field count\n<stdin>:80: wrong field count\n<stdin>:81: wrong field count\n<stdin>:82: wrong field count\n<stdin>:83: wrong field count\n<stdin>:84: wrong field count\n<stdin>:85: wrong field count\n<stdin>:86: wrong field count\n<stdin>:87: wrong field count\n<stdin>:88: wrong field count\n<stdin>:89: wrong field count\n<stdin>:90: wrong field count\n<stdin>:91: wrong field count\n<stdin>:92: wrong field count\n<stdin>:93: wrong field count\n<stdin>:94: wrong field count\n<stdin>:95: wrong field count\n<stdin>:96: wrong field count\n<stdin>:97: wrong field count\n<stdin>:98: wrong field count\n<stdin>:99: wrong field count\n<stdin>:100: wrong field count\n<stdin>:101: wrong field count\n<stdin>:102: wrong field count\n<stdin>:103: wrong field count\n<stdin>:104: wrong field count\n<stdin>:105: wrong field count\n<stdin>:106: wrong field count\n<stdin>:107: wrong field count\n<stdin>:108: wrong field count\n<stdin>:109: wrong field count\n<stdin>:110: wrong field count\n<stdin>:111: wrong field count\n<stdin>:112: wrong field count\n<stdin>:113: wrong field count\n<stdin>:114: wrong field count\n<stdin>:115: wrong field count\n<stdin>:116: wrong field count\n<stdin>:117: wrong field count\n<stdin>:118: wrong field count\n<stdin>:119: wrong field count\n<stdin>:120: wrong field count\n<stdin>:121: wrong field count\n<stdin>:122: wrong field count\n<stdin>:123: wrong field count\n<stdin>:124: wrong field count\n<stdin>:125: wrong field count\n<stdin>:126: wrong field count\n<stdin>:127: wrong field count\n<stdin>:128: wrong field count\n<stdin>:129: wrong field count\n<stdin>:130: wrong field count\n<stdin>:131: wrong field count\n<stdin>:132: wrong field count\n<stdin>:133: wrong field count\n<stdin>:134: wrong field count\n<stdin>:135: wrong field count\n<stdin>:136: wrong field count\n<stdin>:137: wrong field count\n<stdin>:138: wrong field count\n<stdin>:139: wrong field count\n<stdin>:140: wrong field count\n<stdin>:141: wrong field count\n<stdin>:142: wrong field count\n<stdin>:143: wrong field count\n<stdin>:144: wrong field count\n<stdin>:145: wrong field count\n<stdin>:146: wrong field count\n<stdin>:147: wrong field count\n<stdin>:148: wrong field count\n<stdin>:149: wrong field count\n<stdin>:150: wrong field count\n<stdin>:151: wrong field count\n<stdin>:152: wrong field count\n<stdin>:153: wrong field count\n<stdin>:154: wrong field count\n<stdin>:155: wrong field count\n<stdin>:156: wrong field count\n<stdin>:157: wrong field count\n<stdin>:158: wrong field count\n<stdin>:159: wrong field count\n<stdin>:160: wrong field count\n<stdin>:161: wrong field count\n<stdin>:162: wrong field count\n<stdin>:163: wrong field count\n<stdin>:164: wrong field count\n<stdin>:165: wrong field count\n<stdin>:166: wrong field count\n<stdin>:167: wrong field count\n<stdin>:168: wrong field count\n<stdin>:169: wrong field count\n<stdin>:170: wrong field count\n<stdin>:171: wrong field count\n<stdin>:172: wrong field count\n<stdin>:173: wrong field count\n<stdin>:174: wrong field count\n<stdin>:175: wrong field count\n<stdin>:176: wrong field count\n<stdin>:177: wrong field count\n<stdin>:178: wrong field count\n<stdin>:179: wrong field count\n<stdin>:180: wrong field count\n<stdin>:181: wrong field count\n<stdin>:182: wrong field count\n<stdin>:183: wrong field count\n<stdin>:184: wrong field count\n<stdin>:185: wrong field count\n<stdin>:186: wrong field count\n<stdin>:187: wrong field count\n<stdin>:188: wrong field count\n<stdin>:189: wrong field count\n<stdin>:190: wrong field count\n<stdin>:191: wrong field count\n<stdin>:192: wrong field count\n<stdin>:193: wrong field count\n<stdin>:194: wrong field count\n<stdin>:195: wrong field count\n<stdin>:196: wrong field count\n<stdin>:197: wrong field count\n<stdin>:198: wrong field count\n<stdin>:199: wrong field count\n<stdin>:200: wrong field count\n<stdin>:201: wrong field count\n<stdin>:202: wrong field count\n<stdin>:203: wrong field count\n<stdin>:204: wrong field count\n<stdin>:205: wrong field count\n<stdin>:206: wrong field count\n<stdin>:207: wrong field count\n<stdin>:208: wrong field count\n<stdin>:209: wrong field count\n<stdin>:210: wrong field count\n<stdin>:211: wrong field count\n<stdin>:212: wrong field count\n<stdin>:213: wrong field count\n<stdin>:214: wrong field count\n<stdin>:215: wrong field count\n<stdin>:216: wrong field count\n<stdin>:217: wrong field count\n<stdin>:218: wrong field count\n<stdin>:219: wrong field count\n<stdin>:220: wrong field count\n<stdin>:221: wrong field count\n<stdin>:222: wrong field count\n<stdin>:223: wrong field count\n<stdin>:224: wrong field count\n<stdin>:225: wrong field count\n<stdin>:226: wrong field count\n<stdin>:227: wrong field count\n<stdin>:228: wrong field count\n<stdin>:229: wrong field count\n<stdin>:230: wrong field count\n<stdin>:231: wrong field count\n<stdin>:232: wrong field count\n<stdin>:233: wrong field count\n<stdin>:234: wrong field count\n<stdin>:235: wrong field count\n<stdin>:236: wrong field count\n<stdin>:237: wrong field count\n<stdin>:238: wrong field count\n<stdin>:239: wrong field count\n<stdin>:240: wrong field count\n<stdin>:241: wrong field count\n<stdin>:242: wrong field count\n<stdin>:243: wrong field count\n<stdin>:244: wrong field count\n<stdin>:245: wrong field count\n<stdin>:246: wrong field count\n<stdin>:247: wrong field count\n<stdin>:248: wrong field count\n<stdin>:249: wrong field count\n<stdin>:250: wrong field count\n<stdin>:251: wrong field count\n<stdin>:252: wrong field count\n<stdin>:253: wrong field count\n<stdin>:254: wrong field count\n<stdin>:255: wrong field count\n<stdin>:256: wrong field count\n<stdin>:257: wrong field count\n<stdin>:258: wrong field count\n<stdin>:259: wrong field count\n<stdin>:260: wrong field count\n<stdin>:261: wrong field count\n<stdin>:262: wrong field count\n<stdin>:263: wrong field count\n<stdin>:264: wrong field count\n<stdin>:265: wrong field count\n<stdin>:266: wrong field count\n<stdin>:267: wrong field count\n<stdin>:268: wrong field count\n<stdin>:269: wrong field count\n<stdin>:270: wrong field count\n<stdin>:271: wrong field count\n<stdin>:272: wrong field count\n<stdin>:273: wrong field count\n<stdin>:274: wrong field count\n<stdin>:275: wrong field count\n<stdin>:276: wrong field count\n<stdin>:277: wrong field count\n<stdin>:278: wrong field count\n<stdin>:279: wrong field count\n<stdin>:280: wrong field count\n<stdin>:281: wrong field count\n<stdin>:282: wrong field count\n<stdin>:283: wrong field count\n<stdin>:284: wrong field count\n<stdin>:285: wrong field count\n<stdin>:286: wrong field count\n<stdin>:287: wrong field count\n<stdin>:288: wrong field count\n<stdin>:289: wrong field count\n<stdin>:290: wrong field count\n<stdin>:291: wrong field count\n<stdin>:292: wrong field count\n<stdin>:293: wrong field count\n<stdin>:294: wrong field count\n<stdin>:295: wrong field count\n<stdin>:296: wrong field count\n<stdin>:297: wrong field count\n<stdin>:298: wrong field count\n<stdin>:299: wrong field count\n<stdin>:300: wrong field count\n<stdin>: 300 records, 300 invalid\n",
+  "stderr": "",
+  "exit": 3
+ }
+]

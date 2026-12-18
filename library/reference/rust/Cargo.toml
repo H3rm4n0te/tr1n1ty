@@ -1,0 +1,12 @@
+[package]
+name = "pulse"
+version = "0.3.0"
+edition = "2021"
+description = "Tiny time-series store for counter samples"
+license = "MIT"
+
+[dependencies]
+
+[[bin]]
+name = "pulse"
+path = "src/main.rs"

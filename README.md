@@ -11,9 +11,9 @@ It answers two questions for any model + settings combination you run locally:
 
 It was built to tune a llama.cpp + [OpenCode](https://opencode.ai) setup, but any model OpenCode can talk to works.
 
-## The task library (19 tasks, 20 points each)
+## The task library (25 tasks, 20 points each)
 
-Tasks were added in three waves as models got better (`origin` v1, v2, v3) plus four spares. Instead of
+Tasks were added in waves as models got better (`origin` v1, v2, v3, v4) plus four spares. Instead of
 separate suites, every task lives in one library and is tagged in `library/catalog.json` by language and skill,
 so you can run a profile, a tag or any list of tasks.
 
@@ -38,9 +38,16 @@ so you can run a profile, a tag or any list of tasks.
 | `migrate-sqlite` | Python + SQL | SQLite schema migrations v1 to v3 (spare) |
 | `sched-asyncio` | Python | Fix concurrency bugs in an asyncio DAG job scheduler (spare) |
 | `cache-c` | C | Fix a thread-safe LRU cache library and add TTL expiry; ASan/TSan checked (spare) |
+| `cpp` | C++20 | Fix bugs in an event-processing library (templates, lifetimes, threads) and add an `IntervalMap`; ASan/TSan/UBSan checked |
+| `rust` | Rust | Fix a counter-store crate and CLI (concurrency, parsing, errors) and add queries |
+| `asm-arm64` | AArch64 assembly | Write a nine-function library in hand-written assembly, called from C |
+| `asm-x86` | x86-64 assembly | Write an eight-function library (incl. SIMD) in hand-written assembly; cross-assembled, run under qemu |
+| `bin-patch` | Machine code | Fix bugs in a compiled AArch64 program by patching its bytes; no source given |
+| `bin-format` | Python | Write a reader/writer for a binary archive format with compression, from a spec |
 
 Profiles: `quick` = bigfix, bash, otp; `core` = migrate, otp, android, swift, blackbox, perf, interp, bash;
-`full` = all 19. Tags: any language, skill or origin, e.g. `tag:elixir`, `tag:concurrency`, `tag:v3`.
+`systems` = cpp, rust, asm-arm64, asm-x86, bin-patch, bin-format, cache-c;
+`full` = all 25. Tags: any language, skill or origin, e.g. `tag:elixir`, `tag:concurrency`, `tag:v3`.
 
 Each task lives in `library/tasks/<task>/`: `TASK.md` (the prompt the agent gets), `starter/` (the code it
 starts from), `hidden/` (tests the agent never sees), `grade.py`, and sometimes `setup.sh`.
@@ -60,7 +67,10 @@ Agents vary from run to run. Run each setup at least twice before drawing conclu
 - A model server (for example llama.cpp's `llama-server`)
 - Per task, only if you run it: Node.js 20+ (`jsapp`), Elixir with Hex (tested with Elixir 1.20 / OTP 28) and PostgreSQL
   server binaries (`initdb`, `pg_ctl`) on PATH (`migrate`, `otp`; the grader starts a throwaway database, offline),
-  JDK 21 + `kotlinc` (`android`; libraries are vendored), Swift 6 (`swift`), `setarch` (`cache-c`).
+  JDK 21 + `kotlinc` (`android`; libraries are vendored), Swift 6 (`swift`), `setarch` (`cache-c`),
+  `g++` and `clang++` with C++20 (`cpp`), Rust + `cargo` (`rust`; no crates needed), an AArch64 (arm64) host
+  (`asm-arm64`, `bin-patch`), `x86_64-linux-gnu-as`/`-ld` binutils, `clang` and `qemu-x86_64`
+  (`asm-x86`; also on x86-64 hosts).
   Graders also look in `~/.local/bin`, so user-local toolchains work without root.
 
 ## Run tasks

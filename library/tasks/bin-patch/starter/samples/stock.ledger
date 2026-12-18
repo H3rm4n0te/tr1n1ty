@@ -1,0 +1,8 @@
+# stock ledger, warehouse 2 (sample)
+A100|2024-03-15|Steel bolt M8|120|0.35
+B7|2024-03-16|Washer, 8 mm|500|0.05
+
+C42X|2023-12-31|Hex "Allen" key|3|12.90
+D9|1999-01-01|Pallet|1|99999.99
+E5|2024-02-29|Nut M8, zinc|40|0.12
+#done

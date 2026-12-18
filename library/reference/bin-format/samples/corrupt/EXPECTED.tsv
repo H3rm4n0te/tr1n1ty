@@ -1,0 +1,6 @@
+bad_magic.kra	bad magic	3
+version7.kra	unsupported version	4
+cut.kra	truncated	5
+bad_crc.kra	bad crc	6
+index_offset.kra	offset out of range	8
+unknown_type.kra	unknown record type	9

@@ -1,0 +1,5 @@
+#!/bin/sh
+# ./run PROGRAM [ARGS...] - run an x86-64 Linux program on this (non-x86) machine with the
+# qemu user-mode emulator. Same as: qemu-x86_64 PROGRAM [ARGS...]
+ulimit -c 0 2>/dev/null
+exec qemu-x86_64 "$@"
