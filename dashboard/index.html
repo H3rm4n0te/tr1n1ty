@@ -51,7 +51,7 @@ tr:last-child td{border-bottom:0}
 
   <div id="sanityalert"></div>
   <h2>tr1n1ty task library <span class="sub" id="suiterun"></span></h2>
-  <div class="sub" style="margin-bottom:8px">One row per model + setup (label without the trailing rN). Each cell = average points out of 20 over every graded attempt of that task (n = attempts, worst shown when it differs). Score % = average over the tasks covered. Hover a task name for its catalog entry. 🍓 = strawberry check asked before each run ("how many r's in strawberry?", must answer 3): ✓ passed, ⚠️ wrong answer (the run still continues), – not checked.</div>
+  <div class="sub" style="margin-bottom:8px">One row per model + setup (label without the trailing rN). Each cell = average points out of 20 over every graded attempt of that task (n = attempts, worst shown when it differs). Score % = average over the tasks covered. Hover a task name for its catalog entry. 🍓 = sanity checks asked before each run (7 well-known trick questions, e.g. "how many r's in strawberry?"): ✓ all right, ⚠️ worst run's score (the run still continues), – not checked. Hover for answers.</div>
   <div class="tablewrap"><table id="suitesum"></table></div>
   <div class="tablewrap" style="margin-top:8px"><table id="suiteruns"></table></div>
 
@@ -108,13 +108,14 @@ function cell(c){
 }
 function straw(S){
   if (!S || !S.length) return `<td class="sub" title="not checked">–</td>`;
-  const bad = S.filter(x => !x.ok), tip = esc(S.map(x => `${x.label}: ${x.ok ? "3 ✓" : (x.error ? "error" : JSON.stringify((x.answer||"").slice(0,60)))}`).join("\n"));
-  return bad.length ? `<td title="${tip}" style="color:#f85149;font-weight:bold">⚠️ ${bad.length}/${S.length}</td>` : `<td title="${tip}" style="color:#3fb950">✓${S.length > 1 ? `<span class="sub">×${S.length}</span>` : ""}</td>`;
+  const bad = S.filter(x => !x.ok), worst = S.reduce((m, x) => x.passed / x.total < m.passed / m.total ? x : m, S[0]);
+  const tip = esc(S.map(x => `${x.label}: ${x.passed}/${x.total}${x.ok ? " ✓" : " FAILED " + (x.error || x.answer || "").slice(0, 200)}`).join("\n"));
+  return bad.length ? `<td title="${tip}" style="color:#f85149;font-weight:bold">⚠️ ${worst.passed}/${worst.total}</td>` : `<td title="${tip}" style="color:#3fb950">✓ ${worst.passed}/${worst.total}${S.length > 1 ? `<span class="sub">×${S.length}</span>` : ""}</td>`;
 }
 function sanityAlert(F){
   return F && F.length ? `<div style="border:2px solid #f85149;background:rgba(248,81,73,.12);border-radius:8px;padding:10px 14px;margin:14px 0">
-    <b style="color:#f85149;font-size:1.15em">⚠️ Strawberry check FAILED (${F.length})</b> <span class="sub">asked "how many r's in strawberry?"; anything but 3 is flagged, the tasks still ran</span>
-    <ul style="margin:6px 0 0 18px">${F.map(x => `<li><b>${esc(x.model)}</b> · ${esc(x.label)} · ${esc((x.time||"").replace("T"," ").slice(0,16))}: answered <code>${esc(x.error ? "error: " + x.error : (x.answer || "(empty)").slice(0,120))}</code></li>`).join("")}</ul></div>` : "";
+    <b style="color:#f85149;font-size:1.15em">⚠️ Sanity check FAILED (${F.length})</b> <span class="sub">7 trick questions asked before each run (strawberry, blueberry, 9.11 vs 9.9, Alice's brother, river crossing, feathers vs bricks, made-up Python API); any wrong answer is flagged, the tasks still ran</span>
+    <ul style="margin:6px 0 0 18px">${F.map(x => `<li><b>${esc(x.model)}</b> · ${esc(x.label)} · ${esc((x.time||"").replace("T"," ").slice(0,16))}: <code>${esc(x.error ? "error: " + x.error : (x.answer || "(empty)").slice(0,120))}</code></li>`).join("")}</ul></div>` : "";
 }
 function sumTable(rows, tasks){
   return `<tr><th class="l">Model</th><th class="l">Setup</th><th>Runs</th><th title="strawberry check">🍓</th>${tasks.map(t=>`<th>${esc(t)}</th>`).join("")}<th>Score %</th><th>Tasks</th><th>Avg minutes / run</th></tr>` +

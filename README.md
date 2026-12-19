@@ -84,9 +84,20 @@ SELECT=core MODEL_NAME="My model Q8" library/run.sh "q8 tuned r2" local/my-model
 SELECT="tag:elixir perf" library/run.sh "q8 tuned r3" local/my-model
 ```
 
-Before the tasks, every run asks the model a quick **strawberry check**: how many times the letter r appears
-in "strawberry". Any answer but 3 is flagged with a red banner and a ⚠️ in the dashboard's 🍓 column; the run
-continues either way.
+Before the tasks, every run asks the model seven quick **sanity checks**: well-known trick questions with one
+right answer each (`library/sanity.py`):
+
+| Check | Question | Right answer |
+|---|---|---|
+| strawberry | How many r's in "strawberry"? | 3 |
+| blueberry | How many b's in "blueberry"? | 2 |
+| 9.11-vs-9.9 | Which is larger, 9.11 or 9.9? | 9.9 |
+| alice-sisters | Alice has 3 brothers and 2 sisters. How many sisters does her brother have? | 3 |
+| river-crossing | A farmer and a sheep; the boat carries the farmer and one animal. Minimum one-way trips? | 1 |
+| feathers-bricks | A pound of feathers or two pounds of bricks: which is heavier? | bricks |
+| fake-api | What does `my_list.shuffle()` do on a Python list? | it doesn't exist |
+
+Any wrong answer is flagged with a red banner and a ⚠️ score in the dashboard's 🍓 column; the run continues either way.
 
 Runs with the same model and the same label apart from a trailing ` rN` form one setup on the dashboard,
 which averages each task over every attempt, so runs with different task selections still add up.
@@ -101,9 +112,9 @@ which averages each task over every attempt, so runs with different task selecti
 | `TR1N1TY_LLAMA_USER` | `0` | Set to `1` if that unit is a user unit |
 | `TR1N1TY_AGENT_MEM` | unset | e.g. `16G`: run each agent in a memory-capped transient `systemd --user` service. Recommended: a runaway test script can otherwise push the model server out of memory, and anything the agent left running is killed when the task ends |
 | `OPENCODE_BIN` | unset | Directory containing the `opencode` binary |
-| `TR1N1TY_LLAMA_URL` | `http://127.0.0.1:8080` | OpenAI-compatible server for the strawberry check |
-| `TR1N1TY_SANITY_MODEL` | model id after the `/` | Model name sent with the strawberry check (needed for router mode) |
-| `TR1N1TY_NO_SANITY` | `0` | Set to `1` to skip the strawberry check |
+| `TR1N1TY_LLAMA_URL` | `http://127.0.0.1:8080` | OpenAI-compatible server for the sanity checks |
+| `TR1N1TY_SANITY_MODEL` | model id after the `/` | Model name sent with the sanity checks (needed for router mode) |
+| `TR1N1TY_NO_SANITY` | `0` | Set to `1` to skip the sanity checks |
 
 Results are appended to `results/suite-results.jsonl`. Agent logs go to `results/logs/`.
 

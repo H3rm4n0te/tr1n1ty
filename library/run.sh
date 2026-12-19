@@ -29,7 +29,7 @@ mkdir -p "$root" "$RES/logs"
 [ -n "${OPENCODE_BIN:-}" ] && export PATH=$OPENCODE_BIN:$PATH
 command -v opencode >/dev/null || { echo "opencode not found on PATH (set OPENCODE_BIN)" >&2; exit 2; }
 
-# Strawberry check before the tasks: flagged on the dashboard if the model doesn't answer 3; the run continues either way.
+# Sanity checks (7 trick questions incl. strawberry) before the tasks: flagged on the dashboard if any fails; the run continues either way.
 [ "${TR1N1TY_NO_SANITY:-0}" = 1 ] || python3 "$HERE/sanity.py" "$run" "$label" "$root/sanity.json" "$RES/sanity.jsonl" \
   "${TR1N1TY_SANITY_MODEL:-${model#*/}}" 2>&1 | tee -a "$RES/logs/$run.summary.txt" || true
 

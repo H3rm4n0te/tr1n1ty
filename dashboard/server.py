@@ -211,7 +211,8 @@ def suite_runs():
         if r.get("sanity"):
             sv = r["sanity"]
             g.setdefault("sanity", []).append({"ok": bool(sv.get("ok")), "answer": sv.get("answer", ""), "label": r["label"],
-                                               "time": sv.get("time", ""), "error": sv.get("error", "")})
+                                               "time": sv.get("time", ""), "error": sv.get("error", ""),
+                                               "passed": sv.get("passed", 1 if sv.get("ok") else 0), "total": sv.get("total", 1)})
         if r["minutes"] is not None:
             g["mins"].append(r["minutes"])
         for t, p in r["tasks"].items():
