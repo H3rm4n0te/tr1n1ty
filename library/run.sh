@@ -29,6 +29,10 @@ mkdir -p "$root" "$RES/logs"
 [ -n "${OPENCODE_BIN:-}" ] && export PATH=$OPENCODE_BIN:$PATH
 command -v opencode >/dev/null || { echo "opencode not found on PATH (set OPENCODE_BIN)" >&2; exit 2; }
 
+# Strawberry check before the tasks: flagged on the dashboard if the model doesn't answer 3; the run continues either way.
+[ "${TR1N1TY_NO_SANITY:-0}" = 1 ] || python3 "$HERE/sanity.py" "$run" "$label" "$root/sanity.json" "$RES/sanity.jsonl" \
+  "${TR1N1TY_SANITY_MODEL:-${model#*/}}" 2>&1 | tee -a "$RES/logs/$run.summary.txt" || true
+
 tokstats() {  # tokstats "<since>" -> JSON token totals from the llama-server journal in that window
   local unit=${TR1N1TY_LLAMA_UNIT:-}
   if [ -z "$unit" ]; then echo '{}'; return; fi
@@ -98,6 +102,8 @@ row = {"id": run, "time": datetime.datetime.now().isoformat(timespec="seconds"),
        "model_name": os.environ.get("MODEL_NAME") or model, "notes": notes, "select": select,
        "points": round(pts, 2), "max": mx, "pct": round(100 * pts / mx, 1) if mx else 0,
        "minutes": round(sum(v["wall_s"] or 0 for v in per.values()) / 60, 1), "tasks": per, "dir": root}
+if os.path.exists(f"{root}/sanity.json"):
+    row["sanity"] = json.load(open(f"{root}/sanity.json"))
 open(f"{res}/suite-results.jsonl", "a").write(json.dumps(row) + "\n")
 print(f"RUN {run}: {row['points']}/{mx} = {row['pct']}% in {row['minutes']} min")
 for t, v in per.items():

@@ -19,6 +19,7 @@ REPO = os.path.dirname(HERE)
 RES = os.path.join(REPO, "results")
 BENCH = os.path.join(RES, "bench-results.jsonl")
 SUITE = os.path.join(RES, "suite-results.jsonl")
+SANITY = os.path.join(RES, "sanity.jsonl")
 WORK = os.environ.get("TR1N1TY_WORK") or os.path.join(REPO, "runs")
 LLAMA_URL = os.environ.get("TR1N1TY_LLAMA_URL", "http://127.0.0.1:8080").rstrip("/")
 LLAMA_UNIT = os.environ.get("TR1N1TY_LLAMA_UNIT", "")
@@ -198,7 +199,7 @@ def suite_runs():
         lab = r.get("label", "")
         runs.append({"time": r.get("time"), "label": lab, "model": r.get("model_name") or r.get("model"), "setup": setup_of(lab),
                      "points": r.get("points"), "max": r.get("max"), "minutes": r.get("minutes"), "notes": r.get("notes"),
-                     "tasks": {k: v.get("points") for k, v in (r.get("tasks") or {}).items()}})
+                     "tasks": {k: v.get("points") for k, v in (r.get("tasks") or {}).items()}, "sanity": r.get("sanity")})
     order = catalog_order()
     seen = {t for r in runs for t in r["tasks"]}
     tasks = [t for t in order if t in seen] + sorted(seen - set(order))
@@ -207,6 +208,10 @@ def suite_runs():
         k = (r["model"], r["setup"])
         g = groups.setdefault(k, {"model": k[0], "setup": k[1], "runs": 0, "cells": {}, "mins": [], "last": ""})
         g["runs"] += 1; g["last"] = max(g["last"], r["time"] or "")
+        if r.get("sanity"):
+            sv = r["sanity"]
+            g.setdefault("sanity", []).append({"ok": bool(sv.get("ok")), "answer": sv.get("answer", ""), "label": r["label"],
+                                               "time": sv.get("time", ""), "error": sv.get("error", "")})
         if r["minutes"] is not None:
             g["mins"].append(r["minutes"])
         for t, p in r["tasks"].items():
@@ -217,9 +222,16 @@ def suite_runs():
         cells = {t: {"avg": sum(v) / len(v), "n": len(v), "worst": min(v)} for t, v in g["cells"].items()}
         pct = 100 * sum(c["avg"] for c in cells.values()) / (20 * len(cells)) if cells else 0
         summ.append({"model": g["model"], "setup": g["setup"], "runs": g["runs"], "pct": pct, "tasks_covered": len(cells),
-                     "cells": cells, "avg_min": sum(g["mins"]) / len(g["mins"]) if g["mins"] else None, "last": g["last"]})
+                     "cells": cells, "avg_min": sum(g["mins"]) / len(g["mins"]) if g["mins"] else None, "last": g["last"],
+                     "sanity": g.get("sanity", [])})
     summ.sort(key=lambda g: (-g["tasks_covered"], -g["pct"]))
-    return {"summary": summ, "tasks": tasks, "runs": runs[::-1], "running": suite_running()}
+    # strawberry check: failed answers, including runs still in progress (no results row yet)
+    done = {r["label"] for r in runs}
+    fails = [{"model": g["model"], **x} for g in summ for x in g["sanity"] if not x["ok"]]
+    fails += [{"model": x.get("model_name") or "", "ok": False, "answer": x.get("answer", ""), "label": x.get("label", ""),
+               "time": x.get("time", ""), "error": x.get("error", "")}
+              for x in jsonl(SANITY) if x.get("label") not in done and not x.get("ok")]
+    return {"summary": summ, "tasks": tasks, "runs": runs[::-1], "running": suite_running(), "sanity_fails": fails}
 
 
 # ---------- agent runs browser (/runs) ----------
